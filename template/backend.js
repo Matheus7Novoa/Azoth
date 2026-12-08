@@ -7,7 +7,7 @@ window.azBackend = (function () {
   var cfg = window.AZ_SUPABASE || {};
   var configurado = !!(cfg.url && cfg.anonKey && !/COLE_AQUI|SEU-PROJETO/.test(cfg.url + cfg.anonKey));
   var SDK = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0";
-  var clienteP = null, cli = null, sessao = null, perfil = null, ouvintes = [];
+  var saveLido = null, clienteP = null, cli = null, sessao = null, perfil = null, ouvintes = [];
 
   function carregarSdk() {
     if (window.supabase && window.supabase.createClient) return Promise.resolve(window.supabase);
@@ -98,13 +98,21 @@ window.azBackend = (function () {
 
     /* ---------- progresso ---------- */
     save: {
-      ler: function () {
-        if (!sessao) return Promise.resolve(null);
-        return exec(function (c) { return c.from("saves").select("data, ts").eq("user_id", sessao.user.id).maybeSingle(); })
-          .then(function (r) { return r ? r.data : null; }).catch(function () { return null; });
+      /* só grava na nuvem depois de ler com sucesso o save desta conta: assim uma falha de rede
+         nunca faz um progresso vazio apagar o que já está salvo no servidor */
+      ler: async function () {
+        if (!sessao) return null;
+        var uid = sessao.user.id;
+        for (var t = 0; t < 3; t++) {
+          try {
+            var r = await exec(function (c) { return c.from("saves").select("data, ts").eq("user_id", uid).maybeSingle(); });
+            saveLido = uid; return r ? r.data : null;
+          } catch (e) { await new Promise(function (ok) { setTimeout(ok, 800 * (t + 1)); }); }
+        }
+        return null;
       },
       gravar: function (d) {
-        if (!sessao) return Promise.resolve(false);
+        if (!sessao || saveLido !== sessao.user.id) return Promise.resolve(false);
         var dados = limparSave(d);
         return exec(function (c) { return c.from("saves").upsert({ user_id: sessao.user.id, data: dados, ts: dados.ts || Date.now() }); })
           .then(function () { return true; }).catch(function (e) { console.warn("[azBackend] save", e); return false; });
