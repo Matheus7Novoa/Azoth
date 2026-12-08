@@ -941,6 +941,7 @@ export default function App() {
         .replace(/#CA9A63/g, "#CA9A63").replace(/#CA9A63/g, "#CA9A63")
     : css);
 
+  if (azB() && !azCodigoNaUrl && !conta.logado) return <AzPortao conta={conta} />;
   return (
     <ComboContext.Provider value={streak}>
     {screen !== "quiz" && screen !== "desafio-run" && <AzSomControle />}
@@ -1197,13 +1198,13 @@ const azUI = { abrirConta: () => {} };          // o App troca por uma função 
 const azCodigoNaUrl = (() => { try { const q = new URLSearchParams(window.location.search).get("verificar"); return q ? q.toUpperCase() : ""; } catch (e) { return ""; } })();
 function useAzConta() {
   const B = azB();
-  const [e, setE] = useState(() => (B ? B.estado() : { configurado: false, logado: false }));
-  useEffect(() => { if (!B) return undefined; let vivo = true; B.pronto().then((s) => vivo && setE(s)); const sair = B.aoMudar((s) => setE(s)); return () => { vivo = false; sair(); }; }, []); // eslint-disable-line
+  const [e, setE] = useState(() => (B ? { ...B.estado(), pronto: false } : { configurado: false, logado: false, pronto: true }));
+  useEffect(() => { if (!B) return undefined; let vivo = true; B.pronto().then((s) => vivo && setE({ ...s, pronto: true })); const sair = B.aoMudar((s) => setE({ ...s, pronto: true })); return () => { vivo = false; sair(); }; }, []); // eslint-disable-line
   return e;
 }
 const azEmailOk = (s) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(s || "").trim());
 
-function AzConta({ modo: modoInicial, onClose }) {
+function AzConta({ modo: modoInicial, onClose, fixo }) {
   const B = azB();
   const [modo, setModo] = useState(modoInicial || "entrar");   // entrar · cadastrar · link · esqueci · nova
   const [email, setEmail] = useState(""); const [senha, setSenha] = useState(""); const [nome, setNome] = useState("");
@@ -1241,14 +1242,15 @@ function AzConta({ modo: modoInicial, onClose }) {
 
   if (!B) return null;
   return (
-    <div role="dialog" aria-modal="true" aria-label={titulo} onClick={onClose} style={{ position: "fixed", inset: 0, zIndex: 90, background: "#0B0702d9", display: "flex", alignItems: "center", justifyContent: "center", padding: 14 }}>
+    <div role="dialog" aria-modal="true" aria-label={titulo} onClick={fixo ? undefined : onClose} style={{ position: "fixed", inset: 0, zIndex: fixo ? 200 : 90, background: fixo ? "radial-gradient(ellipse at 50% 30%, #2A1A0B 0%, #0B0702 70%)" : "#0B0702d9", display: "flex", alignItems: "center", justifyContent: "center", padding: 14, overflowY: "auto" }}>
       <form onSubmit={enviar} onClick={(e) => e.stopPropagation()} style={{ position: "relative", width: "100%", maxWidth: 400, maxHeight: "94vh", overflowY: "auto", background: "linear-gradient(170deg, #190F05, #0B0702)", border: "1.5px solid #795028", boxShadow: "inset 0 0 0 3px #0B0702, inset 0 0 0 4px #CA9A6344, 0 10px 30px #0B0702", borderRadius: 6, padding: "20px 20px 16px", color: "#CA9A63" }}>
         <AzCantos s={18} cor="#A87A4A" />
-        <button type="button" onClick={onClose} aria-label="Fechar" style={{ position: "absolute", top: 8, right: 8, background: "none", border: "none", color: "#A87A4A", cursor: "pointer", padding: 6 }}><X size={18} /></button>
-        <img src={AZ_ART.logo_ouro.uri} alt="" aria-hidden style={{ width: 46, height: "auto", display: "block", margin: "0 auto 4px" }} />
+        {!fixo && <button type="button" onClick={onClose} aria-label="Fechar" style={{ position: "absolute", top: 8, right: 8, background: "none", border: "none", color: "#A87A4A", cursor: "pointer", padding: 6 }}><X size={18} /></button>}
+        <img src={AZ_ART.logo_ouro.uri} alt="" aria-hidden style={{ width: fixo ? 70 : 46, height: "auto", display: "block", margin: "0 auto 4px" }} />
+        {fixo && <p style={{ textAlign: "center", fontFamily: FONT_TITLE, fontWeight: 600, fontSize: 26, letterSpacing: 6, color: "#CA9A63", marginBottom: 6 }}>AZOTH</p>}
         <h2 style={{ textAlign: "center", fontFamily: FONT_TITLE, fontWeight: 700, fontSize: 18, letterSpacing: 1.5, textTransform: "uppercase" }}>{titulo}</h2>
         <p style={{ textAlign: "center", fontSize: 13, color: "#A87A4A", lineHeight: 1.45, marginTop: 4 }}>
-          {modo === "nova" ? "Escolha a nova senha da sua conta." : "Sua conta guarda o progresso na nuvem, abre o fórum da comunidade e torna seus certificados verificáveis."}
+          {modo === "nova" ? "Escolha a nova senha da sua conta." : fixo ? "Entre ou crie sua conta para começar. Seu progresso fica salvo na nuvem e acompanha você em qualquer aparelho." : "Sua conta guarda o progresso na nuvem, abre o fórum da comunidade e torna seus certificados verificáveis."}
         </p>
         {modo === "cadastrar" && (<label style={rot}>Nome de usuário<input value={nome} onChange={(e) => setNome(e.target.value)} placeholder="Como você aparece no fórum" maxLength={24} autoComplete="nickname" style={campo} /></label>)}
         {modo !== "nova" && (<label style={rot}>E-mail<input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="seuemail@exemplo.com" autoComplete="email" required style={campo} /></label>)}
@@ -1280,6 +1282,16 @@ function AzConta({ modo: modoInicial, onClose }) {
       </form>
     </div>
   );
+}
+
+/* entrada obrigatória: com servidor ligado, ninguém usa o app sem conta */
+function AzPortao({ conta }) {
+  if (!conta.pronto) return (
+    <div role="status" style={{ position: "fixed", inset: 0, background: "#0B0702", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 12, color: "#A87A4A", fontFamily: FONT_TITLE, letterSpacing: 2 }}>
+      <img src={AZ_ART.logo_ouro.uri} alt="Azoth" style={{ width: 80, height: "auto" }} />Carregando…
+    </div>
+  );
+  return <AzConta modo="entrar" fixo onClose={() => {}} />;
 }
 
 /* cartão de conta no topo do Perfil */
