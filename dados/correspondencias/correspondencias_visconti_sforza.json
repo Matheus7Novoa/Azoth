@@ -1,0 +1,1963 @@
+{
+ "metadados": {
+  "versao": "1.0.0",
+  "gerado_em": "2026-11-16",
+  "baralho": "Visconti-Sforza",
+  "esquema": "AZOTH — Especificação Tarot × Cabala, seção 5",
+  "observacao": "78 registros de catálogo; 4 posições reconstruídas (Diabo, Torre, 3 de Espadas, Cavaleiro de Moedas). Correspondências apenas comparativas modernas."
+ },
+ "cartas": [
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "M0",
+   "original_number": 0,
+   "original_name": "Il Matto",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Sem mapeamento comparativo revisado e aprovado para esta carta. Os trunfos do séc. XV não têm sequência nem títulos fixos, e a corte não corresponde à do Thoth."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "M1",
+   "original_number": 1,
+   "original_name": "Il Bagatto",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Sem mapeamento comparativo revisado e aprovado para esta carta. Os trunfos do séc. XV não têm sequência nem títulos fixos, e a corte não corresponde à do Thoth."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "M2",
+   "original_number": 2,
+   "original_name": "La Papessa",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Sem mapeamento comparativo revisado e aprovado para esta carta. Os trunfos do séc. XV não têm sequência nem títulos fixos, e a corte não corresponde à do Thoth."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "M3",
+   "original_number": 3,
+   "original_name": "L’Imperatrice",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Sem mapeamento comparativo revisado e aprovado para esta carta. Os trunfos do séc. XV não têm sequência nem títulos fixos, e a corte não corresponde à do Thoth."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "M4",
+   "original_number": 4,
+   "original_name": "L’Imperatore",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Sem mapeamento comparativo revisado e aprovado para esta carta. Os trunfos do séc. XV não têm sequência nem títulos fixos, e a corte não corresponde à do Thoth."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "M5",
+   "original_number": 5,
+   "original_name": "Il Papa",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Sem mapeamento comparativo revisado e aprovado para esta carta. Os trunfos do séc. XV não têm sequência nem títulos fixos, e a corte não corresponde à do Thoth."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "M6",
+   "original_number": 6,
+   "original_name": "Gli Amanti",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Sem mapeamento comparativo revisado e aprovado para esta carta. Os trunfos do séc. XV não têm sequência nem títulos fixos, e a corte não corresponde à do Thoth."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "M7",
+   "original_number": 7,
+   "original_name": "Il Carro",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Sem mapeamento comparativo revisado e aprovado para esta carta. Os trunfos do séc. XV não têm sequência nem títulos fixos, e a corte não corresponde à do Thoth."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "M8",
+   "original_number": 8,
+   "original_name": "La Giustizia",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Sem mapeamento comparativo revisado e aprovado para esta carta. Os trunfos do séc. XV não têm sequência nem títulos fixos, e a corte não corresponde à do Thoth."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "M9",
+   "original_number": 9,
+   "original_name": "Il Tempo",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Sem mapeamento comparativo revisado e aprovado para esta carta. Os trunfos do séc. XV não têm sequência nem títulos fixos, e a corte não corresponde à do Thoth."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "M10",
+   "original_number": 10,
+   "original_name": "La Ruota della Fortuna",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Sem mapeamento comparativo revisado e aprovado para esta carta. Os trunfos do séc. XV não têm sequência nem títulos fixos, e a corte não corresponde à do Thoth."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "M11",
+   "original_number": 11,
+   "original_name": "La Fortezza",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Sem mapeamento comparativo revisado e aprovado para esta carta. Os trunfos do séc. XV não têm sequência nem títulos fixos, e a corte não corresponde à do Thoth."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "M12",
+   "original_number": 12,
+   "original_name": "L’Appeso",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Sem mapeamento comparativo revisado e aprovado para esta carta. Os trunfos do séc. XV não têm sequência nem títulos fixos, e a corte não corresponde à do Thoth."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "M13",
+   "original_number": 13,
+   "original_name": "La Morte",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Sem mapeamento comparativo revisado e aprovado para esta carta. Os trunfos do séc. XV não têm sequência nem títulos fixos, e a corte não corresponde à do Thoth."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "M14",
+   "original_number": 14,
+   "original_name": "La Temperanza",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Sem mapeamento comparativo revisado e aprovado para esta carta. Os trunfos do séc. XV não têm sequência nem títulos fixos, e a corte não corresponde à do Thoth."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "M15",
+   "original_number": 15,
+   "original_name": "Il Diavolo",
+   "historical_status": "reconstructed",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Sem mapeamento comparativo revisado e aprovado para esta carta. Os trunfos do séc. XV não têm sequência nem títulos fixos, e a corte não corresponde à do Thoth."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "M16",
+   "original_number": 16,
+   "original_name": "La Torre",
+   "historical_status": "reconstructed",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Sem mapeamento comparativo revisado e aprovado para esta carta. Os trunfos do séc. XV não têm sequência nem títulos fixos, e a corte não corresponde à do Thoth."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "M17",
+   "original_number": 17,
+   "original_name": "La Stella",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Sem mapeamento comparativo revisado e aprovado para esta carta. Os trunfos do séc. XV não têm sequência nem títulos fixos, e a corte não corresponde à do Thoth."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "M18",
+   "original_number": 18,
+   "original_name": "La Luna",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Sem mapeamento comparativo revisado e aprovado para esta carta. Os trunfos do séc. XV não têm sequência nem títulos fixos, e a corte não corresponde à do Thoth."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "M19",
+   "original_number": 19,
+   "original_name": "Il Sole",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Sem mapeamento comparativo revisado e aprovado para esta carta. Os trunfos do séc. XV não têm sequência nem títulos fixos, e a corte não corresponde à do Thoth."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "M20",
+   "original_number": 20,
+   "original_name": "Il Giudizio",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Sem mapeamento comparativo revisado e aprovado para esta carta. Os trunfos do séc. XV não têm sequência nem títulos fixos, e a corte não corresponde à do Thoth."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "M21",
+   "original_number": 21,
+   "original_name": "Il Mondo",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Sem mapeamento comparativo revisado e aprovado para esta carta. Os trunfos do séc. XV não têm sequência nem títulos fixos, e a corte não corresponde à do Thoth."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "m0-0",
+   "original_number": 1,
+   "original_name": "Ás de Bastões",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "keter",
+     "element": "fogo",
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [
+      "Convenção hermética moderna (Golden Dawn, fim do séc. XIX): Ás a 10 = Kether a Malkuth"
+     ],
+     "review_status": "verified",
+     "review_notes": "Correspondência comparativa moderna, posterior ao baralho (séc. XV). Não é atribuição original do Visconti-Sforza."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "m0-1",
+   "original_number": 2,
+   "original_name": "Dois de Bastões",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "chokma",
+     "element": "fogo",
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [
+      "Convenção hermética moderna (Golden Dawn, fim do séc. XIX): Ás a 10 = Kether a Malkuth"
+     ],
+     "review_status": "verified",
+     "review_notes": "Correspondência comparativa moderna, posterior ao baralho (séc. XV). Não é atribuição original do Visconti-Sforza."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "m0-2",
+   "original_number": 3,
+   "original_name": "Três de Bastões",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "bina",
+     "element": "fogo",
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [
+      "Convenção hermética moderna (Golden Dawn, fim do séc. XIX): Ás a 10 = Kether a Malkuth"
+     ],
+     "review_status": "verified",
+     "review_notes": "Correspondência comparativa moderna, posterior ao baralho (séc. XV). Não é atribuição original do Visconti-Sforza."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "m0-3",
+   "original_number": 4,
+   "original_name": "Quatro de Bastões",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "chesed",
+     "element": "fogo",
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [
+      "Convenção hermética moderna (Golden Dawn, fim do séc. XIX): Ás a 10 = Kether a Malkuth"
+     ],
+     "review_status": "verified",
+     "review_notes": "Correspondência comparativa moderna, posterior ao baralho (séc. XV). Não é atribuição original do Visconti-Sforza."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "m0-4",
+   "original_number": 5,
+   "original_name": "Cinco de Bastões",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "gevura",
+     "element": "fogo",
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [
+      "Convenção hermética moderna (Golden Dawn, fim do séc. XIX): Ás a 10 = Kether a Malkuth"
+     ],
+     "review_status": "verified",
+     "review_notes": "Correspondência comparativa moderna, posterior ao baralho (séc. XV). Não é atribuição original do Visconti-Sforza."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "m0-5",
+   "original_number": 6,
+   "original_name": "Seis de Bastões",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "tiferet",
+     "element": "fogo",
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [
+      "Convenção hermética moderna (Golden Dawn, fim do séc. XIX): Ás a 10 = Kether a Malkuth"
+     ],
+     "review_status": "verified",
+     "review_notes": "Correspondência comparativa moderna, posterior ao baralho (séc. XV). Não é atribuição original do Visconti-Sforza."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "m0-6",
+   "original_number": 7,
+   "original_name": "Sete de Bastões",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "netzach",
+     "element": "fogo",
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [
+      "Convenção hermética moderna (Golden Dawn, fim do séc. XIX): Ás a 10 = Kether a Malkuth"
+     ],
+     "review_status": "verified",
+     "review_notes": "Correspondência comparativa moderna, posterior ao baralho (séc. XV). Não é atribuição original do Visconti-Sforza."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "m0-7",
+   "original_number": 8,
+   "original_name": "Oito de Bastões",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "hod",
+     "element": "fogo",
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [
+      "Convenção hermética moderna (Golden Dawn, fim do séc. XIX): Ás a 10 = Kether a Malkuth"
+     ],
+     "review_status": "verified",
+     "review_notes": "Correspondência comparativa moderna, posterior ao baralho (séc. XV). Não é atribuição original do Visconti-Sforza."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "m0-8",
+   "original_number": 9,
+   "original_name": "Nove de Bastões",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "yesod",
+     "element": "fogo",
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [
+      "Convenção hermética moderna (Golden Dawn, fim do séc. XIX): Ás a 10 = Kether a Malkuth"
+     ],
+     "review_status": "verified",
+     "review_notes": "Correspondência comparativa moderna, posterior ao baralho (séc. XV). Não é atribuição original do Visconti-Sforza."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "m0-9",
+   "original_number": 10,
+   "original_name": "Dez de Bastões",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "malkhut",
+     "element": "fogo",
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [
+      "Convenção hermética moderna (Golden Dawn, fim do séc. XIX): Ás a 10 = Kether a Malkuth"
+     ],
+     "review_status": "verified",
+     "review_notes": "Correspondência comparativa moderna, posterior ao baralho (séc. XV). Não é atribuição original do Visconti-Sforza."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "m0-10",
+   "original_number": 11,
+   "original_name": "Valete de Bastões",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Sem mapeamento comparativo revisado e aprovado para esta carta. Os trunfos do séc. XV não têm sequência nem títulos fixos, e a corte não corresponde à do Thoth."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "m0-11",
+   "original_number": 12,
+   "original_name": "Cavaleiro de Bastões",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Sem mapeamento comparativo revisado e aprovado para esta carta. Os trunfos do séc. XV não têm sequência nem títulos fixos, e a corte não corresponde à do Thoth."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "m0-12",
+   "original_number": 13,
+   "original_name": "Rainha de Bastões",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Sem mapeamento comparativo revisado e aprovado para esta carta. Os trunfos do séc. XV não têm sequência nem títulos fixos, e a corte não corresponde à do Thoth."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "m0-13",
+   "original_number": 14,
+   "original_name": "Rei de Bastões",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Sem mapeamento comparativo revisado e aprovado para esta carta. Os trunfos do séc. XV não têm sequência nem títulos fixos, e a corte não corresponde à do Thoth."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "m1-0",
+   "original_number": 1,
+   "original_name": "Ás de Copas",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "keter",
+     "element": "água",
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [
+      "Convenção hermética moderna (Golden Dawn, fim do séc. XIX): Ás a 10 = Kether a Malkuth"
+     ],
+     "review_status": "verified",
+     "review_notes": "Correspondência comparativa moderna, posterior ao baralho (séc. XV). Não é atribuição original do Visconti-Sforza."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "m1-1",
+   "original_number": 2,
+   "original_name": "Dois de Copas",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "chokma",
+     "element": "água",
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [
+      "Convenção hermética moderna (Golden Dawn, fim do séc. XIX): Ás a 10 = Kether a Malkuth"
+     ],
+     "review_status": "verified",
+     "review_notes": "Correspondência comparativa moderna, posterior ao baralho (séc. XV). Não é atribuição original do Visconti-Sforza."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "m1-2",
+   "original_number": 3,
+   "original_name": "Três de Copas",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "bina",
+     "element": "água",
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [
+      "Convenção hermética moderna (Golden Dawn, fim do séc. XIX): Ás a 10 = Kether a Malkuth"
+     ],
+     "review_status": "verified",
+     "review_notes": "Correspondência comparativa moderna, posterior ao baralho (séc. XV). Não é atribuição original do Visconti-Sforza."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "m1-3",
+   "original_number": 4,
+   "original_name": "Quatro de Copas",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "chesed",
+     "element": "água",
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [
+      "Convenção hermética moderna (Golden Dawn, fim do séc. XIX): Ás a 10 = Kether a Malkuth"
+     ],
+     "review_status": "verified",
+     "review_notes": "Correspondência comparativa moderna, posterior ao baralho (séc. XV). Não é atribuição original do Visconti-Sforza."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "m1-4",
+   "original_number": 5,
+   "original_name": "Cinco de Copas",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "gevura",
+     "element": "água",
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [
+      "Convenção hermética moderna (Golden Dawn, fim do séc. XIX): Ás a 10 = Kether a Malkuth"
+     ],
+     "review_status": "verified",
+     "review_notes": "Correspondência comparativa moderna, posterior ao baralho (séc. XV). Não é atribuição original do Visconti-Sforza."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "m1-5",
+   "original_number": 6,
+   "original_name": "Seis de Copas",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "tiferet",
+     "element": "água",
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [
+      "Convenção hermética moderna (Golden Dawn, fim do séc. XIX): Ás a 10 = Kether a Malkuth"
+     ],
+     "review_status": "verified",
+     "review_notes": "Correspondência comparativa moderna, posterior ao baralho (séc. XV). Não é atribuição original do Visconti-Sforza."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "m1-6",
+   "original_number": 7,
+   "original_name": "Sete de Copas",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "netzach",
+     "element": "água",
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [
+      "Convenção hermética moderna (Golden Dawn, fim do séc. XIX): Ás a 10 = Kether a Malkuth"
+     ],
+     "review_status": "verified",
+     "review_notes": "Correspondência comparativa moderna, posterior ao baralho (séc. XV). Não é atribuição original do Visconti-Sforza."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "m1-7",
+   "original_number": 8,
+   "original_name": "Oito de Copas",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "hod",
+     "element": "água",
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [
+      "Convenção hermética moderna (Golden Dawn, fim do séc. XIX): Ás a 10 = Kether a Malkuth"
+     ],
+     "review_status": "verified",
+     "review_notes": "Correspondência comparativa moderna, posterior ao baralho (séc. XV). Não é atribuição original do Visconti-Sforza."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "m1-8",
+   "original_number": 9,
+   "original_name": "Nove de Copas",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "yesod",
+     "element": "água",
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [
+      "Convenção hermética moderna (Golden Dawn, fim do séc. XIX): Ás a 10 = Kether a Malkuth"
+     ],
+     "review_status": "verified",
+     "review_notes": "Correspondência comparativa moderna, posterior ao baralho (séc. XV). Não é atribuição original do Visconti-Sforza."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "m1-9",
+   "original_number": 10,
+   "original_name": "Dez de Copas",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "malkhut",
+     "element": "água",
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [
+      "Convenção hermética moderna (Golden Dawn, fim do séc. XIX): Ás a 10 = Kether a Malkuth"
+     ],
+     "review_status": "verified",
+     "review_notes": "Correspondência comparativa moderna, posterior ao baralho (séc. XV). Não é atribuição original do Visconti-Sforza."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "m1-10",
+   "original_number": 11,
+   "original_name": "Valete de Copas",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Sem mapeamento comparativo revisado e aprovado para esta carta. Os trunfos do séc. XV não têm sequência nem títulos fixos, e a corte não corresponde à do Thoth."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "m1-11",
+   "original_number": 12,
+   "original_name": "Cavaleiro de Copas",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Sem mapeamento comparativo revisado e aprovado para esta carta. Os trunfos do séc. XV não têm sequência nem títulos fixos, e a corte não corresponde à do Thoth."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "m1-12",
+   "original_number": 13,
+   "original_name": "Rainha de Copas",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Sem mapeamento comparativo revisado e aprovado para esta carta. Os trunfos do séc. XV não têm sequência nem títulos fixos, e a corte não corresponde à do Thoth."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "m1-13",
+   "original_number": 14,
+   "original_name": "Rei de Copas",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Sem mapeamento comparativo revisado e aprovado para esta carta. Os trunfos do séc. XV não têm sequência nem títulos fixos, e a corte não corresponde à do Thoth."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "m2-0",
+   "original_number": 1,
+   "original_name": "Ás de Espadas",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "keter",
+     "element": "ar",
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [
+      "Convenção hermética moderna (Golden Dawn, fim do séc. XIX): Ás a 10 = Kether a Malkuth"
+     ],
+     "review_status": "verified",
+     "review_notes": "Correspondência comparativa moderna, posterior ao baralho (séc. XV). Não é atribuição original do Visconti-Sforza."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "m2-1",
+   "original_number": 2,
+   "original_name": "Dois de Espadas",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "chokma",
+     "element": "ar",
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [
+      "Convenção hermética moderna (Golden Dawn, fim do séc. XIX): Ás a 10 = Kether a Malkuth"
+     ],
+     "review_status": "verified",
+     "review_notes": "Correspondência comparativa moderna, posterior ao baralho (séc. XV). Não é atribuição original do Visconti-Sforza."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "m2-2",
+   "original_number": 3,
+   "original_name": "Três de Espadas",
+   "historical_status": "reconstructed",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "bina",
+     "element": "ar",
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [
+      "Convenção hermética moderna (Golden Dawn, fim do séc. XIX): Ás a 10 = Kether a Malkuth"
+     ],
+     "review_status": "verified",
+     "review_notes": "Correspondência comparativa moderna, posterior ao baralho (séc. XV). Não é atribuição original do Visconti-Sforza."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "m2-3",
+   "original_number": 4,
+   "original_name": "Quatro de Espadas",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "chesed",
+     "element": "ar",
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [
+      "Convenção hermética moderna (Golden Dawn, fim do séc. XIX): Ás a 10 = Kether a Malkuth"
+     ],
+     "review_status": "verified",
+     "review_notes": "Correspondência comparativa moderna, posterior ao baralho (séc. XV). Não é atribuição original do Visconti-Sforza."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "m2-4",
+   "original_number": 5,
+   "original_name": "Cinco de Espadas",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "gevura",
+     "element": "ar",
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [
+      "Convenção hermética moderna (Golden Dawn, fim do séc. XIX): Ás a 10 = Kether a Malkuth"
+     ],
+     "review_status": "verified",
+     "review_notes": "Correspondência comparativa moderna, posterior ao baralho (séc. XV). Não é atribuição original do Visconti-Sforza."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "m2-5",
+   "original_number": 6,
+   "original_name": "Seis de Espadas",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "tiferet",
+     "element": "ar",
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [
+      "Convenção hermética moderna (Golden Dawn, fim do séc. XIX): Ás a 10 = Kether a Malkuth"
+     ],
+     "review_status": "verified",
+     "review_notes": "Correspondência comparativa moderna, posterior ao baralho (séc. XV). Não é atribuição original do Visconti-Sforza."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "m2-6",
+   "original_number": 7,
+   "original_name": "Sete de Espadas",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "netzach",
+     "element": "ar",
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [
+      "Convenção hermética moderna (Golden Dawn, fim do séc. XIX): Ás a 10 = Kether a Malkuth"
+     ],
+     "review_status": "verified",
+     "review_notes": "Correspondência comparativa moderna, posterior ao baralho (séc. XV). Não é atribuição original do Visconti-Sforza."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "m2-7",
+   "original_number": 8,
+   "original_name": "Oito de Espadas",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "hod",
+     "element": "ar",
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [
+      "Convenção hermética moderna (Golden Dawn, fim do séc. XIX): Ás a 10 = Kether a Malkuth"
+     ],
+     "review_status": "verified",
+     "review_notes": "Correspondência comparativa moderna, posterior ao baralho (séc. XV). Não é atribuição original do Visconti-Sforza."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "m2-8",
+   "original_number": 9,
+   "original_name": "Nove de Espadas",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "yesod",
+     "element": "ar",
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [
+      "Convenção hermética moderna (Golden Dawn, fim do séc. XIX): Ás a 10 = Kether a Malkuth"
+     ],
+     "review_status": "verified",
+     "review_notes": "Correspondência comparativa moderna, posterior ao baralho (séc. XV). Não é atribuição original do Visconti-Sforza."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "m2-9",
+   "original_number": 10,
+   "original_name": "Dez de Espadas",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "malkhut",
+     "element": "ar",
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [
+      "Convenção hermética moderna (Golden Dawn, fim do séc. XIX): Ás a 10 = Kether a Malkuth"
+     ],
+     "review_status": "verified",
+     "review_notes": "Correspondência comparativa moderna, posterior ao baralho (séc. XV). Não é atribuição original do Visconti-Sforza."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "m2-10",
+   "original_number": 11,
+   "original_name": "Valete de Espadas",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Sem mapeamento comparativo revisado e aprovado para esta carta. Os trunfos do séc. XV não têm sequência nem títulos fixos, e a corte não corresponde à do Thoth."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "m2-11",
+   "original_number": 12,
+   "original_name": "Cavaleiro de Espadas",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Sem mapeamento comparativo revisado e aprovado para esta carta. Os trunfos do séc. XV não têm sequência nem títulos fixos, e a corte não corresponde à do Thoth."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "m2-12",
+   "original_number": 13,
+   "original_name": "Rainha de Espadas",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Sem mapeamento comparativo revisado e aprovado para esta carta. Os trunfos do séc. XV não têm sequência nem títulos fixos, e a corte não corresponde à do Thoth."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "m2-13",
+   "original_number": 14,
+   "original_name": "Rei de Espadas",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Sem mapeamento comparativo revisado e aprovado para esta carta. Os trunfos do séc. XV não têm sequência nem títulos fixos, e a corte não corresponde à do Thoth."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "m3-0",
+   "original_number": 1,
+   "original_name": "Ás de Moedas",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "keter",
+     "element": "terra",
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [
+      "Convenção hermética moderna (Golden Dawn, fim do séc. XIX): Ás a 10 = Kether a Malkuth"
+     ],
+     "review_status": "verified",
+     "review_notes": "Correspondência comparativa moderna, posterior ao baralho (séc. XV). Não é atribuição original do Visconti-Sforza."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "m3-1",
+   "original_number": 2,
+   "original_name": "Dois de Moedas",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "chokma",
+     "element": "terra",
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [
+      "Convenção hermética moderna (Golden Dawn, fim do séc. XIX): Ás a 10 = Kether a Malkuth"
+     ],
+     "review_status": "verified",
+     "review_notes": "Correspondência comparativa moderna, posterior ao baralho (séc. XV). Não é atribuição original do Visconti-Sforza."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "m3-2",
+   "original_number": 3,
+   "original_name": "Três de Moedas",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "bina",
+     "element": "terra",
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [
+      "Convenção hermética moderna (Golden Dawn, fim do séc. XIX): Ás a 10 = Kether a Malkuth"
+     ],
+     "review_status": "verified",
+     "review_notes": "Correspondência comparativa moderna, posterior ao baralho (séc. XV). Não é atribuição original do Visconti-Sforza."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "m3-3",
+   "original_number": 4,
+   "original_name": "Quatro de Moedas",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "chesed",
+     "element": "terra",
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [
+      "Convenção hermética moderna (Golden Dawn, fim do séc. XIX): Ás a 10 = Kether a Malkuth"
+     ],
+     "review_status": "verified",
+     "review_notes": "Correspondência comparativa moderna, posterior ao baralho (séc. XV). Não é atribuição original do Visconti-Sforza."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "m3-4",
+   "original_number": 5,
+   "original_name": "Cinco de Moedas",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "gevura",
+     "element": "terra",
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [
+      "Convenção hermética moderna (Golden Dawn, fim do séc. XIX): Ás a 10 = Kether a Malkuth"
+     ],
+     "review_status": "verified",
+     "review_notes": "Correspondência comparativa moderna, posterior ao baralho (séc. XV). Não é atribuição original do Visconti-Sforza."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "m3-5",
+   "original_number": 6,
+   "original_name": "Seis de Moedas",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "tiferet",
+     "element": "terra",
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [
+      "Convenção hermética moderna (Golden Dawn, fim do séc. XIX): Ás a 10 = Kether a Malkuth"
+     ],
+     "review_status": "verified",
+     "review_notes": "Correspondência comparativa moderna, posterior ao baralho (séc. XV). Não é atribuição original do Visconti-Sforza."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "m3-6",
+   "original_number": 7,
+   "original_name": "Sete de Moedas",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "netzach",
+     "element": "terra",
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [
+      "Convenção hermética moderna (Golden Dawn, fim do séc. XIX): Ás a 10 = Kether a Malkuth"
+     ],
+     "review_status": "verified",
+     "review_notes": "Correspondência comparativa moderna, posterior ao baralho (séc. XV). Não é atribuição original do Visconti-Sforza."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "m3-7",
+   "original_number": 8,
+   "original_name": "Oito de Moedas",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "hod",
+     "element": "terra",
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [
+      "Convenção hermética moderna (Golden Dawn, fim do séc. XIX): Ás a 10 = Kether a Malkuth"
+     ],
+     "review_status": "verified",
+     "review_notes": "Correspondência comparativa moderna, posterior ao baralho (séc. XV). Não é atribuição original do Visconti-Sforza."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "m3-8",
+   "original_number": 9,
+   "original_name": "Nove de Moedas",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "yesod",
+     "element": "terra",
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [
+      "Convenção hermética moderna (Golden Dawn, fim do séc. XIX): Ás a 10 = Kether a Malkuth"
+     ],
+     "review_status": "verified",
+     "review_notes": "Correspondência comparativa moderna, posterior ao baralho (séc. XV). Não é atribuição original do Visconti-Sforza."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "m3-9",
+   "original_number": 10,
+   "original_name": "Dez de Moedas",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "malkhut",
+     "element": "terra",
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [
+      "Convenção hermética moderna (Golden Dawn, fim do séc. XIX): Ás a 10 = Kether a Malkuth"
+     ],
+     "review_status": "verified",
+     "review_notes": "Correspondência comparativa moderna, posterior ao baralho (séc. XV). Não é atribuição original do Visconti-Sforza."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "m3-10",
+   "original_number": 11,
+   "original_name": "Valete de Moedas",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Sem mapeamento comparativo revisado e aprovado para esta carta. Os trunfos do séc. XV não têm sequência nem títulos fixos, e a corte não corresponde à do Thoth."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "m3-11",
+   "original_number": 12,
+   "original_name": "Cavaleiro de Moedas",
+   "historical_status": "reconstructed",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Sem mapeamento comparativo revisado e aprovado para esta carta. Os trunfos do séc. XV não têm sequência nem títulos fixos, e a corte não corresponde à do Thoth."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "m3-12",
+   "original_number": 13,
+   "original_name": "Rainha de Moedas",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Sem mapeamento comparativo revisado e aprovado para esta carta. Os trunfos do séc. XV não têm sequência nem títulos fixos, e a corte não corresponde à do Thoth."
+    }
+   ]
+  },
+  {
+   "deck_id": "visconti_sforza",
+   "card_id": "m3-13",
+   "original_number": 14,
+   "original_name": "Rei de Moedas",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": "modern_comparative",
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "later_comparison",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Sem mapeamento comparativo revisado e aprovado para esta carta. Os trunfos do séc. XV não têm sequência nem títulos fixos, e a corte não corresponde à do Thoth."
+    }
+   ]
+  }
+ ]
+}

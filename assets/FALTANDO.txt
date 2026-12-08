@@ -1,0 +1,26 @@
+Imagens em alta resolução que não vieram nesta exportação.
+O app funciona sem elas: usa a versão embutida, menos nítida.
+Para ativar, coloque aqui um arquivo .webp com o nome indicado.
+
+02930931798e99b2d40cf95278cc136e.webp  arte "cab_topo" (versão nítida)
+29f43d8ce2f7f880e426ae7449a1b510.webp  arte "mag_tela" (versão nítida)
+335b676e6cf6b9583d81a677bbb9a1f0.webp  arte "dem_tela" (versão nítida)
+38b7259385d19514d548077db0e6f72e.webp  arte "rit_tela" (versão nítida)
+3ddecf367da8a00afe3a0adfa6559b96.webp  MARSELHA_MOSAICOS.m1 (zoom das cartas)
+3e71e5d3fdf4e62349268eb7ee24645b.webp  THOTH_MOSAICOS.M2 (zoom das cartas)
+4f7d98a1129e96bf88fffe1d6f401910.webp  RWS_MOSAICOS.m1 (zoom das cartas)
+6351a8f0c460ccaeb51387440f0a6bba.webp  arte "mit_tela" (versão nítida)
+64fd9270045f6f4c5a89ff65573718e9.webp  arte "hrm_tela" (versão nítida)
+6c556127a381230053b3a6ccd45db6ad.webp  MARSELHA_MOSAICOS.m3 (zoom das cartas)
+7dc17351d0b79afd08a5f5e58772aab8.webp  arte "alq_tela" (versão nítida)
+93bc5b2b3a467cb554ee17c733fa9fc6.webp  MARSELHA_MOSAICOS.m0 (zoom das cartas)
+93d9f03fc3a8d8bc2666247efd3c3215.webp  RWS_MOSAICOS.m3 (zoom das cartas)
+981b3c3bc75a0807e5dfd9ad645d8a49.webp  MARSELHA_MOSAICOS.M2 (zoom das cartas)
+a86ff6cbcaa42b426df7750adbbf11af.webp  RWS_MOSAICOS.M2 (zoom das cartas)
+c949a016673e034b0a74cf124e48b202.webp  RWS_MOSAICOS.m0 (zoom das cartas)
+ccd618a447ac18c4c22f0a951248b49b.webp  RWS_MOSAICOS.M1 (zoom das cartas)
+d49a86e45434903d822d173ad6aa47df.webp  arte "ang_tela" (versão nítida)
+d743173c3ca52b7e17561bff13fc9273.webp  THOTH_MOSAICOS.M1 (zoom das cartas)
+db9df76efb2be405762fb7276d32e5c4.webp  RWS_MOSAICOS.m2 (zoom das cartas)
+e286fdca8a9c56f194bb3cfb3718d478.webp  arte "her_tela" (versão nítida)
+f48fced5f585306831cfb48102e9df00.webp  MARSELHA_MOSAICOS.m2 (zoom das cartas)

@@ -1,0 +1,1883 @@
+{
+ "metadados": {
+  "versao": "1.0.0",
+  "gerado_em": "2026-11-16",
+  "baralho": "Grand Etteilla",
+  "esquema": "AZOTH — Especificação Tarot × Cabala, seção 5",
+  "observacao": "Numeração original 1–78 preservada; nenhuma correspondência cabalística estabelecida."
+ },
+ "cartas": [
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E1",
+   "original_number": 1,
+   "original_name": "Le Chaos, Etteilla",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E2",
+   "original_number": 2,
+   "original_name": "La Lumière, Éclaircissement",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E3",
+   "original_number": 3,
+   "original_name": "Les Plantes, Propos",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E4",
+   "original_number": 4,
+   "original_name": "Le Ciel, Dépouillement",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E5",
+   "original_number": 5,
+   "original_name": "L'Homme et les Quadrupèdes, Voyage",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E6",
+   "original_number": 6,
+   "original_name": "Les Astres, La Nuit",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E7",
+   "original_number": 7,
+   "original_name": "Les Oiseaux et les Poissons, L'Appui",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E8",
+   "original_number": 8,
+   "original_name": "Le Repos, la Questionnante",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E9",
+   "original_number": 9,
+   "original_name": "La Justice, Le Légiste",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E10",
+   "original_number": 10,
+   "original_name": "La Tempérance, Le Prêtre",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E11",
+   "original_number": 11,
+   "original_name": "La Force, Le Souverain",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E12",
+   "original_number": 12,
+   "original_name": "La Prudence, Le Peuple",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E13",
+   "original_number": 13,
+   "original_name": "Le Grand Prêtre, Le Mariage",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E14",
+   "original_number": 14,
+   "original_name": "Le Diable, Force Majeure",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E15",
+   "original_number": 15,
+   "original_name": "Le Magicien, La Maladie",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E16",
+   "original_number": 16,
+   "original_name": "Le Jugement Dernier",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E17",
+   "original_number": 17,
+   "original_name": "La Mort, La Mortalité",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E18",
+   "original_number": 18,
+   "original_name": "Le Capucin, Le Traître",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E19",
+   "original_number": 19,
+   "original_name": "Le Temple Foudroyé, La Misère",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E20",
+   "original_number": 20,
+   "original_name": "La Roue de Fortune",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E21",
+   "original_number": 21,
+   "original_name": "Le Despote Africain, La Dissension",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E22",
+   "original_number": 22,
+   "original_name": "Roi de Bâton, Homme de Campagne",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E23",
+   "original_number": 23,
+   "original_name": "Reine de Bâton, Femme de Campagne",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E24",
+   "original_number": 24,
+   "original_name": "Cavalier de Bâton, Le Départ",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E25",
+   "original_number": 25,
+   "original_name": "Valet de Bâton, Le Bon Étranger",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E26",
+   "original_number": 26,
+   "original_name": "Dix de Bâton, La Trahison",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E27",
+   "original_number": 27,
+   "original_name": "Neuf de Bâton, Le Retard",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E28",
+   "original_number": 28,
+   "original_name": "Huit de Bâton, La Partie de Campagne",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E29",
+   "original_number": 29,
+   "original_name": "Sept de Bâton, Le Pourparler",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E30",
+   "original_number": 30,
+   "original_name": "Six de Bâton, Le Domestique",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E31",
+   "original_number": 31,
+   "original_name": "Cinq de Bâton, L'Or",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E32",
+   "original_number": 32,
+   "original_name": "Quatre de Bâton, La Société",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E33",
+   "original_number": 33,
+   "original_name": "Trois de Bâton, Les Entreprises",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E34",
+   "original_number": 34,
+   "original_name": "Deux de Bâton, Le Chagrin",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E35",
+   "original_number": 35,
+   "original_name": "As de Bâton, La Chute",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E36",
+   "original_number": 36,
+   "original_name": "Roi de Coupe, Homme Blond",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E37",
+   "original_number": 37,
+   "original_name": "Reine de Coupe, Femme Blonde",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E38",
+   "original_number": 38,
+   "original_name": "Cavalier de Coupe, L'Arrivée",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E39",
+   "original_number": 39,
+   "original_name": "Valet de Coupe, Garçon Blond",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E40",
+   "original_number": 40,
+   "original_name": "Dix de Coupe, La Ville",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E41",
+   "original_number": 41,
+   "original_name": "Neuf de Coupe, La Victoire",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E42",
+   "original_number": 42,
+   "original_name": "Huit de Coupe, Fille Blonde",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E43",
+   "original_number": 43,
+   "original_name": "Sept de Coupe, La Pensée",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E44",
+   "original_number": 44,
+   "original_name": "Six de Coupe, Le Passé",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E45",
+   "original_number": 45,
+   "original_name": "Cinq de Coupe, L'Héritage",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E46",
+   "original_number": 46,
+   "original_name": "Quatre de Coupe, L'Ennui",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E47",
+   "original_number": 47,
+   "original_name": "Trois de Coupe, La Réussite",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E48",
+   "original_number": 48,
+   "original_name": "Deux de Coupe, L'Amour",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E49",
+   "original_number": 49,
+   "original_name": "As de Coupe, La Table",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E50",
+   "original_number": 50,
+   "original_name": "Roi d'Épée, Homme de Robe",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E51",
+   "original_number": 51,
+   "original_name": "Reine d'Épée, Le Veuvage",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E52",
+   "original_number": 52,
+   "original_name": "Cavalier d'Épée, Le Militaire",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E53",
+   "original_number": 53,
+   "original_name": "Valet d'Épée, L'Espion",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E54",
+   "original_number": 54,
+   "original_name": "Dix d'Épée, Les Pleurs",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E55",
+   "original_number": 55,
+   "original_name": "Neuf d'Épée, L'Ecclésiastique",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E56",
+   "original_number": 56,
+   "original_name": "Huit d'Épée, La Critique",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E57",
+   "original_number": 57,
+   "original_name": "Sept d'Épée, L'Espérance",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E58",
+   "original_number": 58,
+   "original_name": "Six d'Épée, La Route",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E59",
+   "original_number": 59,
+   "original_name": "Cinq d'Épée, La Perte",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E60",
+   "original_number": 60,
+   "original_name": "Quatre d'Épée, La Solitude",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E61",
+   "original_number": 61,
+   "original_name": "Trois d'Épée, L'Éloignement",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E62",
+   "original_number": 62,
+   "original_name": "Deux d'Épée, L'Amitié",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E63",
+   "original_number": 63,
+   "original_name": "As d'Épée, L'Extrême",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E64",
+   "original_number": 64,
+   "original_name": "Roi de Denier, Homme Brun",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E65",
+   "original_number": 65,
+   "original_name": "Reine de Denier, Femme Brune",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E66",
+   "original_number": 66,
+   "original_name": "Cavalier de Denier, L'Utilité",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E67",
+   "original_number": 67,
+   "original_name": "Valet de Denier, Garçon Brun",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E68",
+   "original_number": 68,
+   "original_name": "Dix de Denier, La Maison",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E69",
+   "original_number": 69,
+   "original_name": "Neuf de Denier, L'Effet",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E70",
+   "original_number": 70,
+   "original_name": "Huit de Denier, Fille Brune",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E71",
+   "original_number": 71,
+   "original_name": "Sept de Denier, L'Argent",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E72",
+   "original_number": 72,
+   "original_name": "Six de Denier, Le Présent",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E73",
+   "original_number": 73,
+   "original_name": "Cinq de Denier, L'Amant",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E74",
+   "original_number": 74,
+   "original_name": "Quatre de Denier, Un Présent",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E75",
+   "original_number": 75,
+   "original_name": "Trois de Denier, Le Noble",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E76",
+   "original_number": 76,
+   "original_name": "Deux de Denier, L'Embarras",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E77",
+   "original_number": 77,
+   "original_name": "As de Denier, Le Parfait Contentement",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  },
+  {
+   "deck_id": "grand_etteilla",
+   "card_id": "E78",
+   "original_number": 78,
+   "original_name": "La Folie",
+   "historical_status": "not_checked",
+   "correspondences": [
+    {
+     "system_id": null,
+     "relationship_type": "none",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": null,
+     "historicity": "unverified",
+     "source_references": [],
+     "review_status": "pending",
+     "review_notes": "Correspondência cabalística não estabelecida: não há tabela de equivalência documentada e aprovada entre o Grand Etteilla e um sistema hermético."
+    }
+   ]
+  }
+ ]
+}

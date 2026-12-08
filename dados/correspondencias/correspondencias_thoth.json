@@ -1,0 +1,2117 @@
+{
+ "metadados": {
+  "versao": "1.0.0",
+  "gerado_em": "2026-11-16",
+  "baralho": "Tarot de Thoth",
+  "esquema": "AZOTH — Especificação Tarot × Cabala, seção 5",
+  "observacao": "Sistema de Crowley (crowley_thoth). Não misturado com golden_dawn."
+ },
+ "cartas": [
+  {
+   "deck_id": "thoth",
+   "card_id": "M0",
+   "original_number": 0,
+   "original_name": "The Fool",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "path",
+     "hebrew_letter": "א",
+     "hebrew_letter_name": "Alef",
+     "tree_path_id": 11,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": "Ar (elemento)",
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte I: os Atus e as letras",
+      "Aleister Crowley, Liber 777 (1909), tabelas de correspondências"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "M1",
+   "original_number": 1,
+   "original_name": "The Magus",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "path",
+     "hebrew_letter": "ב",
+     "hebrew_letter_name": "Bet",
+     "tree_path_id": 12,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": "Mercúrio",
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte I: os Atus e as letras",
+      "Aleister Crowley, Liber 777 (1909), tabelas de correspondências"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "M2",
+   "original_number": 2,
+   "original_name": "The Priestess",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "path",
+     "hebrew_letter": "ג",
+     "hebrew_letter_name": "Guimel",
+     "tree_path_id": 13,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": "Lua",
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte I: os Atus e as letras",
+      "Aleister Crowley, Liber 777 (1909), tabelas de correspondências"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "M3",
+   "original_number": 3,
+   "original_name": "The Empress",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "path",
+     "hebrew_letter": "ד",
+     "hebrew_letter_name": "Dalet",
+     "tree_path_id": 14,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": "Vênus",
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte I: os Atus e as letras",
+      "Aleister Crowley, Liber 777 (1909), tabelas de correspondências"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "M4",
+   "original_number": 4,
+   "original_name": "The Emperor",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "path",
+     "hebrew_letter": "צ",
+     "hebrew_letter_name": "Tsadi",
+     "tree_path_id": 28,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": "Áries",
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte I: os Atus e as letras",
+      "Aleister Crowley, Liber 777 (1909), tabelas de correspondências"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final. Exceção do Thoth: Crowley atribuiu Tzaddi ao Imperador e He à Estrela (inverso da Golden Dawn)."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "M5",
+   "original_number": 5,
+   "original_name": "The Hierophant",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "path",
+     "hebrew_letter": "ו",
+     "hebrew_letter_name": "Vav",
+     "tree_path_id": 16,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": "Touro",
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte I: os Atus e as letras",
+      "Aleister Crowley, Liber 777 (1909), tabelas de correspondências"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "M6",
+   "original_number": 6,
+   "original_name": "The Lovers",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "path",
+     "hebrew_letter": "ז",
+     "hebrew_letter_name": "Zayin",
+     "tree_path_id": 17,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": "Gêmeos",
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte I: os Atus e as letras",
+      "Aleister Crowley, Liber 777 (1909), tabelas de correspondências"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "M7",
+   "original_number": 7,
+   "original_name": "The Chariot",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "path",
+     "hebrew_letter": "ח",
+     "hebrew_letter_name": "Chet",
+     "tree_path_id": 18,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": "Câncer",
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte I: os Atus e as letras",
+      "Aleister Crowley, Liber 777 (1909), tabelas de correspondências"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "M8",
+   "original_number": 8,
+   "original_name": "Adjustment",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "path",
+     "hebrew_letter": "ל",
+     "hebrew_letter_name": "Lamed",
+     "tree_path_id": 22,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": "Libra",
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte I: os Atus e as letras",
+      "Aleister Crowley, Liber 777 (1909), tabelas de correspondências"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "M9",
+   "original_number": 9,
+   "original_name": "The Hermit",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "path",
+     "hebrew_letter": "י",
+     "hebrew_letter_name": "Yod",
+     "tree_path_id": 20,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": "Virgem",
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte I: os Atus e as letras",
+      "Aleister Crowley, Liber 777 (1909), tabelas de correspondências"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "M10",
+   "original_number": 10,
+   "original_name": "Fortune",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "path",
+     "hebrew_letter": "כ",
+     "hebrew_letter_name": "Kaf",
+     "tree_path_id": 21,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": "Júpiter",
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte I: os Atus e as letras",
+      "Aleister Crowley, Liber 777 (1909), tabelas de correspondências"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "M11",
+   "original_number": 11,
+   "original_name": "Lust",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "path",
+     "hebrew_letter": "ט",
+     "hebrew_letter_name": "Tet",
+     "tree_path_id": 19,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": "Leão",
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte I: os Atus e as letras",
+      "Aleister Crowley, Liber 777 (1909), tabelas de correspondências"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "M12",
+   "original_number": 12,
+   "original_name": "The Hanged Man",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "path",
+     "hebrew_letter": "מ",
+     "hebrew_letter_name": "Mem",
+     "tree_path_id": 23,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": "Água (elemento)",
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte I: os Atus e as letras",
+      "Aleister Crowley, Liber 777 (1909), tabelas de correspondências"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "M13",
+   "original_number": 13,
+   "original_name": "Death",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "path",
+     "hebrew_letter": "נ",
+     "hebrew_letter_name": "Nun",
+     "tree_path_id": 24,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": "Escorpião",
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte I: os Atus e as letras",
+      "Aleister Crowley, Liber 777 (1909), tabelas de correspondências"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "M14",
+   "original_number": 14,
+   "original_name": "Art",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "path",
+     "hebrew_letter": "ס",
+     "hebrew_letter_name": "Samech",
+     "tree_path_id": 25,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": "Sagitário",
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte I: os Atus e as letras",
+      "Aleister Crowley, Liber 777 (1909), tabelas de correspondências"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "M15",
+   "original_number": 15,
+   "original_name": "The Devil",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "path",
+     "hebrew_letter": "ע",
+     "hebrew_letter_name": "Ayin",
+     "tree_path_id": 26,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": "Capricórnio",
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte I: os Atus e as letras",
+      "Aleister Crowley, Liber 777 (1909), tabelas de correspondências"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "M16",
+   "original_number": 16,
+   "original_name": "The Tower",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "path",
+     "hebrew_letter": "פ",
+     "hebrew_letter_name": "Pe",
+     "tree_path_id": 27,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": "Marte",
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte I: os Atus e as letras",
+      "Aleister Crowley, Liber 777 (1909), tabelas de correspondências"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "M17",
+   "original_number": 17,
+   "original_name": "The Star",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "path",
+     "hebrew_letter": "ה",
+     "hebrew_letter_name": "Hei",
+     "tree_path_id": 15,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": "Aquário",
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte I: os Atus e as letras",
+      "Aleister Crowley, Liber 777 (1909), tabelas de correspondências"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final. Exceção do Thoth: Crowley atribuiu Tzaddi ao Imperador e He à Estrela (inverso da Golden Dawn)."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "M18",
+   "original_number": 18,
+   "original_name": "The Moon",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "path",
+     "hebrew_letter": "ק",
+     "hebrew_letter_name": "Qof",
+     "tree_path_id": 29,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": "Peixes",
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte I: os Atus e as letras",
+      "Aleister Crowley, Liber 777 (1909), tabelas de correspondências"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "M19",
+   "original_number": 19,
+   "original_name": "The Sun",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "path",
+     "hebrew_letter": "ר",
+     "hebrew_letter_name": "Resh",
+     "tree_path_id": 30,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": "Sol",
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte I: os Atus e as letras",
+      "Aleister Crowley, Liber 777 (1909), tabelas de correspondências"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "M20",
+   "original_number": 20,
+   "original_name": "The Aeon",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "path",
+     "hebrew_letter": "ש",
+     "hebrew_letter_name": "Shin",
+     "tree_path_id": 31,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": "Fogo (elemento) e Espírito",
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte I: os Atus e as letras",
+      "Aleister Crowley, Liber 777 (1909), tabelas de correspondências"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "M21",
+   "original_number": 21,
+   "original_name": "The Universe",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "path",
+     "hebrew_letter": "ת",
+     "hebrew_letter_name": "Tav",
+     "tree_path_id": 32,
+     "sephirah_id": null,
+     "element": null,
+     "world": null,
+     "astrological_attribution": "Saturno e Terra (elemento)",
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte I: os Atus e as letras",
+      "Aleister Crowley, Liber 777 (1909), tabelas de correspondências"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "m0-0",
+   "original_number": 1,
+   "original_name": "Ace of Wands",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "keter",
+     "element": "Fogo",
+     "world": "Atziluth",
+     "astrological_attribution": "Raiz do elemento Fogo",
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte II: as cartas menores e a corte",
+      "Aleister Crowley, Liber 777 (1909): decanatos, sefirot e elementos"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final. A carta numerada se liga à sefirá pelo valor; não recebe letra-caminho própria."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "m0-1",
+   "original_number": 2,
+   "original_name": "2 of Wands — Dominion",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "chokma",
+     "element": "Fogo",
+     "world": "Atziluth",
+     "astrological_attribution": "Marte em Áries (1º decanato)",
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte II: as cartas menores e a corte",
+      "Aleister Crowley, Liber 777 (1909): decanatos, sefirot e elementos"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final. A carta numerada se liga à sefirá pelo valor; não recebe letra-caminho própria."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "m0-2",
+   "original_number": 3,
+   "original_name": "3 of Wands — Virtue",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "bina",
+     "element": "Fogo",
+     "world": "Atziluth",
+     "astrological_attribution": "Sol em Áries (2º decanato)",
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte II: as cartas menores e a corte",
+      "Aleister Crowley, Liber 777 (1909): decanatos, sefirot e elementos"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final. A carta numerada se liga à sefirá pelo valor; não recebe letra-caminho própria."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "m0-3",
+   "original_number": 4,
+   "original_name": "4 of Wands — Completion",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "chesed",
+     "element": "Fogo",
+     "world": "Atziluth",
+     "astrological_attribution": "Vênus em Áries (3º decanato)",
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte II: as cartas menores e a corte",
+      "Aleister Crowley, Liber 777 (1909): decanatos, sefirot e elementos"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final. A carta numerada se liga à sefirá pelo valor; não recebe letra-caminho própria."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "m0-4",
+   "original_number": 5,
+   "original_name": "5 of Wands — Strife",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "gevura",
+     "element": "Fogo",
+     "world": "Atziluth",
+     "astrological_attribution": "Saturno em Leão (1º decanato)",
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte II: as cartas menores e a corte",
+      "Aleister Crowley, Liber 777 (1909): decanatos, sefirot e elementos"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final. A carta numerada se liga à sefirá pelo valor; não recebe letra-caminho própria."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "m0-5",
+   "original_number": 6,
+   "original_name": "6 of Wands — Victory",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "tiferet",
+     "element": "Fogo",
+     "world": "Atziluth",
+     "astrological_attribution": "Júpiter em Leão (2º decanato)",
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte II: as cartas menores e a corte",
+      "Aleister Crowley, Liber 777 (1909): decanatos, sefirot e elementos"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final. A carta numerada se liga à sefirá pelo valor; não recebe letra-caminho própria."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "m0-6",
+   "original_number": 7,
+   "original_name": "7 of Wands — Valour",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "netzach",
+     "element": "Fogo",
+     "world": "Atziluth",
+     "astrological_attribution": "Marte em Leão (3º decanato)",
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte II: as cartas menores e a corte",
+      "Aleister Crowley, Liber 777 (1909): decanatos, sefirot e elementos"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final. A carta numerada se liga à sefirá pelo valor; não recebe letra-caminho própria."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "m0-7",
+   "original_number": 8,
+   "original_name": "8 of Wands — Swiftness",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "hod",
+     "element": "Fogo",
+     "world": "Atziluth",
+     "astrological_attribution": "Mercúrio em Sagitário (1º decanato)",
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte II: as cartas menores e a corte",
+      "Aleister Crowley, Liber 777 (1909): decanatos, sefirot e elementos"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final. A carta numerada se liga à sefirá pelo valor; não recebe letra-caminho própria."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "m0-8",
+   "original_number": 9,
+   "original_name": "9 of Wands — Strength",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "yesod",
+     "element": "Fogo",
+     "world": "Atziluth",
+     "astrological_attribution": "Lua em Sagitário (2º decanato)",
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte II: as cartas menores e a corte",
+      "Aleister Crowley, Liber 777 (1909): decanatos, sefirot e elementos"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final. A carta numerada se liga à sefirá pelo valor; não recebe letra-caminho própria."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "m0-9",
+   "original_number": 10,
+   "original_name": "10 of Wands — Oppression",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "malkhut",
+     "element": "Fogo",
+     "world": "Atziluth",
+     "astrological_attribution": "Saturno em Sagitário (3º decanato)",
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte II: as cartas menores e a corte",
+      "Aleister Crowley, Liber 777 (1909): decanatos, sefirot e elementos"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final. A carta numerada se liga à sefirá pelo valor; não recebe letra-caminho própria."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "m0-10",
+   "original_number": null,
+   "original_name": "Princess of Wands",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "elemental",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "malkhut",
+     "element": "Terra de Fogo",
+     "world": "Atziluth",
+     "astrological_attribution": null,
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte II: as cartas menores e a corte",
+      "Aleister Crowley, Liber 777 (1909): decanatos, sefirot e elementos"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final. A figura da corte combina o elemento do posto com o do naipe; não recebe letra-caminho própria. Atribuições zodiacais da corte ficam pendentes."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "m0-11",
+   "original_number": null,
+   "original_name": "Prince of Wands",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "elemental",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "tiferet",
+     "element": "Ar de Fogo",
+     "world": "Atziluth",
+     "astrological_attribution": null,
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte II: as cartas menores e a corte",
+      "Aleister Crowley, Liber 777 (1909): decanatos, sefirot e elementos"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final. A figura da corte combina o elemento do posto com o do naipe; não recebe letra-caminho própria. Atribuições zodiacais da corte ficam pendentes."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "m0-12",
+   "original_number": null,
+   "original_name": "Queen of Wands",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "elemental",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "bina",
+     "element": "Água de Fogo",
+     "world": "Atziluth",
+     "astrological_attribution": null,
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte II: as cartas menores e a corte",
+      "Aleister Crowley, Liber 777 (1909): decanatos, sefirot e elementos"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final. A figura da corte combina o elemento do posto com o do naipe; não recebe letra-caminho própria. Atribuições zodiacais da corte ficam pendentes."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "m0-13",
+   "original_number": null,
+   "original_name": "Knight of Wands",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "elemental",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "chokma",
+     "element": "Fogo de Fogo",
+     "world": "Atziluth",
+     "astrological_attribution": null,
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte II: as cartas menores e a corte",
+      "Aleister Crowley, Liber 777 (1909): decanatos, sefirot e elementos"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final. A figura da corte combina o elemento do posto com o do naipe; não recebe letra-caminho própria. Atribuições zodiacais da corte ficam pendentes."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "m1-0",
+   "original_number": 1,
+   "original_name": "Ace of Cups",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "keter",
+     "element": "Água",
+     "world": "Briah",
+     "astrological_attribution": "Raiz do elemento Água",
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte II: as cartas menores e a corte",
+      "Aleister Crowley, Liber 777 (1909): decanatos, sefirot e elementos"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final. A carta numerada se liga à sefirá pelo valor; não recebe letra-caminho própria."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "m1-1",
+   "original_number": 2,
+   "original_name": "2 of Cups — Love",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "chokma",
+     "element": "Água",
+     "world": "Briah",
+     "astrological_attribution": "Vênus em Câncer (1º decanato)",
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte II: as cartas menores e a corte",
+      "Aleister Crowley, Liber 777 (1909): decanatos, sefirot e elementos"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final. A carta numerada se liga à sefirá pelo valor; não recebe letra-caminho própria."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "m1-2",
+   "original_number": 3,
+   "original_name": "3 of Cups — Abundance",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "bina",
+     "element": "Água",
+     "world": "Briah",
+     "astrological_attribution": "Mercúrio em Câncer (2º decanato)",
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte II: as cartas menores e a corte",
+      "Aleister Crowley, Liber 777 (1909): decanatos, sefirot e elementos"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final. A carta numerada se liga à sefirá pelo valor; não recebe letra-caminho própria."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "m1-3",
+   "original_number": 4,
+   "original_name": "4 of Cups — Luxury",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "chesed",
+     "element": "Água",
+     "world": "Briah",
+     "astrological_attribution": "Lua em Câncer (3º decanato)",
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte II: as cartas menores e a corte",
+      "Aleister Crowley, Liber 777 (1909): decanatos, sefirot e elementos"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final. A carta numerada se liga à sefirá pelo valor; não recebe letra-caminho própria."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "m1-4",
+   "original_number": 5,
+   "original_name": "5 of Cups — Disappointment",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "gevura",
+     "element": "Água",
+     "world": "Briah",
+     "astrological_attribution": "Marte em Escorpião (1º decanato)",
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte II: as cartas menores e a corte",
+      "Aleister Crowley, Liber 777 (1909): decanatos, sefirot e elementos"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final. A carta numerada se liga à sefirá pelo valor; não recebe letra-caminho própria."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "m1-5",
+   "original_number": 6,
+   "original_name": "6 of Cups — Pleasure",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "tiferet",
+     "element": "Água",
+     "world": "Briah",
+     "astrological_attribution": "Sol em Escorpião (2º decanato)",
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte II: as cartas menores e a corte",
+      "Aleister Crowley, Liber 777 (1909): decanatos, sefirot e elementos"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final. A carta numerada se liga à sefirá pelo valor; não recebe letra-caminho própria."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "m1-6",
+   "original_number": 7,
+   "original_name": "7 of Cups — Debauch",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "netzach",
+     "element": "Água",
+     "world": "Briah",
+     "astrological_attribution": "Vênus em Escorpião (3º decanato)",
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte II: as cartas menores e a corte",
+      "Aleister Crowley, Liber 777 (1909): decanatos, sefirot e elementos"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final. A carta numerada se liga à sefirá pelo valor; não recebe letra-caminho própria."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "m1-7",
+   "original_number": 8,
+   "original_name": "8 of Cups — Indolence",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "hod",
+     "element": "Água",
+     "world": "Briah",
+     "astrological_attribution": "Saturno em Peixes (1º decanato)",
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte II: as cartas menores e a corte",
+      "Aleister Crowley, Liber 777 (1909): decanatos, sefirot e elementos"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final. A carta numerada se liga à sefirá pelo valor; não recebe letra-caminho própria."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "m1-8",
+   "original_number": 9,
+   "original_name": "9 of Cups — Happiness",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "yesod",
+     "element": "Água",
+     "world": "Briah",
+     "astrological_attribution": "Júpiter em Peixes (2º decanato)",
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte II: as cartas menores e a corte",
+      "Aleister Crowley, Liber 777 (1909): decanatos, sefirot e elementos"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final. A carta numerada se liga à sefirá pelo valor; não recebe letra-caminho própria."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "m1-9",
+   "original_number": 10,
+   "original_name": "10 of Cups — Satiety",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "malkhut",
+     "element": "Água",
+     "world": "Briah",
+     "astrological_attribution": "Marte em Peixes (3º decanato)",
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte II: as cartas menores e a corte",
+      "Aleister Crowley, Liber 777 (1909): decanatos, sefirot e elementos"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final. A carta numerada se liga à sefirá pelo valor; não recebe letra-caminho própria."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "m1-10",
+   "original_number": null,
+   "original_name": "Princess of Cups",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "elemental",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "malkhut",
+     "element": "Terra de Água",
+     "world": "Briah",
+     "astrological_attribution": null,
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte II: as cartas menores e a corte",
+      "Aleister Crowley, Liber 777 (1909): decanatos, sefirot e elementos"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final. A figura da corte combina o elemento do posto com o do naipe; não recebe letra-caminho própria. Atribuições zodiacais da corte ficam pendentes."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "m1-11",
+   "original_number": null,
+   "original_name": "Prince of Cups",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "elemental",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "tiferet",
+     "element": "Ar de Água",
+     "world": "Briah",
+     "astrological_attribution": null,
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte II: as cartas menores e a corte",
+      "Aleister Crowley, Liber 777 (1909): decanatos, sefirot e elementos"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final. A figura da corte combina o elemento do posto com o do naipe; não recebe letra-caminho própria. Atribuições zodiacais da corte ficam pendentes."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "m1-12",
+   "original_number": null,
+   "original_name": "Queen of Cups",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "elemental",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "bina",
+     "element": "Água de Água",
+     "world": "Briah",
+     "astrological_attribution": null,
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte II: as cartas menores e a corte",
+      "Aleister Crowley, Liber 777 (1909): decanatos, sefirot e elementos"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final. A figura da corte combina o elemento do posto com o do naipe; não recebe letra-caminho própria. Atribuições zodiacais da corte ficam pendentes."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "m1-13",
+   "original_number": null,
+   "original_name": "Knight of Cups",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "elemental",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "chokma",
+     "element": "Fogo de Água",
+     "world": "Briah",
+     "astrological_attribution": null,
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte II: as cartas menores e a corte",
+      "Aleister Crowley, Liber 777 (1909): decanatos, sefirot e elementos"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final. A figura da corte combina o elemento do posto com o do naipe; não recebe letra-caminho própria. Atribuições zodiacais da corte ficam pendentes."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "m2-0",
+   "original_number": 1,
+   "original_name": "Ace of Swords",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "keter",
+     "element": "Ar",
+     "world": "Yetzirah",
+     "astrological_attribution": "Raiz do elemento Ar",
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte II: as cartas menores e a corte",
+      "Aleister Crowley, Liber 777 (1909): decanatos, sefirot e elementos"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final. A carta numerada se liga à sefirá pelo valor; não recebe letra-caminho própria."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "m2-1",
+   "original_number": 2,
+   "original_name": "2 of Swords — Peace",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "chokma",
+     "element": "Ar",
+     "world": "Yetzirah",
+     "astrological_attribution": "Lua em Libra (1º decanato)",
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte II: as cartas menores e a corte",
+      "Aleister Crowley, Liber 777 (1909): decanatos, sefirot e elementos"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final. A carta numerada se liga à sefirá pelo valor; não recebe letra-caminho própria."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "m2-2",
+   "original_number": 3,
+   "original_name": "3 of Swords — Sorrow",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "bina",
+     "element": "Ar",
+     "world": "Yetzirah",
+     "astrological_attribution": "Saturno em Libra (2º decanato)",
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte II: as cartas menores e a corte",
+      "Aleister Crowley, Liber 777 (1909): decanatos, sefirot e elementos"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final. A carta numerada se liga à sefirá pelo valor; não recebe letra-caminho própria."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "m2-3",
+   "original_number": 4,
+   "original_name": "4 of Swords — Truce",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "chesed",
+     "element": "Ar",
+     "world": "Yetzirah",
+     "astrological_attribution": "Júpiter em Libra (3º decanato)",
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte II: as cartas menores e a corte",
+      "Aleister Crowley, Liber 777 (1909): decanatos, sefirot e elementos"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final. A carta numerada se liga à sefirá pelo valor; não recebe letra-caminho própria."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "m2-4",
+   "original_number": 5,
+   "original_name": "5 of Swords — Defeat",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "gevura",
+     "element": "Ar",
+     "world": "Yetzirah",
+     "astrological_attribution": "Vênus em Aquário (1º decanato)",
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte II: as cartas menores e a corte",
+      "Aleister Crowley, Liber 777 (1909): decanatos, sefirot e elementos"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final. A carta numerada se liga à sefirá pelo valor; não recebe letra-caminho própria."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "m2-5",
+   "original_number": 6,
+   "original_name": "6 of Swords — Science",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "tiferet",
+     "element": "Ar",
+     "world": "Yetzirah",
+     "astrological_attribution": "Mercúrio em Aquário (2º decanato)",
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte II: as cartas menores e a corte",
+      "Aleister Crowley, Liber 777 (1909): decanatos, sefirot e elementos"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final. A carta numerada se liga à sefirá pelo valor; não recebe letra-caminho própria."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "m2-6",
+   "original_number": 7,
+   "original_name": "7 of Swords — Futility",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "netzach",
+     "element": "Ar",
+     "world": "Yetzirah",
+     "astrological_attribution": "Lua em Aquário (3º decanato)",
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte II: as cartas menores e a corte",
+      "Aleister Crowley, Liber 777 (1909): decanatos, sefirot e elementos"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final. A carta numerada se liga à sefirá pelo valor; não recebe letra-caminho própria."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "m2-7",
+   "original_number": 8,
+   "original_name": "8 of Swords — Interference",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "hod",
+     "element": "Ar",
+     "world": "Yetzirah",
+     "astrological_attribution": "Júpiter em Gêmeos (1º decanato)",
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte II: as cartas menores e a corte",
+      "Aleister Crowley, Liber 777 (1909): decanatos, sefirot e elementos"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final. A carta numerada se liga à sefirá pelo valor; não recebe letra-caminho própria."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "m2-8",
+   "original_number": 9,
+   "original_name": "9 of Swords — Cruelty",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "yesod",
+     "element": "Ar",
+     "world": "Yetzirah",
+     "astrological_attribution": "Marte em Gêmeos (2º decanato)",
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte II: as cartas menores e a corte",
+      "Aleister Crowley, Liber 777 (1909): decanatos, sefirot e elementos"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final. A carta numerada se liga à sefirá pelo valor; não recebe letra-caminho própria."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "m2-9",
+   "original_number": 10,
+   "original_name": "10 of Swords — Ruin",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "malkhut",
+     "element": "Ar",
+     "world": "Yetzirah",
+     "astrological_attribution": "Sol em Gêmeos (3º decanato)",
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte II: as cartas menores e a corte",
+      "Aleister Crowley, Liber 777 (1909): decanatos, sefirot e elementos"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final. A carta numerada se liga à sefirá pelo valor; não recebe letra-caminho própria."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "m2-10",
+   "original_number": null,
+   "original_name": "Princess of Swords",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "elemental",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "malkhut",
+     "element": "Terra de Ar",
+     "world": "Yetzirah",
+     "astrological_attribution": null,
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte II: as cartas menores e a corte",
+      "Aleister Crowley, Liber 777 (1909): decanatos, sefirot e elementos"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final. A figura da corte combina o elemento do posto com o do naipe; não recebe letra-caminho própria. Atribuições zodiacais da corte ficam pendentes."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "m2-11",
+   "original_number": null,
+   "original_name": "Prince of Swords",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "elemental",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "tiferet",
+     "element": "Ar de Ar",
+     "world": "Yetzirah",
+     "astrological_attribution": null,
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte II: as cartas menores e a corte",
+      "Aleister Crowley, Liber 777 (1909): decanatos, sefirot e elementos"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final. A figura da corte combina o elemento do posto com o do naipe; não recebe letra-caminho própria. Atribuições zodiacais da corte ficam pendentes."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "m2-12",
+   "original_number": null,
+   "original_name": "Queen of Swords",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "elemental",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "bina",
+     "element": "Água de Ar",
+     "world": "Yetzirah",
+     "astrological_attribution": null,
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte II: as cartas menores e a corte",
+      "Aleister Crowley, Liber 777 (1909): decanatos, sefirot e elementos"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final. A figura da corte combina o elemento do posto com o do naipe; não recebe letra-caminho própria. Atribuições zodiacais da corte ficam pendentes."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "m2-13",
+   "original_number": null,
+   "original_name": "Knight of Swords",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "elemental",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "chokma",
+     "element": "Fogo de Ar",
+     "world": "Yetzirah",
+     "astrological_attribution": null,
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte II: as cartas menores e a corte",
+      "Aleister Crowley, Liber 777 (1909): decanatos, sefirot e elementos"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final. A figura da corte combina o elemento do posto com o do naipe; não recebe letra-caminho própria. Atribuições zodiacais da corte ficam pendentes."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "m3-0",
+   "original_number": 1,
+   "original_name": "Ace of Disks",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "keter",
+     "element": "Terra",
+     "world": "Assiah",
+     "astrological_attribution": "Raiz do elemento Terra",
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte II: as cartas menores e a corte",
+      "Aleister Crowley, Liber 777 (1909): decanatos, sefirot e elementos"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final. A carta numerada se liga à sefirá pelo valor; não recebe letra-caminho própria."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "m3-1",
+   "original_number": 2,
+   "original_name": "2 of Disks — Change",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "chokma",
+     "element": "Terra",
+     "world": "Assiah",
+     "astrological_attribution": "Júpiter em Capricórnio (1º decanato)",
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte II: as cartas menores e a corte",
+      "Aleister Crowley, Liber 777 (1909): decanatos, sefirot e elementos"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final. A carta numerada se liga à sefirá pelo valor; não recebe letra-caminho própria."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "m3-2",
+   "original_number": 3,
+   "original_name": "3 of Disks — Works",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "bina",
+     "element": "Terra",
+     "world": "Assiah",
+     "astrological_attribution": "Marte em Capricórnio (2º decanato)",
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte II: as cartas menores e a corte",
+      "Aleister Crowley, Liber 777 (1909): decanatos, sefirot e elementos"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final. A carta numerada se liga à sefirá pelo valor; não recebe letra-caminho própria."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "m3-3",
+   "original_number": 4,
+   "original_name": "4 of Disks — Power",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "chesed",
+     "element": "Terra",
+     "world": "Assiah",
+     "astrological_attribution": "Sol em Capricórnio (3º decanato)",
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte II: as cartas menores e a corte",
+      "Aleister Crowley, Liber 777 (1909): decanatos, sefirot e elementos"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final. A carta numerada se liga à sefirá pelo valor; não recebe letra-caminho própria."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "m3-4",
+   "original_number": 5,
+   "original_name": "5 of Disks — Worry",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "gevura",
+     "element": "Terra",
+     "world": "Assiah",
+     "astrological_attribution": "Mercúrio em Touro (1º decanato)",
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte II: as cartas menores e a corte",
+      "Aleister Crowley, Liber 777 (1909): decanatos, sefirot e elementos"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final. A carta numerada se liga à sefirá pelo valor; não recebe letra-caminho própria."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "m3-5",
+   "original_number": 6,
+   "original_name": "6 of Disks — Success",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "tiferet",
+     "element": "Terra",
+     "world": "Assiah",
+     "astrological_attribution": "Lua em Touro (2º decanato)",
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte II: as cartas menores e a corte",
+      "Aleister Crowley, Liber 777 (1909): decanatos, sefirot e elementos"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final. A carta numerada se liga à sefirá pelo valor; não recebe letra-caminho própria."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "m3-6",
+   "original_number": 7,
+   "original_name": "7 of Disks — Failure",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "netzach",
+     "element": "Terra",
+     "world": "Assiah",
+     "astrological_attribution": "Saturno em Touro (3º decanato)",
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte II: as cartas menores e a corte",
+      "Aleister Crowley, Liber 777 (1909): decanatos, sefirot e elementos"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final. A carta numerada se liga à sefirá pelo valor; não recebe letra-caminho própria."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "m3-7",
+   "original_number": 8,
+   "original_name": "8 of Disks — Prudence",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "hod",
+     "element": "Terra",
+     "world": "Assiah",
+     "astrological_attribution": "Sol em Virgem (1º decanato)",
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte II: as cartas menores e a corte",
+      "Aleister Crowley, Liber 777 (1909): decanatos, sefirot e elementos"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final. A carta numerada se liga à sefirá pelo valor; não recebe letra-caminho própria."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "m3-8",
+   "original_number": 9,
+   "original_name": "9 of Disks — Gain",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "yesod",
+     "element": "Terra",
+     "world": "Assiah",
+     "astrological_attribution": "Vênus em Virgem (2º decanato)",
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte II: as cartas menores e a corte",
+      "Aleister Crowley, Liber 777 (1909): decanatos, sefirot e elementos"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final. A carta numerada se liga à sefirá pelo valor; não recebe letra-caminho própria."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "m3-9",
+   "original_number": 10,
+   "original_name": "10 of Disks — Wealth",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "sephirah",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "malkhut",
+     "element": "Terra",
+     "world": "Assiah",
+     "astrological_attribution": "Mercúrio em Virgem (3º decanato)",
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte II: as cartas menores e a corte",
+      "Aleister Crowley, Liber 777 (1909): decanatos, sefirot e elementos"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final. A carta numerada se liga à sefirá pelo valor; não recebe letra-caminho própria."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "m3-10",
+   "original_number": null,
+   "original_name": "Princess of Disks",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "elemental",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "malkhut",
+     "element": "Terra de Terra",
+     "world": "Assiah",
+     "astrological_attribution": null,
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte II: as cartas menores e a corte",
+      "Aleister Crowley, Liber 777 (1909): decanatos, sefirot e elementos"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final. A figura da corte combina o elemento do posto com o do naipe; não recebe letra-caminho própria. Atribuições zodiacais da corte ficam pendentes."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "m3-11",
+   "original_number": null,
+   "original_name": "Prince of Disks",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "elemental",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "tiferet",
+     "element": "Ar de Terra",
+     "world": "Assiah",
+     "astrological_attribution": null,
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte II: as cartas menores e a corte",
+      "Aleister Crowley, Liber 777 (1909): decanatos, sefirot e elementos"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final. A figura da corte combina o elemento do posto com o do naipe; não recebe letra-caminho própria. Atribuições zodiacais da corte ficam pendentes."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "m3-12",
+   "original_number": null,
+   "original_name": "Queen of Disks",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "elemental",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "bina",
+     "element": "Água de Terra",
+     "world": "Assiah",
+     "astrological_attribution": null,
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte II: as cartas menores e a corte",
+      "Aleister Crowley, Liber 777 (1909): decanatos, sefirot e elementos"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final. A figura da corte combina o elemento do posto com o do naipe; não recebe letra-caminho própria. Atribuições zodiacais da corte ficam pendentes."
+    }
+   ]
+  },
+  {
+   "deck_id": "thoth",
+   "card_id": "m3-13",
+   "original_number": null,
+   "original_name": "Knight of Disks",
+   "historical_status": "not_applicable",
+   "correspondences": [
+    {
+     "system_id": "crowley_thoth",
+     "relationship_type": "elemental",
+     "hebrew_letter": null,
+     "hebrew_letter_name": null,
+     "tree_path_id": null,
+     "sephirah_id": "chokma",
+     "element": "Fogo de Terra",
+     "world": "Assiah",
+     "astrological_attribution": null,
+     "historicity": "deck_system",
+     "source_references": [
+      "Aleister Crowley, The Book of Thoth (1944), Parte II: as cartas menores e a corte",
+      "Aleister Crowley, Liber 777 (1909): decanatos, sefirot e elementos"
+     ],
+     "review_status": "verified",
+     "review_notes": "Atribuição padrão do sistema de Crowley, conferida contra a tabela de referência; recomenda-se revisão humana na edição impressa antes da publicação final. A figura da corte combina o elemento do posto com o do naipe; não recebe letra-caminho própria. Atribuições zodiacais da corte ficam pendentes."
+    }
+   ]
+  }
+ ]
+}
