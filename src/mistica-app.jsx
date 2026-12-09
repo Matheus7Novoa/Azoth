@@ -958,6 +958,7 @@ function AzApp() {
     setOpenUnit(null); setOpenDay(null); setActiveLesson(null); setActiveChallenge(null); setScreen("arvore");
   };
   useEffect(() => { if (typeof window !== "undefined") window.__irPara = (t) => setScreen(t); }, []);   // atalho de navegação para os testes automáticos
+  useEffect(() => { if (screen === "quiz" && !activeLesson) setScreen("trilha"); else if (screen === "desafio-run" && !activeChallenge) setScreen("desafios"); }, [screen, activeLesson, activeChallenge]);   // nunca fica numa tela de lição/desafio sem conteúdo (tela vazia)
   const exportarSave = () => { try { return "AZOTH1." + btoa(unescape(encodeURIComponent(JSON.stringify(montarSave())))); } catch (e) { return ""; } };
   const importarSave = (txt) => {
     try {
@@ -1040,6 +1041,10 @@ function AzApp() {
         .az-sec { background: #0B0702 !important; color: #CA9A63 !important; border: 1.5px solid #795028 !important; border-radius: 999px !important; font-family: ${FONT_TITLE}; font-weight: 700 !important; letter-spacing: .08em; text-transform: uppercase; font-size: 13px; cursor: pointer; }
         .az-painel { background: linear-gradient(160deg, #190F05, #0B0702) !important; border: 1.5px solid #795028 !important; box-shadow: inset 0 0 0 3px #0B0702, inset 0 0 0 4px #412D1888; }
         .az-etiqueta { font-family: ${FONT_TITLE}; letter-spacing: .14em; text-transform: uppercase; }
+        /* cada tela preenche a altura da janela: o fundo da própria tela vai até o fim, sem faixas vazias */
+        .az-palco > div:not([role="dialog"]):not([aria-hidden]) { flex: 1 0 auto; }
+        .az-pagina { display: flex; flex-direction: column; }
+        .az-pagina > div { flex: 1 0 auto; }
       `}</style>
 
       <div aria-hidden style={{ position: "fixed", inset: 0, background: blueTheme ? "#0B0702" : "#0B0702", zIndex: -1, pointerEvents: "none" }} />
@@ -1054,14 +1059,8 @@ function AzApp() {
           pointerEvents: "none",
           zIndex: 0,
           display: telaCheia ? "block" : "none",
-          backgroundImage: blueBg([
-            "radial-gradient(1.3px 1.3px at 30px 40px, #CA9A63 50%, transparent 52%), radial-gradient(1px 1px at 120px 90px, #CA9A63 50%, transparent 52%), radial-gradient(1.6px 1.6px at 200px 30px, #CA9A63 50%, transparent 52%), radial-gradient(1px 1px at 70px 180px, #CA9A63 50%, transparent 52%), radial-gradient(1.5px 1.5px at 180px 220px, #CA9A63 50%, transparent 52%), radial-gradient(1px 1px at 240px 140px, #CA9A63 50%, transparent 52%)",
-            "radial-gradient(ellipse at 85% 6%, #412D18AA 0%, transparent 44%)",
-            "radial-gradient(ellipse at 8% 38%, #412D18AA 0%, transparent 50%)",
-            "radial-gradient(ellipse at 75% 72%, #412D18AA 0%, transparent 48%)",
-            "linear-gradient(180deg, #0B0702 0%, #190F05 50%, #0B0702 100%)",
-          ].join(", ")),
-          backgroundSize: "260px 260px, 260px 260px, 260px 260px, 260px 260px, 260px 260px, 260px 260px, 100% 100%, 100% 100%, 100% 100%, 100% 100%",
+          background: "radial-gradient(ellipse 90% 55% at 50% 0%, #190F05 0%, #0B0702 70%)",   /* fundo único do app: ébano da paleta, sem manchas nem pontos, para não aparecer como "vazio" atrás das telas */
+          backgroundSize: "260px 260px",
         }}
       />
       {!telaCheia && <div aria-hidden style={{ position: "absolute", inset: 0, borderRadius: 24, pointerEvents: "none", zIndex: 0, background: "radial-gradient(ellipse at 50% 0%, #190F05 0%, #0B0702 62%)" }} />}
@@ -1097,7 +1096,7 @@ function AzApp() {
           <div className="flex justify-end px-5 pt-4">{pill}</div>
         )}
 
-      <div className={telaCheia ? "flex-1" : "px-5 flex-1"} style={{ position: "relative", paddingBottom: telaCheia ? 0 : 24, paddingTop: telaCheia ? 0 : 8 }}>
+      <div className={(telaCheia ? "flex-1" : "px-5 flex-1") + " az-palco"} style={{ position: "relative", paddingBottom: telaCheia ? 0 : 24, paddingTop: telaCheia ? 0 : 8, display: "flex", flexDirection: "column" }}>
         {screen === "trilha" && (
           <AzUnidade vw={vw} go={(t) => setScreen(t)} completed={completed} unlockAll={previewMaxLevel} hearts={hearts} openUnit={openUnit} setOpenUnit={setOpenUnit} openDay={openDay} setOpenDay={setOpenDay} onStart={startLesson} materia={materiaTrilha} key={materiaTrilha} />
         )}
@@ -3181,13 +3180,35 @@ const azNomeMateria = (id) => (AZ_MAT_NOVAS[id] ? AZ_MAT_NOVAS[id].nome : id ===
 const AZ_LIBERADAS = new Set(["tarot", "cabala", "astrologia"]);
 let azAbrirEmBreve = () => {};   // o App troca por uma função que mostra o cartão
 const azLiberada = (id) => AZ_LIBERADAS.has(id === "angeologia" ? "angelologia" : id);
+/* arte nítida de cada portal fechado: ilustrações dos grimórios (arco) ou desenhos vetoriais em alta resolução (medalha) */
+const AZ_BREVE_ART = { alquimia: ["assets/fe1f78cda46c0126d0b31968915cf449.webp", "arco"], angelologia: ["assets/b91872bf1c117f83b2a6e9c171970ead.webp", "arco"], demonologia: ["assets/5deaee2eefc651ded75ac8f8e2afa425.webp", "arco"], filosofia: ["assets/9960e1e722dce368a28fbe54a3cb29ac.webp", "medalha"], golden_dawn: ["assets/f390d0a6b1192e649bae45c5f17ab718.webp", "medalha"], herbologia: ["assets/2659236702d448e0215cf8d71ab63f9d.webp", "arco"], hermetismo: ["assets/1065cbe81bbe0eb788cf6f581355dd0e.webp", "arco"], historia_magia: ["assets/a4162f8e87967e20c7224209936b1154.webp", "medalha"], magia: ["assets/b93794eaff4203acea14838f3e7ddcdb.webp", "arco"], magia_planetaria: ["assets/67d8c603c187b34b6058fbdb6ea19179.webp", "medalha"], mitologia: ["assets/6a4af251643a75349c9969b0f25588f9.webp", "arco"], numerologia: ["assets/de1aca98a2e209c2940bbdfcb8d8b306.webp", "medalha"], psicologia_junguiana: ["assets/1102679e4a98f408c48b41bd103616c6.webp", "medalha"], rituais: ["assets/991c5858b26d388a16997a8e38b89e82.webp", "arco"], runas: ["assets/76572c807c230ecb9fec1c2690ae0663.webp", "medalha"], simbolismo: ["assets/fdfb8cc5efdb779104c3f94b4f8eda1c.webp", "medalha"], thelema: ["assets/441c60faad9fc0cfefb0c4d29fbf5e80.webp", "medalha"], wicca: ["assets/d57e937942ecae184e1a896cf40711c1.webp", "medalha"], xamanismo: ["assets/b0e025158bce591e892355133fb5d59d.webp", "medalha"] };
 function AzEmBreve({ id, onClose }) {
   const n = HOME_PORTAIS_24.find((x) => x.id === id || (id === "angeologia" && x.id === "angelologia"));
   const nome = azNomeMateria(id === "angeologia" ? "angelologia" : id);
   useEffect(() => { const f = (e) => { if (e.key === "Escape") onClose(); }; window.addEventListener("keydown", f); return () => window.removeEventListener("keydown", f); }, [onClose]);
   /* recorta o próprio medalhão do portal na arte da árvore (a imagem tem 760×1088 para um espaço de 824×1180, deslocado 200 em x) */
   let arte = null;
-  if (n) {
+  const bA = AZ_BREVE_ART[id === "angeologia" ? "angelologia" : id];
+  const placa = (
+    <div style={{ position: "relative", margin: "-18px auto 0", width: "88%", maxWidth: 250, padding: "8px 10px", borderRadius: 4, background: "linear-gradient(180deg,#E9D2A2,#C9A56A)", border: "1.5px solid #8A6232", boxShadow: "0 3px 10px #0B070299", fontFamily: FONT_TITLE, fontWeight: 700, fontSize: nome.length > 14 ? 15 : 19, letterSpacing: 1.5, textTransform: "uppercase", color: "#2B1808", lineHeight: 1.15 }}>{nome}</div>
+  );
+  if (bA && bA[1] === "arco") arte = (
+    <div>
+      <div style={{ width: 210, height: 293, margin: "0 auto", borderRadius: "105px 105px 8px 8px", overflow: "hidden", border: "2px solid #CA9A63", boxShadow: "0 0 0 4px #0B0702, 0 0 0 5px #CA9A6366, 0 8px 24px #0B0702" }}>
+        <img src={bA[0]} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+      </div>
+      {placa}
+    </div>
+  );
+  else if (bA) arte = (
+    <div>
+      <div style={{ width: 220, height: 220, margin: "0 auto", borderRadius: "50%", background: "radial-gradient(circle at 50% 42%, #3A2410 0%, #190F05 62%, #0B0702 100%)", border: "2px solid #CA9A63", boxShadow: "0 0 0 4px #0B0702, 0 0 0 5px #CA9A6366, inset 0 0 30px #0B0702, 0 8px 24px #0B0702", display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <img src={bA[0]} alt="" style={{ width: "86%", height: "86%", objectFit: "contain", display: "block", filter: "drop-shadow(0 0 10px #CA8F3D55)" }} />
+      </div>
+      {placa}
+    </div>
+  );
+  else if (n) {
     const k = 760 / 824, x0 = n.cx - 56, y0 = n.cy - 50, w = 112, h = n.pl[1] + n.pl[3] + 3 - y0, E = 2.3;
     arte = (
       <div style={{ position: "relative", width: w * E, height: h * E, margin: "0 auto", borderRadius: 10, overflow: "hidden",
@@ -3345,8 +3366,12 @@ function HomeAzotoConteudo({ vw, stats, go }) {
   const achados = [...AZ_MENU.filter((m) => m.id !== "portais").map((m) => ({ k: m.id, rot: AZ_ROT[m.id], tela: m.tela })), ...HOME_PORTAIS.map((p) => ({ k: "p-" + p.id, rot: p.nome, portal: p })), ...Object.entries(AZ_MAT_NOVAS).map(([id, M]) => ({ k: "n-" + id, rot: M.nome, tela: id }))].filter((x) => !q.trim() || stNorm(x.rot).includes(stNorm(q.trim())));
   const topo = (cx, cy, r) => ({ left: px(cx - r - win.x, win.w), top: px(cy - r - win.y, win.h), width: px(2 * r, win.w), height: px(2 * r, win.h) });
   return (
-    <div style={{ width: "100%", minHeight: wide ? 0 : vh, display: "flex", flexDirection: "column", justifyContent: "center" }}>   {/* no celular a árvore fica centralizada na altura da tela */}
+    <div style={{ width: "100%", minHeight: wide ? 0 : vh, display: "flex", flexDirection: "column", justifyContent: "center", position: "relative", overflow: "hidden" }}>   {/* no celular a árvore fica centralizada na altura da tela */}
       <style>{HOME_CSS}</style>
+      {<div aria-hidden style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>   {/* as sobras ao redor da árvore (acima/abaixo no celular, dos lados em telas largas) recebem a própria arte, desfocada e escurecida, em vez de uma faixa vazia */}
+        <img src={HOME_MAIN} alt="" draggable={false} style={{ position: "absolute", inset: "-6%", width: "112%", height: "112%", objectFit: "cover", filter: "blur(16px) brightness(.42) saturate(.9)" }} />
+        <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse 120% 70% at 50% 50%, transparent 40%, #0B0702cc 100%)" }} />
+      </div>}
       <div ref={boxRef} style={{ position: "relative", width: `min(100%, ${Math.round(Math.max(250, vh - 4) * (win.w / 1180))}px)`, margin: "0 auto", aspectRatio: `${win.w} / ${win.h}`, overflow: "hidden", background: "#0B0702", containerType: "inline-size" }}>
         <img src={HOME_MAIN} alt="Azoth: estudo, prática e transformação. A árvore com os vinte e dois portais ao redor" draggable={false} style={{ position: "absolute", left: px(200 - win.x, win.w), top: px(-win.y, win.h), width: px(824, win.w), height: px(HOME_ALT, win.h), maxWidth: "none", pointerEvents: "none", userSelect: "none" }} />
 
@@ -3582,7 +3607,7 @@ function AzLeituraTiragem({ cartas, pergunta, tema, setTema }) {
 function AzTiragens({ vw, go }) {
   if (!azLiberado("leituras")) return (
     <AzPagina vw={vw} ativo="tiragens" go={go}>
-      <div style={{ background: "#0B0702", minHeight: "100%", padding: "24px 14px" }}>
+      <div style={{ background: "radial-gradient(ellipse 80% 60% at 50% 45%, #190F05 0%, #0B0702 75%)", minHeight: "100vh", padding: "24px 14px", display: "flex", flexDirection: "column", justifyContent: "center" }}>   {/* o aviso fica no centro da tela, sem sobra vazia embaixo */}
         <div style={{ width: "min(100%, 560px)", margin: "0 auto", textAlign: "center" }}>
           <img src={AZ_ART.logo_ouro.uri} alt="" aria-hidden style={{ width: 70, height: "auto", opacity: 0.85 }} />
           <h1 style={{ fontFamily: FONT_TITLE, fontWeight: 600, fontSize: 24, letterSpacing: 2, color: "#CA9A63", marginTop: 8 }}>Tiragens</h1>
@@ -5066,7 +5091,7 @@ function AzLateral({ ativo, go, largura = 200, alto = "100vh", contexto = "inici
   );
 }
 function AzPagina({ vw, ativo, go, children }) {
-  return <div style={{ width: "100%" }}><style>{AZ_CSS + HOME_CSS}</style><div style={{ width: "100%", minWidth: 0, background: AZC.noite }}>{children}</div></div>;   // o menu lateral agora é único e global (ver App)
+  return <div className="az-pagina" style={{ width: "100%" }}><style>{AZ_CSS + HOME_CSS}</style><div style={{ width: "100%", minWidth: 0, background: AZC.noite }}>{children}</div></div>;   // o menu lateral agora é único e global (ver App)
 }
 
 /* ---------- Escolha seu baralho ---------- */
