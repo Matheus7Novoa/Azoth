@@ -26,9 +26,9 @@ window.azBackend = (function () {
         var antes = sessao && sessao.user && sessao.user.id;
         sessao = s || null;
         if (ev === "PASSWORD_RECOVERY") avisar({ tipo: "recuperar" });
-        if ((sessao && sessao.user && sessao.user.id) !== antes) { perfil = null; carregarPerfil().then(function () { avisar({ tipo: sessao ? "entrou" : "saiu" }); }); }
+        if ((sessao && sessao.user && sessao.user.id) !== antes) { perfil = null; carregarPerfil().then(function () { avisar({ tipo: sessao ? "entrou" : "saiu" }); acertarFuso(); }); }
       });
-      return c.auth.getSession().then(function (r) { sessao = (r.data && r.data.session) || null; return carregarPerfil().then(function () { return c; }); });
+      return c.auth.getSession().then(function (r) { sessao = (r.data && r.data.session) || null; return carregarPerfil().then(function () { acertarFuso(); return c; }); });
     }).catch(function (e) { console.warn("[azBackend]", e); clienteP = null; return null; });
     return clienteP;
   }
@@ -43,6 +43,12 @@ window.azBackend = (function () {
     if (!cli) return null;   // (não espera clienteP: esta função roda dentro da criação dele)
     try { var r = await cli.rpc("az_meu_perfil"); perfil = (r.data && r.data[0]) || null; } catch (e) { perfil = null; }
     return perfil;
+  }
+  function acertarFuso() {
+    try {
+      var f = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      if (sessao && perfil && f && perfil.fuso !== f) cli.from("profiles").update({ fuso: f }).eq("id", sessao.user.id).then(function () { if (perfil) perfil.fuso = f; });
+    } catch (e) { /* segue */ }
   }
   function erroPt(e) {
     var m = (e && (e.message || e.error_description)) || String(e || "Erro desconhecido.");
@@ -92,7 +98,7 @@ window.azBackend = (function () {
     sair: function () { return exec(function (c) { return c.auth.signOut(); }); },
     atualizarPerfil: function (campos) {
       var id = precisaConta(), ok = {};
-      ["username", "nome_completo", "signo", "avatar_url", "ranking_publico"].forEach(function (k) { if (campos[k] !== undefined) ok[k] = campos[k]; });
+      ["username", "nome_completo", "signo", "avatar_url", "ranking_publico", "fuso", "notif_vidas", "notif_ofensiva", "notif_atualizacoes"].forEach(function (k) { if (campos[k] !== undefined) ok[k] = campos[k]; });
       return exec(function (c) { return c.from("profiles").update(ok).eq("id", id); }).then(carregarPerfil).then(function (p) { avisar({ tipo: "perfil" }); return p; });
     },
 
@@ -148,6 +154,45 @@ window.azBackend = (function () {
     ranking: {
       top: function (n) { return exec(function (c) { return c.rpc("az_ranking", { limite: n || 50 }); }); },
       minha: function () { if (!sessao) return Promise.resolve(null); return exec(function (c) { return c.rpc("az_minha_posicao"); }).then(function (d) { return (d && d[0]) || null; }); },
+    },
+
+    /* ---------- notificações ---------- */
+    avisos: function () { return exec(function (c) { return c.from("avisos").select("id, titulo, corpo, criado_em").order("criado_em", { ascending: false }).limit(20); }); },
+    push: {
+      /* "nao-suportado" · "ios-instalar" (iPhone fora da Tela de Início) · "bloqueado" · "ativo" · "inativo" */
+      estado: async function () {
+        var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+        var instalado = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+        if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) return ios && !instalado ? "ios-instalar" : "nao-suportado";
+        if (Notification.permission === "denied") return "bloqueado";
+        try {
+          var reg = await navigator.serviceWorker.getRegistration();
+          var sub = reg && (await reg.pushManager.getSubscription());
+          return sub && Notification.permission === "granted" ? "ativo" : "inativo";
+        } catch (e) { return "inativo"; }
+      },
+      ativar: async function () {
+        precisaConta();
+        var chave = await exec(function (c) { return c.from("az_config").select("valor").eq("chave", "publica_vapid").maybeSingle(); });
+        if (!chave || !chave.valor) throw new Error("As notificações ainda não foram configuradas no servidor (veja BACKEND.md).");
+        var reg = await navigator.serviceWorker.register("sw.js");
+        await navigator.serviceWorker.ready;
+        var perm = await Notification.requestPermission();
+        if (perm !== "granted") throw new Error(perm === "denied" ? "As notificações foram bloqueadas. Libere-as nas configurações do navegador para este site." : "Permissão não concedida.");
+        var b64 = chave.valor.replace(/-/g, "+").replace(/_/g, "/"); b64 += "===".slice((b64.length + 3) % 4);
+        var raw = atob(b64), bytes = new Uint8Array(raw.length); for (var i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+        var sub = (await reg.pushManager.getSubscription()) || (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bytes }));
+        var j = sub.toJSON(), fuso = null;
+        try { fuso = Intl.DateTimeFormat().resolvedOptions().timeZone || null; } catch (e) { /* segue */ }
+        await exec(function (c) { return c.rpc("az_registrar_push", { p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth, p_fuso: fuso }); });
+        return true;
+      },
+      desativar: async function () {
+        var reg = await navigator.serviceWorker.getRegistration();
+        var sub = reg && (await reg.pushManager.getSubscription());
+        if (sub) { var ep = sub.endpoint; await sub.unsubscribe(); if (sessao) await exec(function (c) { return c.rpc("az_remover_push", { p_endpoint: ep }); }).catch(function () {}); }
+        return true;
+      },
     },
 
     /* ---------- certificados ---------- */

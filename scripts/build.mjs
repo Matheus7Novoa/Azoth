@@ -46,6 +46,8 @@ export function build() {
   if (existsSync(join(raiz, "assets"))) for (const f of readdirSync(join(raiz, "assets"))) copyFileSync(join(raiz, "assets", f), join(raiz, "docs/assets", f));
   writeFileSync(join(raiz, "docs/.nojekyll"), "");
   if (existsSync(join(raiz, "config.js"))) copyFileSync(join(raiz, "config.js"), join(raiz, "docs/config.js"));
+  // notificações e "adicionar à tela de início": service worker, manifesto e ícones
+  for (const f of ["sw.js", "manifest.webmanifest", "icone-192.png", "icone-512.png"]) copyFileSync(join(raiz, "template", f), join(raiz, "docs", f));
   console.log(`✔ docs/index.html gerado (${(html.length / 1048576).toFixed(1)} MB) em ${Date.now() - t0} ms`);
 }
 

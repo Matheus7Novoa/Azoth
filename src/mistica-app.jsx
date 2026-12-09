@@ -195,6 +195,10 @@ const LEVEL_XP_STEP = 60;
    atividade = cada questão; módulo = cada lição de um dia; cada recompensa é concedida uma única vez */
 const AZ_XP = { atividadeCorreta: 10, moduloConcluido: 20, moduloPerfeito: 30, diaConcluido: 50, diaPerfeito: 100 };
 const azNivel = (xp) => Math.floor(Math.max(0, xp) / 1000) + 1;
+/* sistema de progressão: título conforme o nível */
+const AZ_TITULOS = [[1, "Noviço"], [10, "Estudante"], [25, "Iniciado"], [50, "Adepto"], [100, "Magista"], [250, "Hierofante"]];
+const azTitulo = (nivel) => AZ_TITULOS.reduce((t, [n, nome]) => (nivel >= n ? nome : t), AZ_TITULOS[0][1]);
+const azProxTitulo = (nivel) => { const x = AZ_TITULOS.find(([n]) => n > nivel); return x ? { nivel: x[0], nome: x[1] } : null; };
 const azXpDesafio = (n) => (n <= 10 ? 100 : n <= 15 ? 175 : 250);   // desafios de 10, 15 ou 20 questões
 const azQid = (lesson, step) => `${lesson.id}#${lesson.items.indexOf(step)}`;
 const azXpMaxModulo = (lesson) => lesson.items.filter((i) => i.k === "q").length * AZ_XP.atividadeCorreta + AZ_XP.moduloConcluido + AZ_XP.moduloPerfeito;
@@ -235,15 +239,16 @@ function AzBloqueio({ id, titulo, compacto = false }) {
 }
 function AzNivel({ xp, compacto = false, cor = "#CA9A63" }) {
   const n = azNivel(xp), dentro = xp % 1000, falta = 1000 - dentro;
-  if (compacto) return <span style={{ fontFamily: FONT_TITLE, fontWeight: 700, color: cor, whiteSpace: "nowrap" }}>Nível {n}</span>;
+  const titulo = azTitulo(n), prox = azProxTitulo(n);
+  if (compacto) return <span style={{ fontFamily: FONT_TITLE, fontWeight: 700, color: cor, whiteSpace: "nowrap" }}>Nível {n} · {titulo}</span>;
   return (
-    <div style={{ width: "100%" }} aria-label={`Nível ${n}, ${xp} XP. Faltam ${falta} XP para o nível ${n + 1}.`}>
+    <div style={{ width: "100%" }} aria-label={`Nível ${n}, ${titulo}, ${xp} XP. Faltam ${falta} XP para o nível ${n + 1}.`}>
       <div className="flex items-baseline justify-between" style={{ gap: 8 }}>
-        <span style={{ fontFamily: FONT_TITLE, fontWeight: 700, fontSize: 15, letterSpacing: 1, color: cor }}>Nível {n}</span>
+        <span style={{ fontFamily: FONT_TITLE, fontWeight: 700, fontSize: 15, letterSpacing: 1, color: cor }}>Nível {n} · {titulo}</span>
         <span style={{ fontSize: 11.5, color: "#A87A4A" }}>{xp.toLocaleString("pt-BR")} XP</span>
       </div>
       <div style={{ height: 6, borderRadius: 3, background: "#0B0702", border: "1px solid #412D18", overflow: "hidden", marginTop: 4 }}><div style={{ width: `${(dentro / 1000) * 100}%`, height: "100%", background: "linear-gradient(90deg, #A87A4A, #CA9A63)" }} /></div>
-      <p style={{ fontSize: 10.5, color: "#795028", marginTop: 3 }}>Faltam {falta.toLocaleString("pt-BR")} XP para o nível {n + 1}</p>
+      <p style={{ fontSize: 10.5, color: "#795028", marginTop: 3 }}>Faltam {falta.toLocaleString("pt-BR")} XP para o nível {n + 1}{prox ? ` · Próximo título: ${prox.nome} (nível ${prox.nivel})` : ""}</p>
     </div>
   );
 }
@@ -482,7 +487,7 @@ function StatusPill({ streak, xp, hearts, preview }) {
   const Div = () => <span style={{ width: 1, height: 24, background: `${C.gold}55` }} />;
   return (
     <div className="flex items-center gap-2.5 rounded-full px-3.5 py-1.5" style={{ background: "#190F05EE", border: `1.5px solid ${C.gold}99`, boxShadow: `0 0 14px ${C.gold}33` }}>
-      <div style={{ lineHeight: 1.05, textAlign: "center" }} aria-label={`Nível ${azNivel(xp)}`}>
+      <div style={{ lineHeight: 1.05, textAlign: "center" }} aria-label={`Nível ${azNivel(xp)}, ${azTitulo(azNivel(xp))}`} title={azTitulo(azNivel(xp))}>
         <div style={{ fontSize: 14, fontWeight: 800, color: C.parchment, fontFamily: FONT_TITLE }}>{azNivel(xp)}</div>
         <div style={{ fontSize: 10, color: C.lavenderMuted, fontFamily: FONT_BODY }}>nível</div>
       </div>
@@ -526,6 +531,10 @@ function AzApp() {
   const [perfectFirst, setPerfectFirst] = useState(new Set());
   const [perfectMaxAttempt, setPerfectMaxAttempt] = useState(0);
   const [diaVidas, setDiaVidas] = useState("");
+  const [ofensiva, setOfensiva] = useState(azOfVazia); const ofRef = useRef(null); ofRef.current = ofensiva;
+  const [ofEvento, setOfEvento] = useState(null);
+  const [tituloNivel, setTituloNivel] = useState(1); const titRef = useRef(1); titRef.current = tituloNivel;   // marco do último título já comemorado
+  const [tituloAviso, setTituloAviso] = useState(null);
   const [materiaTrilha, setMateriaTrilha] = useState("tarot");   // de qual matéria é a unidade aberta   // dia da última recarga das vidas
   const [recompensas, setRecompensas] = useState(() => new Set());   // IDs únicos das recompensas de XP já concedidas
   const recRef = useRef(new Set());
@@ -566,12 +575,19 @@ function AzApp() {
   const ultimoSave = useRef("");
   const xpVersaoRef = useRef(0);
   const conta = useAzConta(); const [contaModo, setContaModo] = useState(null); const [contaAviso, setContaAviso] = useState("");
+  /* plano: vem da conta (Supabase); sem servidor, um plano de demonstração escolhido na tela Planos */
+  const [planoDemo, setPlanoDemo] = useState(() => azMem.ler("planoDemo", "viajante"));
+  const plano = azB() ? ((conta.perfil && conta.perfil.plano) || "viajante") : planoDemo;
+  azPlanoAtual = AZ_LIMITES[plano] ? plano : "viajante";
+  const chamasMax = azLim().chamas, chamasIlim = !isFinite(chamasMax);
+  const [pedidoPlano, setPedidoPlano] = useState(null);
+  azPedirPlano = (recurso, planoMin) => { setPedidoPlano({ recurso, plano: planoMin }); try { azSom("toque"); } catch (e) { /* sem som */ } };
   azUI.abrirConta = (m) => setContaModo(m || "entrar");
   const [saveInfo, setSaveInfo] = useState({ hora: null, conta: null });   // último salvamento e se a cópia na conta está ativa
   const [novidade, setNovidade] = useState(null);   // anúncio guardado até a pessoa estar na Árvore ou na Jornada // Estudo de Cartas (aba Cartas): deck, carta, abas, favoritos, progresso
   const [arvFoco, setArvFoco] = useState(null);   // { tipo: "caminho" | "sefira", id, carta, deck }: a Árvore abre destacando o que a carta pediu
   useEffect(() => { if (screen !== "cabala_arvore" && arvFoco) setArvFoco(null); }, [screen]); // eslint-disable-line
-  const [previewMaxLevel, setPreviewMaxLevel] = useState(true); // ligado por padrão, a pedido do usuário, para revisar tudo
+  const previewMaxLevel = false, setPreviewMaxLevel = () => {};   // modo prévia retirado: todos seguem a trilha normalmente (saves antigos com a prévia ligada são ignorados)
 
   const azExtras = (() => { const lidos = azMem.ler("cabLidos", {}) || {}; return { mapaMeu: !!azMem.ler("mapaMeu", null), mapasPratica: (azMem.ler("mapasPratica", []) || []).length, cabLidos: Object.values(lidos).filter(Boolean).length, cabTotal: AZ_CAB_SEC_ORDEM.reduce((n, k) => n + AZ_CAB_SEC[k].caps.length, 0) }; })();
   const progress = { completed, bestStreak, perfect: perfectDone, perfectFirst, perfectMaxAttempt, extra: azExtras };
@@ -586,6 +602,8 @@ function AzApp() {
 
 
   function startLesson(lessonId) {
+    const dia = azDiaDaLicao(lessonId);
+    if (dia && dia.unit > azLim().unidades) { azPedirPlano("licao", azPlanoQueLibera((L) => L.unidades >= dia.unit)); return; }
     setActiveLesson(LESSON_BY_ID[lessonId]);
     setSessionId((n) => n + 1);
     setScreen("quiz");
@@ -598,15 +616,15 @@ function AzApp() {
     let xpBonus = 0;
     if (isCorrect && qid) xpBonus = ganhar(`q:${qid}`, AZ_XP.atividadeCorreta);
     const prevStreak = streakRef.current;
-    if (!previewMaxLevel) setHearts((h) => Math.max(0, h - 1));
+    if (!chamasIlim) setHearts((h) => Math.max(0, h - 1));
     if (isCorrect) {
       streakRef.current += 1;
       const ns = streakRef.current;
       setStreak(ns);
       setBestStreak((b) => Math.max(b, ns));
-      if (ns % 5 === 0 && !previewMaxLevel) {
+      if (ns % 5 === 0 && !chamasIlim) {
         bonus = Math.random() < 0.5 ? 1 : 2;
-        setHearts((h) => Math.min(HEART_CAP, h + bonus));
+        setHearts((h) => Math.min(chamasMax, h + bonus));
       }
     } else {
       streakRef.current = 0;
@@ -622,6 +640,11 @@ function AzApp() {
   }
 
   function startChallenge(c) {
+    if (!azDesafioLiberado(buildChallenges(completed, false, desafioMat), c)) {
+      if (/(^|-)perf-all$/.test(c.id)) azPedirPlano("avaliacao", azPlanoQueLibera((L) => L.certificados));
+      else { const idx = buildChallenges(completed, false, desafioMat).filter((x) => !/(^|-)perf-all$/.test(x.id)).findIndex((x) => x.id === c.id); azPedirPlano("desafio", azPlanoQueLibera((L) => L.desafios > idx)); }
+      return;
+    }
     setActiveChallenge({ id: c.id, title: c.title, xp: c.xp, questions: azSorteiaDesafio(c.pool, c.count), runId: Date.now() });
     setScreen("desafio-run");
   }
@@ -679,7 +702,7 @@ function AzApp() {
     setDraft("");
   }
 
-  const pill = <StatusPill streak={streak} xp={xp} hearts={hearts} preview={previewMaxLevel} />;
+  const pill = <StatusPill streak={streak} xp={xp} hearts={hearts} preview={chamasIlim} />;
 
   // na aba Desafios o fundo muda do marrom para um cinza-azulado quase preto (blackout)
   const blueTheme = false;   // paleta única em todo o app
@@ -694,6 +717,8 @@ function AzApp() {
   const larguraMenu = larga ? Math.round(Math.min(200, Math.max(150, vw * 0.19))) : 232;
   /* o menu mostra as opções do lugar onde a pessoa está: Tarot ou tela inicial (Certificados mantém o contexto de onde veio) */
   const [contexto, setContexto] = useState("inicio");
+  const [emBreve, setEmBreve] = useState(null);
+  azAbrirEmBreve = (id) => setEmBreve(id);
   const ctxAnterior = useRef("inicio");
   useEffect(() => { AZ_SOM.tema(azTemaDoLugar(screen, contexto, grimSub)); }, [screen, contexto, grimSub]);
   useEffect(() => { if (ctxAnterior.current !== contexto) { if (contexto !== "inicio") azSom("portal"); ctxAnterior.current = contexto; } }, [contexto]);
@@ -776,7 +801,7 @@ function AzApp() {
     xp, hearts, streak, bestStreak, unitNotes, entries, grimNames, selectedSkin,
     perfil: { nome: perfil.nome || "", nomeCompleto: perfil.nomeCompleto || "", email: perfil.email || "", signo: perfil.signo || "" },
     study: { fav: study.fav || {}, studied: study.studied || {}, answers: study.answers || {}, mesa: study.mesa || {} },
-    previewMaxLevel, stolasVistos, recompensas: [...recompensas], xpVersao: 2, diaVidas,
+    previewMaxLevel, stolasVistos, recompensas: [...recompensas], xpVersao: 2, diaVidas, ofensiva, tituloNivel,
   });
   const aplicarSave = (d) => {
     if (!d || typeof d !== "object") return;
@@ -789,6 +814,8 @@ function AzApp() {
     if (d.xpVersao) xpVersaoRef.current = d.xpVersao;
     if (typeof d.hearts === "number") setHearts(d.hearts);
     if (typeof d.diaVidas === "string") setDiaVidas(d.diaVidas);
+    if (typeof d.tituloNivel === "number") { titRef.current = d.tituloNivel; setTituloNivel(d.tituloNivel); }
+    if (d.ofensiva && typeof d.ofensiva === "object") { const o = { ...azOfVazia(), ...d.ofensiva }; ofRef.current = o; setOfensiva(o); }
     if (typeof d.streak === "number") { setStreak(d.streak); streakRef.current = d.streak; }
     if (typeof d.bestStreak === "number") setBestStreak(d.bestStreak);
     if (d.unitNotes && typeof d.unitNotes === "object") setUnitNotes(d.unitNotes);
@@ -837,11 +864,38 @@ function AzApp() {
       else setSaveInfo((x) => ({ ...x, conta: false }));
     }, 1200);
     return () => clearTimeout(t);
-  }, [carregado, completed, perfectDone, perfectFirst, perfectMaxAttempt, xp, hearts, streak, bestStreak, unitNotes, entries, grimNames, selectedSkin, perfil, study.fav, study.studied, study.answers, study.mesa, previewMaxLevel, stolasVistos, recompensas, nuvemPronta, diaVidas]); // eslint-disable-line
+  }, [carregado, completed, perfectDone, perfectFirst, perfectMaxAttempt, xp, hearts, streak, bestStreak, unitNotes, entries, grimNames, selectedSkin, perfil, study.fav, study.studied, study.answers, study.mesa, previewMaxLevel, stolasVistos, recompensas, nuvemPronta, diaVidas, ofensiva, tituloNivel]); // eslint-disable-line
+  const chamasMaxAnt = useRef(chamasMax);
+  useEffect(() => {
+    const ant = chamasMaxAnt.current; chamasMaxAnt.current = chamasMax;
+    if (ant === chamasMax || !isFinite(chamasMax)) return;
+    setHearts((h) => Math.min(chamasMax, isFinite(ant) && chamasMax > ant ? h + (chamasMax - ant) : h));
+  }, [chamasMax]);
+  /* ofensiva: qualquer XP ganho conta como atividade do dia */
+  const xpAnt = useRef(null), ofArmada = useRef(false);   // ofArmada: ignora o XP que entra sozinho ao abrir o app (migrações, Dia 1 de testes)
+  useEffect(() => { if (!carregado || !nuvemPronta) { ofArmada.current = false; return undefined; } const t = setTimeout(() => { ofArmada.current = true; }, 3000); return () => clearTimeout(t); }, [carregado, nuvemPronta]);
+  useEffect(() => {
+    if (!carregado || !nuvemPronta) { xpAnt.current = null; return; }
+    if (xpAnt.current === null || !ofArmada.current) { xpAnt.current = xp; return; }
+    if (xp > xpAnt.current) {
+      const { o, evento } = azOfRegistrar(ofRef.current);
+      ofRef.current = o; setOfensiva(o);
+      if (evento) { if (evento.marco) ganhar(`of:${evento.marco.dias}`, evento.marco.xp); setOfEvento(evento); }
+    }
+    xpAnt.current = xp;
+  }, [xp, carregado, nuvemPronta]); // eslint-disable-line
+  /* novo título (Estudante, Iniciado, Adepto…): comemora uma vez; ao abrir o app, quem já passou do marco não vê de novo */
+  useEffect(() => {
+    if (!carregado || !nuvemPronta) return;
+    const marco = AZ_TITULOS.reduce((m, [n]) => (azNivel(xp) >= n ? n : m), 1);
+    if (marco <= titRef.current) return;
+    titRef.current = marco; setTituloNivel(marco);
+    if (ofArmada.current) setTituloAviso(azNivel(xp));
+  }, [xp, carregado, nuvemPronta]); // eslint-disable-line
   /* vidas: recarregam para 20 na virada do dia (confere ao abrir e a cada minuto) */
   useEffect(() => {
     if (!carregado || !nuvemPronta) return undefined;
-    const conferir = () => { const h = azHoje(); setDiaVidas((d) => { if (d !== h) { setHearts(HEART_START); return h; } return d; }); };
+    const conferir = () => { const h = azHoje(); setDiaVidas((d) => { if (d !== h) { setHearts(isFinite(azLim().chamas) ? azLim().chamas : HEART_START); return h; } return d; }); };
     conferir(); const t = setInterval(conferir, 60000);
     return () => clearInterval(t);
   }, [carregado, nuvemPronta]);
@@ -915,7 +969,7 @@ function AzApp() {
     } catch (e) { return false; }
   };
   const reverGuia = () => { azMem.gravar("stolas", {}); setStolasVistos({}); setGuia(null); setScreen("arvore"); };
-  const ATIVO_MENU = { prog_cabala: "prog_cabala", prog_astrologia: "prog_astrologia", cab_exercicios: "cab_exercicios", astro_materiais: "astro_materiais", cabala_arvore: "cabala_arvore", cab_textos: "cabala", cab_hermetismo: "cabala", cab_pratica: "cabala", cab_contemp: "cabala", astro_mapa: "astro_mapa", astro_mapa_pratica: "astro_mapa", astro_transitos: "astro_mapa", astro_lua: "astro_mapa", astro_efem: "astro_mapa", trilha: "tarot_inicio", desafios: desafioMat === "tarot" ? "desafios" : `${desafioMat}_desafios`, cartas: "cartas", grimorio: AZ_MATERIAS[contexto] ? `${contexto}_grimorio` : contexto === "inicio" ? "grimorios" : "grimorio", insignias: "conquistas", perfil: "perfil", arvore: "portais", certificados: "certificados", tiragens: "tiragens", scoreboard: "scoreboard", forum: "forum", astrologia: "astrologia_estudar", cabala: "cabala_estudar", alquimia: "alquimia_estudar", angelologia: "angelologia_estudar", demonologia: "demonologia_estudar", herbologia: "herbologia_estudar", hermetismo: "hermetismo_estudar", magia: "magia_estudar", mitologia: "mitologia_estudar", rituais: "rituais_estudar", tarot: "tarot_inicio" };
+  const ATIVO_MENU = { prog_cabala: "prog_cabala", prog_astrologia: "prog_astrologia", cab_exercicios: "cab_exercicios", astro_materiais: "astro_materiais", cabala_arvore: "cabala_arvore", cab_textos: "cabala", cab_hermetismo: "cabala", cab_pratica: "cabala", cab_contemp: "cabala", astro_mapa: "astro_mapa", astro_mapa_pratica: "astro_mapa", astro_transitos: "astro_mapa", astro_lua: "astro_mapa", astro_efem: "astro_mapa", trilha: "tarot_inicio", desafios: desafioMat === "tarot" ? "desafios" : `${desafioMat}_desafios`, cartas: "cartas", grimorio: AZ_MATERIAS[contexto] ? `${contexto}_grimorio` : contexto === "inicio" ? "grimorios" : "grimorio", insignias: "conquistas", perfil: "perfil", arvore: "portais", certificados: "certificados", tiragens: "tiragens", scoreboard: "scoreboard", forum: "forum", planos: "planos", astrologia: "astrologia_estudar", cabala: "cabala_estudar", alquimia: "alquimia_estudar", angelologia: "angelologia_estudar", demonologia: "demonologia_estudar", herbologia: "herbologia_estudar", hermetismo: "hermetismo_estudar", magia: "magia_estudar", mitologia: "mitologia_estudar", rituais: "rituais_estudar", tarot: "tarot_inicio" };
   const irMenu = (t, aviso) => {
     if (aviso) setAstroAviso(aviso);
     if (t === "desafios") setDesafioMat("tarot");
@@ -925,7 +979,15 @@ function AzApp() {
     if (!larga) setMenuAberto(false);
   };
   azProg = { xp, completed, perfectDone, preview: !!previewMaxLevel };
-  const telaCheia = ["arvore", "trilha", "desafios", "insignias", "grimorio", "perfil", "certificados", "tiragens", "scoreboard", "forum", "tarot"].includes(screen) || !!AZ_MATERIAS[screen] || !!AZ_MAT_NOVAS[screen];   // telas dos layouts Azoth: sem margem lateral nem o menu de combo/XP
+  /* guarda central: qualquer caminho até uma matéria fechada (busca, grimórios, links) mostra o cartão "Em breve" */
+  const recursoPlano = (screen === "grimorio" || /^grimorio_/.test(screen)) && !azLim().grimorios ? "grimorios" : screen === "tiragens" && !azLim().tiragens ? "tiragens" : null;
+  useEffect(() => { if (!recursoPlano) return; azPedirPlano(recursoPlano, azPlanoQueLibera((L) => L[recursoPlano])); setScreen(telaAntesRef.current || "arvore"); }, [recursoPlano]); // eslint-disable-line
+  const telaAntesRef = useRef("arvore");
+  useEffect(() => { if (!recursoPlano && screen !== "quiz" && screen !== "desafio-run") telaAntesRef.current = screen; });
+  const matFechada = (AZ_MATERIAS[screen] || AZ_MAT_NOVAS[screen]) && !azLiberada(screen) ? screen
+    : screen === "grimorio" && grimSub && grimSub !== "tarot" && !azLiberada(grimSub) ? grimSub : null;
+  useEffect(() => { if (!matFechada) return; setEmBreve(matFechada); if (screen === "grimorio") setGrimSub(false); else setScreen("arvore"); }, [matFechada]); // eslint-disable-line
+  const telaCheia = ["arvore", "trilha", "desafios", "insignias", "grimorio", "perfil", "certificados", "tiragens", "scoreboard", "forum", "tarot", "planos"].includes(screen) || !!AZ_MATERIAS[screen] || !!AZ_MAT_NOVAS[screen];   // telas dos layouts Azoth: sem margem lateral nem o menu de combo/XP
   const blueBg = (css) => (blueTheme
     ? css.replace(/#412D18AA/g, "#0B0702AA").replace(/#412D18AA/g, "#0B0702AA").replace(/#412D18AA/g, "#0B0702AA")
         .replace("#0B0702 0%, #190F05 50%, #0B0702 100%", "#0B0702 0%, #190F05 50%, #0B0702 100%")
@@ -1075,8 +1137,8 @@ function AzApp() {
             alreadyDone={perfectDone.has(activeChallenge.id)}
             onFinish={finishChallenge}
             onWrong={resetCombo}
-            vidas={previewMaxLevel ? Infinity : hearts}
-            onGasto={() => { if (!previewMaxLevel) setHearts((h) => Math.max(0, h - 1)); }}
+            vidas={chamasIlim ? Infinity : hearts}
+            onGasto={() => { if (!chamasIlim) setHearts((h) => Math.max(0, h - 1)); }}
             onExit={() => {
               setScreen("desafios");
               setActiveChallenge(null);
@@ -1086,12 +1148,13 @@ function AzApp() {
 
         {screen === "insignias" && <AzConquistas vw={vw} go={(t) => setScreen(t)} earned={effectiveEarnedBadges} all={BADGES} />}
 
+        {screen === "planos" && <AzPlanos vw={vw} go={(t) => setScreen(t)} planoAtual={azPlanoAtual} onDemo={azB() ? null : (id) => { setPlanoDemo(id); azMem.gravar("planoDemo", id); }} />}
         {screen === "scoreboard" && (() => {
           const mats = Object.fromEntries(["tarot", "cabala", "astrologia"].map((m) => { const lic = azFeitasDe(completed, m), tot = AZ_TRILHAS[m].todas.length, des = buildChallenges(completed, previewMaxLevel, m);
             return [m, { licoes: lic, licoesTot: tot, desafios: des.filter((c) => perfectDone.has(c.id)).length, desafiosTot: des.length, conquistas: effectiveEarnedBadges.filter((b) => b.mat === m).length, conquistasTot: BADGES.filter((b) => b.mat === m).length, inicio: AZ_TRILHAS[m].inicio }]; }));
-          return <AzScoreboard vw={vw} go={(t) => setScreen(t)} xp={xp} mats={mats} conquistas={effectiveEarnedBadges.length} certificados={Object.values(mats).filter((x) => x.licoesTot > 0 && x.licoes >= x.licoesTot).length} />;
+          return <AzScoreboard vw={vw} go={(t) => setScreen(t)} xp={xp} ofensiva={ofensiva} mats={mats} conquistas={effectiveEarnedBadges.length} certificados={Object.values(mats).filter((x) => x.licoesTot > 0 && x.licoes >= x.licoesTot).length} />;
         })()}
-        {screen === "tarot" && <AzTarotInicio vw={vw} go={(t) => setScreen(t)} xp={xp} completed={completed} unlockAll={previewMaxLevel} blocked={hearts <= 0 && !previewMaxLevel} onStart={startLesson}
+        {screen === "tarot" && <AzTarotInicio vw={vw} go={(t) => setScreen(t)} xp={xp} completed={completed} unlockAll={previewMaxLevel} blocked={hearts <= 0 && !chamasIlim} onStart={startLesson}
           onOpenUnit={(id, iniciar) => { setOpenUnit(id); setOpenDay(null); if (!iniciar) setScreen("trilha"); }}
           abrirCartas={(v) => {
             setStudy((p) => {
@@ -1113,13 +1176,13 @@ function AzApp() {
             feitas: AZ_TRILHAS[screen].todas.filter((l) => completed.has(l.id)).length, total: AZ_TRILHAS[screen].todas.length,
             proxima: AZ_TRILHAS[screen].todas.find((l) => !completed.has(l.id)) || null,
             abrir: (uid) => { setMateriaTrilha(screen); setOpenUnit(uid || null); setOpenDay(null); setScreen("trilha"); },
-            comecar: (l) => { if (hearts <= 0 && !previewMaxLevel) return "Suas chamas acabaram. Elas voltam à meia-noite."; setMateriaTrilha(screen); setOpenUnit(azDiaDaLicao(l.id).unit); setOpenDay(l.day); startLesson(l.id); return null; },
+            comecar: (l) => { if (hearts <= 0 && !chamasIlim) return "Suas chamas acabaram. Elas voltam à meia-noite."; setMateriaTrilha(screen); setOpenUnit(azDiaDaLicao(l.id).unit); setOpenDay(l.day); startLesson(l.id); return null; },
           } : null} />}
         {screen === "cab_exercicios" && <AzCabExercicios vw={vw} go={(t) => setScreen(t)} />}
         {screen === "astro_materiais" && <AzAstroMateriais vw={vw} go={(t) => setScreen(t)} />}
         {(screen === "prog_cabala" || screen === "prog_astrologia") && (() => { const m = screen.slice(5); return <AzProgressoMat key={screen} vw={vw} go={(t) => setScreen(t)} mid={m} completed={completed} perfectDone={perfectDone} earned={effectiveEarnedBadges} preview={previewMaxLevel}
           abrir={(uid) => { setMateriaTrilha(m); setOpenUnit(uid || null); setOpenDay(null); setScreen("trilha"); }}
-          comecar={(l) => { if (hearts <= 0 && !previewMaxLevel) return "Suas chamas acabaram. Elas voltam à meia-noite."; setMateriaTrilha(m); setOpenUnit(azDiaDaLicao(l.id).unit); setOpenDay(l.day); startLesson(l.id); return null; }} />; })()}
+          comecar={(l) => { if (hearts <= 0 && !chamasIlim) return "Suas chamas acabaram. Elas voltam à meia-noite."; setMateriaTrilha(m); setOpenUnit(azDiaDaLicao(l.id).unit); setOpenDay(l.day); startLesson(l.id); return null; }} />; })()}
         {screen === "forum" && <AzForum vw={vw} go={(t) => setScreen(t)} autor={perfil.nome} />}
         {screen === "tiragens" && <AzTiragens vw={vw} go={(t) => setScreen(t)} />}
         {screen === "certificados" && <AzCertificados vw={vw} go={(t) => setScreen(t)} perfil={perfil} setPerfil={setPerfil} stats={{ progresso: (azFeitasTarot(completed) / Math.max(1, ALL_LESSONS.length)) * 100, licoes: completed.size, desafios: perfectDone.size, conquistas: effectiveEarnedBadges.length, portais: PORTALS.filter((p) => p.open).length }} next={ALL_LESSONS.find((l) => !completed.has(l.id)) || null} nextUnit={(() => { const nl = ALL_LESSONS.find((l) => !completed.has(l.id)); return nl ? TAROT_DATA.units.find((u) => u.days.includes(nl.day)) : null; })()} unitProg={(() => { const nl = ALL_LESSONS.find((l) => !completed.has(l.id)); const u = nl ? TAROT_DATA.units.find((x) => x.days.includes(nl.day)) : null; if (!u) return 1; const ls = ALL_LESSONS.filter((l) => u.days.includes(l.day)); return ls.filter((l) => completed.has(l.id)).length / Math.max(1, ls.length); })()} onContinuar={() => { const nl = ALL_LESSONS.find((l) => !completed.has(l.id)); if (!nl) return; const u = TAROT_DATA.units.find((x) => x.days.includes(nl.day)); if (u) setOpenUnit(u.id); startLesson(nl.id); }} />}
@@ -1153,7 +1216,7 @@ function AzApp() {
           </AzPagina>
         ) : <AzGrimorio vw={vw} go={(t) => setScreen(t)} entries={entries} study={study} openCard={(d, c) => { setStudy((p) => ({ ...p, deckId: d, cardId: c, view: "card", cardTab: "combinacoes", menuOpen: false, inv: false, zoom: false })); setScreen("cartas"); }} onAbrir={(m) => setGrimSub(typeof m === "string" ? m : "tarot")} />)}
 
-        {screen === "perfil" && <AzPerfil vw={vw} go={(t) => setScreen(t)} conta={conta} contaAviso={contaAviso} perfil={perfil} setPerfil={setPerfil} preview={previewMaxLevel} setPreview={setPreviewMaxLevel} onReverGuia={reverGuia} onResetar={resetarTudo} saveInfo={saveInfo} onExportar={exportarSave} onImportar={importarSave} />}
+        {screen === "perfil" && <AzPerfil vw={vw} go={(t) => setScreen(t)} conta={conta} contaAviso={contaAviso} perfil={perfil} setPerfil={setPerfil} preview={previewMaxLevel} setPreview={setPreviewMaxLevel} onReverGuia={reverGuia} saveInfo={saveInfo} onExportar={exportarSave} />}
       </div>
 
         </div>
@@ -1174,9 +1237,377 @@ function AzApp() {
         </button>
       )}
       {contaModo && <AzConta modo={contaModo} onClose={() => setContaModo(null)} />}
+      {emBreve && <AzEmBreve id={emBreve} onClose={() => setEmBreve(null)} />}
+      {pedidoPlano && <AzPlanoAviso pedido={pedidoPlano} onClose={() => setPedidoPlano(null)} go={(t) => setScreen(t)} />}
+      {tituloAviso && screen !== "quiz" && screen !== "desafio-run" && <AzTituloAviso nivel={tituloAviso} onClose={() => setTituloAviso(null)} />}
+      {ofEvento && !tituloAviso && screen !== "quiz" && screen !== "desafio-run" && <AzOfensivaAviso ev={ofEvento} onClose={() => setOfEvento(null)} />}
       {guia && guia.passos[guia.i] && <AzStolas passo={guia.passos[guia.i]} i={guia.i} total={guia.passos.length} onProx={proxGuia} onPular={fecharGuia} />}
     </div>
     </ComboContext.Provider>
+  );
+}
+
+/* ===================== NOTIFICAÇÕES ===================== */
+function AzSwitch({ on, onClick, rotulo }) {
+  return (
+    <button role="switch" aria-checked={!!on} aria-label={rotulo} onClick={onClick} style={{ width: 52, height: 30, borderRadius: 15, border: `1.5px solid ${C.gold}`, background: on ? "#795028" : "#190F05", position: "relative", cursor: "pointer", flexShrink: 0 }}>
+      <span style={{ position: "absolute", top: 3, left: on ? 25 : 3, width: 21, height: 21, borderRadius: "50%", background: C.gold, transition: "left .2s" }} />
+    </button>
+  );
+}
+function AzNotificacoesPainel({ conta }) {
+  const B = azB();
+  const [estado, setEstado] = useState("carregando"); const [ocup, setOcup] = useState(false); const [msg, setMsg] = useState("");
+  const atualizar = () => { if (B) B.push.estado().then(setEstado); };
+  useEffect(() => { atualizar(); }, []); // eslint-disable-line
+  const txt = { fontSize: 12.5, color: C.lavender, lineHeight: 1.45, marginTop: 2 };
+  if (!B || !conta.logado) return <p style={{ fontSize: 14, color: C.parchment, lineHeight: 1.55 }}>As notificações ficam disponíveis quando você entra com a sua conta Azoth.</p>;
+  const p = conta.perfil || {};
+  const alternar = (k) => { setMsg(""); B.atualizarPerfil({ [k]: !p[k] }).catch((e) => setMsg(e.message)); };
+  const aparelho = async (ligar) => {
+    setOcup(true); setMsg("");
+    try { if (ligar) { await B.push.ativar(); setMsg("Pronto! Este aparelho vai receber as notificações do Azoth."); } else { await B.push.desativar(); setMsg("Este aparelho não vai mais receber notificações."); } }
+    catch (e) { setMsg(e.message || "Não foi possível mudar as notificações."); }
+    setOcup(false); atualizar();
+  };
+  const itens = [
+    ["notif_vidas", "Chamas restauradas", "Avisa de manhã quando suas 20 chamas voltarem (elas recarregam à meia-noite)."],
+    ["notif_ofensiva", "Ofensiva em risco", "Avisa quando você estiver perto de passar 24 horas sem estudar e perder a ofensiva."],
+    ["notif_atualizacoes", "Atualizações do Azoth", "Novidades, matérias e conteúdos novos do app."],
+  ];
+  const estadoTxt = {
+    carregando: "Verificando este aparelho…",
+    ativo: "✓ Ativadas neste aparelho.",
+    inativo: "Este aparelho ainda não recebe notificações.",
+    bloqueado: "As notificações estão bloqueadas no navegador. Para receber, libere as notificações deste site nas configurações do navegador e volte aqui.",
+    "ios-instalar": "No iPhone e no iPad: toque em Compartilhar → “Adicionar à Tela de Início”, abra o Azoth pelo ícone novo e ative aqui.",
+    "nao-suportado": "Este navegador não recebe notificações. Tente pelo Chrome, Edge, Firefox ou Safari atualizados.",
+  }[estado];
+  return (
+    <div>
+      <div style={{ padding: 10, borderRadius: 8, border: "1px solid #79502888", background: "#190F05" }}>
+        <p style={{ fontSize: 14.5, color: C.parchment, fontWeight: 700 }}>Neste aparelho</p>
+        <p role="status" style={txt}>{estadoTxt}</p>
+        {(estado === "inativo" || estado === "ativo") && (
+          <button className="az-btn" disabled={ocup} onClick={() => aparelho(estado !== "ativo")} style={{ ...mesaBotao, width: "100%", marginTop: 8, padding: "10px 8px", fontSize: 12.5 }}>
+            {ocup ? "Aguarde…" : estado === "ativo" ? "Desativar neste aparelho" : "Ativar notificações neste aparelho"}
+          </button>
+        )}
+      </div>
+      {itens.map(([k, t, d]) => (
+        <div key={k} className="flex items-center justify-between" style={{ gap: 12, marginTop: 12, paddingTop: 12, borderTop: "1px solid #412D1888" }}>
+          <div><p style={{ fontSize: 14.5, color: C.parchment, fontWeight: 700 }}>{t}</p><p style={txt}>{d}</p></div>
+          <AzSwitch on={p[k] !== false} rotulo={t} onClick={() => alternar(k)} />
+        </div>
+      ))}
+      {msg && <p role="alert" style={{ fontSize: 12.5, color: "#E8B86A", marginTop: 10, lineHeight: 1.45 }}>{msg}</p>}
+    </div>
+  );
+}
+/* sino da tela inicial: avisos de atualização publicados pelo Azoth */
+function AzAvisosLista() {
+  const B = azB();
+  const [lista, setLista] = useState(B ? null : []);
+  useEffect(() => { if (B) B.avisos().then((l) => setLista(l || []), () => setLista([])); }, []); // eslint-disable-line
+  if (lista === null) return <p role="status" style={{ fontSize: 14, color: C.lavender }}>Carregando…</p>;
+  if (!lista.length) return <p style={{ fontSize: 14, color: C.lavender, lineHeight: 1.5 }}>Nenhuma novidade por enquanto. Quando houver avisos da sua jornada, eles aparecem aqui.</p>;
+  return (
+    <ul style={{ listStyle: "none", margin: 0, padding: 0, maxHeight: "55vh", overflowY: "auto" }}>
+      {lista.map((a) => (
+        <li key={a.id} style={{ padding: "10px 0", borderBottom: "1px solid #412D1888" }}>
+          <p style={{ fontSize: 14.5, color: C.parchment, fontWeight: 700 }}>{a.titulo}</p>
+          <p style={{ fontSize: 13, color: C.lavender, lineHeight: 1.45, marginTop: 2 }}>{a.corpo}</p>
+          <p style={{ fontSize: 11.5, color: "#795028", marginTop: 3 }}>{new Date(a.criado_em).toLocaleDateString("pt-BR", { day: "numeric", month: "long" })}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/* ===================== PLANOS DE ASSINATURA ===================== */
+const AZ_PLANOS = [
+  { id: "viajante", nome: "Viajante", selo: "Gratuito", mes: 0, ano: 0, desc: "Porta de entrada para conhecer o AZOTH.",
+    itens: ["Acesso a uma seleção de aulas introdutórias", "Limite diário de atividades", "Sistema de XP e níveis básicos", "Acesso limitado aos desafios", "Perfil e conquistas básicas", "Acesso ao fórum público", "Publicidade moderada", "Acesso a uma seleção de cartas de Tarot", "Possibilidade de comprar conteúdos individuais"] },
+  { id: "iniciado", nome: "Iniciado", selo: "Entrada premium", mes: 19.9, ano: 199, desc: "Para quem deseja estudar com regularidade.",
+    itens: ["Acesso a todas as trilhas introdutórias", "Limites de atividades ampliados", "Sem publicidade", "Acesso aos grimórios básicos", "Exercícios e desafios adicionais", "Histórico de aprendizagem", "Mais opções de personalização do perfil", "Acesso às revisões e acompanhamento de progresso", "Descontos em conteúdos avulsos"] },
+  { id: "adepto", nome: "Adepto", selo: "Recomendado", destaque: true, mes: 34.9, ano: 349, desc: "A experiência completa de estudos.",
+    itens: ["Acesso integral às matérias e trilhas", "Todas as atividades e exercícios", "Todos os desafios e jornadas", "Acesso completo aos grimórios", "Tarot completo, incluindo combinações e estudos", "Astrologia e ferramentas de acompanhamento", "Biblioteca de materiais complementares", "Certificados internos de conclusão", "Fórum com recursos adicionais", "Sem publicidade", "Conquistas e personalizações exclusivas"] },
+  { id: "magister", nome: "Magister", selo: "Premium avançado", mes: 59.9, ano: 599, desc: "Para estudantes que desejam aprofundamento e experiências exclusivas.",
+    itens: ["Tudo do plano Adepto", "Trilhas avançadas e conteúdos especiais", "Aulas e palestras exclusivas", "Biblioteca avançada de referências", "Estudos comparativos entre tradições", "Ferramentas avançadas de Tarot", "Relatórios de evolução e desempenho", "Encontros online e eventos exclusivos", "Acesso antecipado a novos módulos", "Personalizações especiais", "Participação em grupos exclusivos de estudo"] },
+];
+const azReais = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+function AzIconePlanos() {
+  return <svg aria-hidden viewBox="0 0 60 56" width="100%" height="100%" fill="none" stroke="#CA9A63" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M12 40 L8 18 L20 28 L30 12 L40 28 L52 18 L48 40 Z" /><path d="M12 46 H48" /><circle cx="30" cy="31" r="3" /><circle cx="8" cy="17" r="1.6" /><circle cx="30" cy="11" r="1.6" /><circle cx="52" cy="17" r="1.6" /></svg>;
+}
+function AzPlanos({ vw, go, planoAtual = "viajante", onDemo }) {
+  const peq = vw < 560, colunas = vw >= 1180 ? 4 : vw >= 700 ? 2 : 1;
+  const [anual, setAnual] = useState(false);
+  const [msg, dizer] = useAzToast();
+  const chip = (on) => ({ padding: "8px 16px", borderRadius: 20, border: "1.5px solid #CA9A63", background: on ? "linear-gradient(180deg,#CA9A63,#CA8F3D)" : "transparent", color: on ? "#0B0702" : "#CA9A63", fontFamily: FONT_TITLE, fontWeight: 700, fontSize: 12.5, letterSpacing: 1, textTransform: "uppercase", cursor: "pointer" });
+  return (
+    <AzPagina vw={vw} ativo="planos" go={go}>
+      <div style={{ background: "#0B0702", minHeight: "100%" }}>
+        <AzCabecalhoAcademia vw={vw} go={go} titulo="Planos" sub="Escolha como seguir sua jornada na Academia" />
+        <div style={{ maxWidth: 1180, margin: "0 auto", padding: "6px 10px 28px" }}>
+          <div role="group" aria-label="Forma de pagamento" className="flex items-center justify-center flex-wrap" style={{ gap: 8, marginBottom: 14 }}>
+            <button className="az-btn" aria-pressed={!anual} onClick={() => setAnual(false)} style={chip(!anual)}>Mensal</button>
+            <button className="az-btn" aria-pressed={anual} onClick={() => setAnual(true)} style={chip(anual)}>Anual · 2 meses grátis</button>
+          </div>
+          <div style={{ display: "grid", gridTemplateColumns: `repeat(${colunas}, minmax(0, 1fr))`, gap: peq ? 12 : 14, alignItems: "stretch" }}>
+            {AZ_PLANOS.map((p) => {
+              const atual = p.id === planoAtual, gratis = !p.mes;
+              return (
+                <section key={p.id} aria-label={`Plano ${p.nome}`} style={{ position: "relative", display: "flex", flexDirection: "column", padding: peq ? "18px 14px 14px" : "22px 16px 16px", borderRadius: 8,
+                  border: `1.5px solid ${p.destaque ? "#E8B86A" : "#795028"}`, background: p.destaque ? "linear-gradient(170deg, #2A1A0B, #0B0702)" : "linear-gradient(170deg, #190F05, #0B0702)",
+                  boxShadow: p.destaque ? "inset 0 0 0 3px #0B0702, inset 0 0 0 4px #CA9A6366, 0 0 28px #CA8F3D33" : "inset 0 0 0 3px #0B0702, inset 0 0 0 4px #CA9A6322" }}>
+                  <AzCantos s={14} cor={p.destaque ? "#E8B86A" : "#795028"} />
+                  {p.destaque && <span style={{ position: "absolute", top: -12, left: "50%", transform: "translateX(-50%)", padding: "4px 12px", borderRadius: 12, background: "linear-gradient(180deg,#E8B86A,#CA8F3D)", color: "#0B0702", fontFamily: FONT_TITLE, fontWeight: 700, fontSize: 11, letterSpacing: 1.5, textTransform: "uppercase", whiteSpace: "nowrap" }}>✦ Recomendado</span>}
+                  <p style={{ fontFamily: FONT_TITLE, fontSize: 11, letterSpacing: 2, textTransform: "uppercase", color: "#A87A4A", textAlign: "center" }}>Plano {String(AZ_PLANOS.indexOf(p) + 1).padStart(2, "0")}</p>
+                  <h2 style={{ fontFamily: FONT_TITLE, fontWeight: 700, fontSize: 26, letterSpacing: 2, textTransform: "uppercase", color: p.destaque ? "#F7D27A" : "#CA9A63", textAlign: "center", marginTop: 2 }}>{p.nome}</h2>
+                  <p style={{ fontFamily: FONT_TITLE, fontSize: 11.5, letterSpacing: 1.2, textTransform: "uppercase", color: p.destaque ? "#E8B86A" : "#A87A4A", textAlign: "center", marginTop: 2 }}>{p.destaque ? "Experiência completa" : p.selo}</p>
+                  <div style={{ textAlign: "center", margin: "10px 0 4px", minHeight: 62 }}>
+                    {gratis ? <p style={{ fontFamily: FONT_TITLE, fontWeight: 700, fontSize: 30, color: "#E8B86A", lineHeight: 1.1 }}>R$ 0,00<span style={{ display: "block", fontSize: 12.5, fontFamily: FONT_BODY, fontWeight: 400, color: "#A87A4A", marginTop: 4 }}>Gratuito para sempre</span></p>
+                      : anual ? <p style={{ fontFamily: FONT_TITLE, fontWeight: 700, fontSize: 30, color: "#E8B86A", lineHeight: 1.1 }}>{azReais(p.ano)}<span style={{ fontSize: 14, color: "#A87A4A" }}> /ano</span><span style={{ display: "block", fontSize: 12.5, fontFamily: FONT_BODY, fontWeight: 400, color: "#A87A4A", marginTop: 4 }}>equivale a {azReais(Math.round((p.ano / 12) * 100) / 100)}/mês</span></p>
+                      : <p style={{ fontFamily: FONT_TITLE, fontWeight: 700, fontSize: 30, color: "#E8B86A", lineHeight: 1.1 }}>{azReais(p.mes)}<span style={{ fontSize: 14, color: "#A87A4A" }}> /mês</span><span style={{ display: "block", fontSize: 12.5, fontFamily: FONT_BODY, fontWeight: 400, color: "#A87A4A", marginTop: 4 }}>ou {azReais(p.ano)} por ano</span></p>}
+                  </div>
+                  <p style={{ fontSize: 13.5, color: "#CA9A63", textAlign: "center", lineHeight: 1.45, fontStyle: "italic", paddingBottom: 10, borderBottom: "1px solid #412D1888" }}>{p.desc}</p>
+                  <ul style={{ listStyle: "none", margin: "10px 0 14px", padding: 0, flex: 1 }}>
+                    {p.itens.map((t) => <li key={t} className="flex" style={{ gap: 8, fontSize: 13.5, color: "#CA9A63", lineHeight: 1.4, padding: "4px 0" }}><span aria-hidden style={{ color: "#E8B86A", flexShrink: 0 }}>✦</span><span>{t}</span></li>)}
+                  </ul>
+                  <button className="az-btn" disabled={atual} onClick={() => dizer(`As assinaturas do plano ${p.nome} serão liberadas em breve. Avisaremos você quando estiverem disponíveis!`)}
+                    style={{ width: "100%", padding: "12px 8px", borderRadius: 4, border: `1.5px solid ${p.destaque ? "#E8B86A" : "#CA9A63"}`, background: atual ? "transparent" : p.destaque ? "linear-gradient(180deg,#E8B86A,#CA8F3D)" : "linear-gradient(180deg,#412D18,#190F05)", color: atual ? "#A87A4A" : p.destaque ? "#0B0702" : "#CA9A63", fontFamily: FONT_TITLE, fontWeight: 700, fontSize: 13, letterSpacing: 1.2, textTransform: "uppercase", cursor: atual ? "default" : "pointer" }}>
+                    {atual ? "✓ Seu plano atual" : `Assinar ${p.nome}`}
+                  </button>
+                </section>
+              );
+            })}
+          </div>
+          {onDemo && (
+            <div style={{ maxWidth: 520, margin: "18px auto 0", padding: 12, border: "1px dashed #795028", borderRadius: 8, textAlign: "center" }}>
+              <p style={{ fontFamily: FONT_TITLE, fontSize: 11.5, letterSpacing: 1.5, textTransform: "uppercase", color: "#A87A4A" }}>Demonstração (sem servidor)</p>
+              <p style={{ fontSize: 12.5, color: "#A87A4A", margin: "4px 0 8px" }}>Simule um plano para ver os limites no app. Na versão com contas, o plano vem da conta.</p>
+              <div className="flex justify-center flex-wrap" style={{ gap: 6 }}>{AZ_PLANOS.map((p) => <button key={p.id} className="az-btn" aria-pressed={planoAtual === p.id} onClick={() => onDemo(p.id)} style={chip(planoAtual === p.id)}>{p.nome}</button>)}</div>
+            </div>
+          )}
+          <p style={{ textAlign: "center", fontSize: 12, color: "#795028", marginTop: 16, lineHeight: 1.5 }}>Valores em reais. O plano anual é cobrado de uma vez e equivale a cerca de 2 meses grátis em relação ao mensal.</p>
+        </div>
+      </div>
+      <AzToast msg={msg} />
+    </AzPagina>
+  );
+}
+
+/* ===================== LIMITES DE CADA PLANO ===================== */
+const AZ_PLANO_ORDEM = ["viajante", "iniciado", "adepto", "magister"];
+const AZ_LIMITES = {
+  viajante: { unidades: 1, chamas: 20, desafios: 3, grimorios: false, tiragens: false, certificados: false, cartas: "maiores" },
+  iniciado: { unidades: 3, chamas: 50, desafios: 10, grimorios: true, tiragens: true, certificados: false, cartas: "rws" },
+  adepto: { unidades: Infinity, chamas: Infinity, desafios: Infinity, grimorios: true, tiragens: true, certificados: true, cartas: "todas" },
+  magister: { unidades: Infinity, chamas: Infinity, desafios: Infinity, grimorios: true, tiragens: true, certificados: true, cartas: "todas" },
+};
+let azPlanoAtual = "viajante";                       // o App atualiza a cada renderização
+const azLim = () => AZ_LIMITES[azPlanoAtual] || AZ_LIMITES.viajante;
+const azNomePlano = (id) => (AZ_PLANOS.find((p) => p.id === id) || {}).nome || id;
+let azPedirPlano = () => {};                         // o App troca por uma função que abre o aviso de plano
+/* primeiro plano que libera o recurso */
+const azPlanoQueLibera = (teste) => AZ_PLANO_ORDEM.find((id) => teste(AZ_LIMITES[id])) || "adepto";
+/* desafios: a avaliação final (que leva ao certificado) segue os certificados; os outros contam pela ordem da lista */
+const azDesafioLiberado = (lista, c) => {
+  if (/(^|-)perf-all$/.test(c.id)) return azLim().certificados;
+  const idx = lista.filter((x) => !/(^|-)perf-all$/.test(x.id)).findIndex((x) => x.id === c.id);
+  return idx < 0 || idx < azLim().desafios;
+};
+const azCartaLiberada = (deckId, card) => {
+  const r = azLim().cartas;
+  if (r === "todas") return true;
+  if (deckId !== "rws") return false;
+  return r === "rws" || !card || card.arcano === "maior";
+};
+
+function AzPlanoAviso({ pedido, onClose, go }) {
+  useEffect(() => { const f = (e) => { if (e.key === "Escape") onClose(); }; window.addEventListener("keydown", f); return () => window.removeEventListener("keydown", f); }, [onClose]);
+  const min = azNomePlano(pedido.plano), L = azLim();
+  const texto = {
+    licao: `Esta unidade faz parte do plano ${min}. No seu plano você estuda ${L.unidades === 1 ? "a 1ª unidade" : `as ${L.unidades} primeiras unidades`} de Tarot, Cabala e Astrologia.`,
+    desafio: `Este desafio faz parte do plano ${min}. No seu plano você faz os ${L.desafios} primeiros desafios de cada matéria.`,
+    avaliacao: `A avaliação final e o certificado fazem parte do plano ${min} em diante.`,
+    certificados: `Os certificados de conclusão fazem parte do plano ${min} em diante.`,
+    grimorios: `Os grimórios fazem parte do plano ${min} em diante.`,
+    tiragens: `As tiragens fazem parte do plano ${min} em diante.`,
+    carta: L.cartas === "maiores" ? `No plano gratuito você estuda os 22 Arcanos Maiores do Rider-Waite. Os Arcanos Menores fazem parte do plano ${min}.` : `No seu plano você estuda o baralho Rider-Waite completo.`,
+    baralho: `Os outros baralhos (Marselha, Thoth, Visconti, Etteilla e Sola-Busca) fazem parte do plano ${min} em diante.`,
+  }[pedido.recurso] || `Este conteúdo faz parte do plano ${min}.`;
+  return (
+    <div role="dialog" aria-modal="true" aria-label={`Disponível no plano ${min}`} onClick={onClose} style={{ position: "fixed", inset: 0, zIndex: 95, background: "#0B0702e0", display: "flex", alignItems: "center", justifyContent: "center", padding: 16 }}>
+      <div onClick={(e) => e.stopPropagation()} style={{ position: "relative", width: "100%", maxWidth: 350, background: "linear-gradient(170deg, #241405, #0B0702)", border: "1.5px solid #CA9A63", boxShadow: "inset 0 0 0 3px #0B0702, inset 0 0 0 4px #CA9A6344, 0 10px 30px #0B0702", borderRadius: 8, padding: "24px 20px 18px", textAlign: "center", animation: "azToast .25s ease-out" }}>
+        <AzCantos s={18} cor="#A87A4A" />
+        <div style={{ width: 64, height: 60, margin: "0 auto" }}><AzIconePlanos /></div>
+        <p style={{ fontFamily: FONT_TITLE, fontSize: 11.5, letterSpacing: 2.5, textTransform: "uppercase", color: "#A87A4A", marginTop: 8 }}>Disponível no plano</p>
+        <p style={{ fontFamily: FONT_TITLE, fontWeight: 700, fontSize: 28, letterSpacing: 3, textTransform: "uppercase", color: "#F7D27A" }}>{min}</p>
+        <p style={{ fontSize: 14, color: "#CA9A63", lineHeight: 1.5, marginTop: 8 }}>{texto}</p>
+        <p style={{ fontSize: 12, color: "#A87A4A", marginTop: 6 }}>Seu plano atual: {azNomePlano(azPlanoAtual)}</p>
+        <div className="flex" style={{ gap: 8, marginTop: 16 }}>
+          <button className="az-btn" onClick={onClose} style={{ flex: 1, padding: "11px 6px", borderRadius: 4, border: "1.5px solid #795028", background: "#0B0702", color: "#CA9A63", fontFamily: FONT_TITLE, fontWeight: 700, fontSize: 12, letterSpacing: 1, textTransform: "uppercase", cursor: "pointer" }}>Agora não</button>
+          <button className="az-btn" onClick={() => { onClose(); go("planos"); }} style={{ flex: 1.3, padding: "11px 6px", borderRadius: 4, border: "1.5px solid #CA9A63", background: "linear-gradient(180deg,#CA9A63,#CA8F3D)", color: "#0B0702", fontFamily: FONT_TITLE, fontWeight: 700, fontSize: 12, letterSpacing: 1, textTransform: "uppercase", cursor: "pointer" }}>Ver planos</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ===================== COMEMORAÇÃO DE TÍTULO (níveis de evolução) ===================== */
+const AZ_TITULO_TEXTO = {
+  Estudante: "Os primeiros passos ficaram para trás. Agora você estuda com método e constância.",
+  Iniciado: "Você atravessou o primeiro véu. Os símbolos começam a falar com você.",
+  Adepto: "O conhecimento virou prática. Você domina o que estudou.",
+  Magista: "Teoria e prática se fundem: você opera os símbolos com maestria.",
+  Hierofante: "Você chegou ao ápice da Academia: guardião e revelador dos mistérios.",
+};
+function AzTituloAviso({ nivel, onClose }) {
+  const titulo = azTitulo(nivel), prox = azProxTitulo(nivel);
+  useEffect(() => { try { azSom("vitoria"); } catch (e) { /* sem som */ } const f = (e) => { if (e.key === "Escape") onClose(); }; window.addEventListener("keydown", f); return () => window.removeEventListener("keydown", f); }, []); // eslint-disable-line
+  const raios = Array.from({ length: 12 }, (_, i) => i * 30);
+  return (
+    <div role="dialog" aria-modal="true" aria-label={`Novo título: ${titulo}`} onClick={onClose} style={{ position: "fixed", inset: 0, zIndex: 97, background: "radial-gradient(ellipse at 50% 40%, #2A1A0Bf2 0%, #0B0702f5 70%)", display: "flex", alignItems: "center", justifyContent: "center", padding: 16 }}>
+      <style>{`@keyframes azTitSobe{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:none}}@keyframes azTitBrilho{0%,100%{opacity:.35}50%{opacity:.85}}@keyframes azTitFaisca{0%{opacity:0;transform:translateY(0) scale(.6)}30%{opacity:1}100%{opacity:0;transform:translateY(-70px) scale(1)}}`}</style>
+      <div onClick={(e) => e.stopPropagation()} style={{ position: "relative", width: "100%", maxWidth: 360, textAlign: "center", padding: "26px 20px 20px", background: "linear-gradient(170deg, #241405, #0B0702)", border: "1.5px solid #CA9A63", boxShadow: "inset 0 0 0 3px #0B0702, inset 0 0 0 4px #CA9A6366, 0 0 50px #CA8F3D44", borderRadius: 8, animation: "azTitSobe .5s ease-out" }}>
+        <AzCantos s={20} cor="#CA9A63" />
+        <p style={{ fontFamily: FONT_TITLE, fontSize: 12, letterSpacing: 4, textTransform: "uppercase", color: "#A87A4A" }}>Nível {nivel} · novo título</p>
+        <div aria-hidden style={{ position: "relative", width: 170, height: 170, margin: "10px auto 4px" }}>
+          <div style={{ position: "absolute", inset: 0, animation: "spinSlow 40s linear infinite" }}>
+            {raios.map((g) => <span key={g} style={{ position: "absolute", left: "50%", top: "50%", width: 2, height: 84, marginLeft: -1, transformOrigin: "50% 0", transform: `rotate(${g}deg)`, background: "linear-gradient(#F7D27A, transparent)", opacity: 0.55 }} />)}
+          </div>
+          <div style={{ position: "absolute", inset: 22, borderRadius: "50%", background: "radial-gradient(circle, #CA8F3D66, transparent 70%)", animation: "azTitBrilho 2.4s ease-in-out infinite" }} />
+          <img src={AZ_ART.logo_ouro.uri} alt="" style={{ position: "absolute", left: "50%", top: "50%", width: 96, height: "auto", transform: "translate(-50%,-50%)", filter: "drop-shadow(0 0 14px #F7D27A88)" }} />
+          {[0, 1, 2, 3, 4, 5].map((k) => <span key={k} style={{ position: "absolute", left: `${18 + k * 13}%`, bottom: 18, width: 5, height: 5, borderRadius: "50%", background: "#F7D27A", animation: `azTitFaisca 2.2s ${k * 0.35}s ease-out infinite` }} />)}
+        </div>
+        <p style={{ fontFamily: FONT_TITLE, fontWeight: 700, fontSize: 34, letterSpacing: 4, textTransform: "uppercase", color: "#F7D27A", textShadow: "0 0 20px #CA8F3D88", lineHeight: 1.1 }}>{titulo}</p>
+        <p style={{ fontSize: 14, color: "#CA9A63", lineHeight: 1.5, marginTop: 10 }}>{AZ_TITULO_TEXTO[titulo] || "Sua jornada na Academia avança."}</p>
+        <p style={{ fontSize: 12.5, color: "#A87A4A", marginTop: 8 }}>{prox ? `Próximo título: ${prox.nome}, no nível ${prox.nivel}.` : "Este é o título mais alto da Academia Azoth."}</p>
+        <button className="az-btn" onClick={onClose} style={{ marginTop: 16, padding: "12px 28px", borderRadius: 4, border: "1.5px solid #CA9A63", background: "linear-gradient(180deg,#CA9A63,#CA8F3D)", color: "#0B0702", fontFamily: FONT_TITLE, fontWeight: 700, fontSize: 13, letterSpacing: 1.2, textTransform: "uppercase", cursor: "pointer" }}>Continuar a jornada</button>
+      </div>
+    </div>
+  );
+}
+
+/* ===================== OFENSIVA (dias seguidos estudando) =====================
+   Conta 1 dia a cada dia (do calendário) com pelo menos uma atividade que dê XP.
+   A cada 7 dias seguidos a pessoa ganha 1 escudo (máx. 2); o escudo salva automaticamente um dia perdido.
+   A partir de 15 dias vêm as recompensas: XP bônus e insígnias de ofensiva. */
+const AZ_OF_MARCOS = [
+  { dias: 15, xp: 150, nome: "Chama Constante", sim: "🜂" },
+  { dias: 30, xp: 300, nome: "Lua Completa", sim: "☽" },
+  { dias: 60, xp: 600, nome: "Dois Ciclos", sim: "☿" },
+  { dias: 100, xp: 1000, nome: "Centúria Arcana", sim: "✶" },
+  { dias: 180, xp: 1800, nome: "Meio Sol", sim: "☉" },
+  { dias: 365, xp: 3650, nome: "Roda do Ano", sim: "⊕" },
+];
+const AZ_OF_ESCUDOS_MAX = 2;
+const azDiasEntre = (a, b) => { const p = (s) => { const [y, m, d] = s.split("-").map(Number); return Date.UTC(y, m - 1, d); }; return Math.round((p(b) - p(a)) / 86400000); };
+const azOfVazia = () => ({ dias: 0, dia: null, escudos: 0, recorde: 0, ultima: 0 });
+/* ofensiva como está HOJE (sem atividade ainda): continua se o último dia foi ontem ou se os escudos cobrem a falta */
+const azOfAtual = (o, hoje = azHoje()) => {
+  if (!o || !o.dia || !o.dias) return { ...azOfVazia(), ...(o || {}), dias: 0, emRisco: false };
+  const gap = azDiasEntre(o.dia, hoje);
+  if (gap <= 0) return { ...o, feitaHoje: true, emRisco: false };
+  if (gap === 1) return { ...o, feitaHoje: false, emRisco: true };
+  if (gap - 1 <= (o.escudos || 0)) return { ...o, feitaHoje: false, emRisco: true, protegida: gap - 1 };
+  return { ...o, dias: 0, feitaHoje: false, emRisco: false, perdida: o.dias };
+};
+/* registra uma atividade hoje; devolve o estado novo e o que aconteceu (para a comemoração) */
+const azOfRegistrar = (o0, agora = Date.now()) => {
+  const o = { ...azOfVazia(), ...(o0 || {}) }, hoje = azHoje();
+  if (o.dia === hoje) return { o: { ...o, ultima: agora }, evento: null };
+  const gap = o.dia ? azDiasEntre(o.dia, hoje) : null;
+  let dias = 1, escudos = o.escudos || 0, usados = 0;
+  if (gap === 1) dias = o.dias + 1;
+  else if (gap > 1 && o.dias > 0 && gap - 1 <= escudos) { usados = gap - 1; escudos -= usados; dias = o.dias + 1; }
+  let ganhouEscudo = false;
+  if (dias % 7 === 0 && escudos < AZ_OF_ESCUDOS_MAX) { escudos += 1; ganhouEscudo = true; }
+  const novo = { dias, dia: hoje, escudos, recorde: Math.max(o.recorde || 0, dias), ultima: agora };
+  const marco = AZ_OF_MARCOS.find((m) => m.dias === dias) || null;
+  return { o: novo, evento: { dias, usados, ganhouEscudo, marco, recomecou: dias === 1 && (o.dias || 0) > 1 } };
+};
+const azProximoMarco = (dias) => AZ_OF_MARCOS.find((m) => m.dias > dias) || null;
+
+function AzChama({ size = 26, apagada }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden style={{ flexShrink: 0, filter: apagada ? "grayscale(1) opacity(.45)" : "drop-shadow(0 0 6px #E8862A88)" }}>
+      <path d="M12 2c1 3.2 4.6 5.4 4.6 10a4.6 4.6 0 0 1-9.2 0c0-2 .9-3.4 1.9-4.4.2 1.5 1 2.6 2.1 3-.6-2.9.2-5.9.6-8.6z" fill="#E8862A" />
+      <path d="M12 21.4a3.3 3.3 0 0 1-3.3-3.3c0-1.7 1.4-2.8 2.2-4 .3 1.2 1.1 1.8 1.9 2.1.1-1 .5-1.8 1-2.4.8 1 1.5 2.4 1.5 4.3a3.3 3.3 0 0 1-3.3 3.3z" fill="#F7D27A" />
+    </svg>
+  );
+}
+
+/* comemoração quando a ofensiva sobe (primeira atividade do dia) */
+function AzOfensivaAviso({ ev, onClose }) {
+  useEffect(() => { const f = (e) => { if (e.key === "Escape") onClose(); }; window.addEventListener("keydown", f); return () => window.removeEventListener("keydown", f); }, [onClose]);
+  const prox = azProximoMarco(ev.dias);
+  return (
+    <div role="dialog" aria-modal="true" aria-label={`Ofensiva de ${ev.dias} dias`} onClick={onClose} style={{ position: "fixed", inset: 0, zIndex: 96, background: "#0B0702e0", display: "flex", alignItems: "center", justifyContent: "center", padding: 16 }}>
+      <div onClick={(e) => e.stopPropagation()} style={{ position: "relative", width: "100%", maxWidth: 340, background: "linear-gradient(170deg, #241405, #0B0702)", border: "1.5px solid #795028", boxShadow: "inset 0 0 0 3px #0B0702, inset 0 0 0 4px #CA9A6344, 0 10px 30px #0B0702", borderRadius: 8, padding: "24px 20px 18px", textAlign: "center", animation: "azToast .25s ease-out" }}>
+        <AzCantos s={18} cor="#A87A4A" />
+        <div style={{ display: "flex", justifyContent: "center" }}><AzChama size={78} /></div>
+        <p style={{ fontFamily: FONT_TITLE, fontWeight: 700, fontSize: 44, color: "#F7D27A", lineHeight: 1, marginTop: 6 }}>{ev.dias}</p>
+        <p style={{ fontFamily: FONT_TITLE, fontWeight: 700, fontSize: 15, letterSpacing: 3, textTransform: "uppercase", color: "#E8B86A", marginTop: 4 }}>{ev.dias === 1 ? "dia de ofensiva" : "dias de ofensiva"}</p>
+        {ev.marco && (
+          <div style={{ margin: "14px auto 0", padding: "10px 12px", border: "1.5px solid #CA9A63", borderRadius: 6, background: "#190F05" }}>
+            <p style={{ fontSize: 26, lineHeight: 1, color: "#F7D27A" }}>{ev.marco.sim}</p>
+            <p style={{ fontFamily: FONT_TITLE, fontWeight: 700, fontSize: 14, letterSpacing: 1, color: "#E8B86A", marginTop: 4 }}>Insígnia conquistada: {ev.marco.nome}</p>
+            <p style={{ fontSize: 13, color: "#CA9A63", marginTop: 2 }}>+{ev.marco.xp.toLocaleString("pt-BR")} XP de recompensa</p>
+          </div>
+        )}
+        <p style={{ fontSize: 13.5, color: "#A87A4A", lineHeight: 1.5, marginTop: 12 }}>
+          {ev.recomecou ? "Uma nova ofensiva começa hoje. Volte amanhã para mantê-la acesa!"
+            : ev.usados ? `Seu escudo protegeu ${ev.usados === 1 ? "o dia perdido" : `${ev.usados} dias perdidos`} e a ofensiva continua!`
+            : ev.dias === 1 ? "Estude um pouco todos os dias para a chama crescer." : "Continue amanhã para manter a chama acesa."}
+          {ev.ganhouEscudo ? " Você ganhou 1 escudo: ele salva sua ofensiva se você perder um dia." : ""}
+          {!ev.marco && prox ? ` Faltam ${prox.dias - ev.dias} ${prox.dias - ev.dias === 1 ? "dia" : "dias"} para a insígnia ${prox.nome}.` : ""}
+        </p>
+        <button className="az-btn" onClick={onClose} style={{ marginTop: 14, padding: "11px 26px", borderRadius: 4, border: "1.5px solid #CA9A63", background: "linear-gradient(180deg,#CA9A63,#CA8F3D)", color: "#0B0702", fontFamily: FONT_TITLE, fontWeight: 700, fontSize: 13, letterSpacing: 1.2, textTransform: "uppercase", cursor: "pointer" }}>Continuar</button>
+      </div>
+    </div>
+  );
+}
+
+/* painel da ofensiva (Scoreboard) */
+function AzOfensivaPainel({ ofensiva, peq }) {
+  const o = azOfAtual(ofensiva), prox = azProximoMarco(o.dias);
+  const card = { padding: peq ? 12 : 16, borderRadius: 8, border: "1.5px solid #795028", background: "linear-gradient(160deg, #241405, #0B0702)" };
+  return (
+    <section style={{ ...card, marginBottom: 12 }} aria-label="Ofensiva">
+      <div className="flex items-center" style={{ gap: 14, flexWrap: "wrap" }}>
+        <AzChama size={peq ? 46 : 56} apagada={!o.dias} />
+        <div style={{ flex: 1, minWidth: 160 }}>
+          <p style={{ fontFamily: FONT_TITLE, fontWeight: 700, fontSize: peq ? 22 : 26, color: "#F7D27A", lineHeight: 1.1 }}>{o.dias} {o.dias === 1 ? "dia" : "dias"} de ofensiva</p>
+          <p style={{ fontSize: 13, color: "#A87A4A", marginTop: 3, lineHeight: 1.4 }}>
+            {!o.dias ? (o.perdida ? `Sua ofensiva de ${o.perdida} dias apagou. Faça uma atividade para acender uma nova.` : "Faça uma atividade hoje para acender sua ofensiva.")
+              : o.feitaHoje ? "Hoje já está garantido. Volte amanhã para continuar!"
+              : o.protegida ? `Um escudo vai proteger o dia perdido. Estude hoje para continuar!`
+              : "Estude hoje para não perder a ofensiva!"}
+          </p>
+        </div>
+        <div className="flex" style={{ gap: 14, textAlign: "center" }}>
+          <div><p style={{ fontFamily: FONT_TITLE, fontWeight: 700, fontSize: 20, color: "#CA9A63" }}>{"🛡".repeat(o.escudos || 0) || "—"}</p><p style={{ fontSize: 10.5, letterSpacing: 1, textTransform: "uppercase", color: "#A87A4A", fontFamily: FONT_TITLE }}>Escudos</p></div>
+          <div><p style={{ fontFamily: FONT_TITLE, fontWeight: 700, fontSize: 20, color: "#CA9A63" }}>{o.recorde || 0}</p><p style={{ fontSize: 10.5, letterSpacing: 1, textTransform: "uppercase", color: "#A87A4A", fontFamily: FONT_TITLE }}>Recorde</p></div>
+        </div>
+      </div>
+      {prox && (
+        <div style={{ marginTop: 12 }}>
+          <div className="flex justify-between" style={{ fontSize: 12, color: "#A87A4A" }}><span>Próxima recompensa: {prox.nome} (+{prox.xp.toLocaleString("pt-BR")} XP)</span><span>{o.dias}/{prox.dias}</span></div>
+          <div style={{ height: 7, borderRadius: 4, background: "#412D18", marginTop: 4, overflow: "hidden" }}><div style={{ width: `${Math.min(100, (o.dias / prox.dias) * 100)}%`, height: "100%", background: "linear-gradient(90deg,#CA8F3D,#F7D27A)" }} /></div>
+        </div>
+      )}
+      <div style={{ display: "grid", gridTemplateColumns: `repeat(${peq ? 3 : 6}, minmax(0,1fr))`, gap: 6, marginTop: 12 }}>
+        {AZ_OF_MARCOS.map((m) => { const ok = (o.recorde || 0) >= m.dias; return (
+          <div key={m.dias} title={`${m.nome}: ${m.dias} dias seguidos (+${m.xp} XP)`} style={{ textAlign: "center", padding: "8px 2px", borderRadius: 6, border: `1px solid ${ok ? "#CA9A63" : "#412D18"}`, background: ok ? "#412D1866" : "#0B0702", opacity: ok ? 1 : 0.55 }}>
+            <p style={{ fontSize: 20, lineHeight: 1, color: ok ? "#F7D27A" : "#795028" }}>{ok ? m.sim : "🔒"}</p>
+            <p style={{ fontFamily: FONT_TITLE, fontSize: 10, letterSpacing: 0.5, color: "#CA9A63", marginTop: 4, lineHeight: 1.2 }}>{m.nome}</p>
+            <p style={{ fontSize: 10, color: "#A87A4A" }}>{m.dias} dias</p>
+          </div>
+        ); })}
+      </div>
+    </section>
   );
 }
 
@@ -1252,6 +1683,7 @@ function AzConta({ modo: modoInicial, onClose, fixo }) {
             </div>
           </label>
         )}
+        {(modo === "cadastrar" || modo === "nova") && <p style={{ fontSize: 12.5, color: "#A87A4A", marginTop: 8, lineHeight: 1.4 }}>🔒 Recomendado usar uma senha criada unicamente para o Azoth.</p>}
         {erro && <p role="alert" style={{ fontSize: 13, color: "#E8B86A", marginTop: 10, lineHeight: 1.4 }}>{erro}</p>}
         {ok && <p role="status" style={{ fontSize: 13, color: "#CA9A63", marginTop: 10, lineHeight: 1.45, padding: 10, border: "1px solid #795028", borderRadius: 4, background: "#0B0702" }}>{ok}</p>}
         <button type="submit" className="az-btn" disabled={ocupado} style={botao(true)}>
@@ -1326,7 +1758,7 @@ function AzRankingGeral({ peq }) {
   const linha = (p, k) => (
     <li key={k} className="flex items-center" style={{ gap: 10, padding: "8px 10px", borderRadius: 6, border: `1px solid ${p.eu ? "#CA9A63" : "#412D18"}`, background: p.eu ? "#412D1855" : "#0B0702" }}>
       <span style={{ width: 30, textAlign: "center", fontFamily: FONT_TITLE, fontWeight: 700, fontSize: 15, color: p.posicao <= 3 ? "#E8B86A" : "#A87A4A" }}>{p.posicao <= 3 ? ["", "☉", "☽", "☿"][p.posicao] : p.posicao}</span>
-      <span style={{ flex: 1, minWidth: 0, fontSize: 14.5, color: "#CA9A63", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{p.username}{p.eu ? " (você)" : ""}</span>
+      <span style={{ flex: 1, minWidth: 0, fontSize: 14.5, color: "#CA9A63", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{p.username}{p.eu ? " (você)" : ""}<span style={{ display: "block", fontSize: 11, color: "#A87A4A", fontFamily: FONT_TITLE, letterSpacing: 0.5 }}>{azTitulo(azNivel(Number(p.xp) || 0))} · nível {azNivel(Number(p.xp) || 0)}</span></span>
       {!peq && <span style={{ fontSize: 12, color: "#A87A4A" }}>{p.licoes} lições</span>}
       <span style={{ fontFamily: FONT_TITLE, fontWeight: 700, fontSize: 14, color: "#CA9A63", minWidth: 70, textAlign: "right" }}>{Number(p.xp).toLocaleString("pt-BR")} XP</span>
     </li>
@@ -1534,7 +1966,7 @@ function PerfectRunScreen({ challenge, alreadyDone, onFinish, onExit, onWrong, v
     return (
       <div className="mt-8 az-ativ">
         <h2 style={{ fontFamily: FONT_TITLE, fontSize: 22, letterSpacing: 1.5, color: "#CA9A63", marginBottom: 12 }}>Sem chamas por hoje</h2>
-        <LumenBubble mood="triste" text={`Suas 20 chamas de hoje acabaram, e sem elas não dá para responder. Elas voltam à meia-noite (em ${azAteMeiaNoite()}). Até lá, as Combinações e as Tiragens continuam abertas.`} />
+        <LumenBubble mood="triste" text={`Suas ${azLim().chamas} chamas de hoje acabaram, e sem elas não dá para responder. Elas voltam à meia-noite (em ${azAteMeiaNoite()}). Até lá, as Combinações e as Tiragens continuam abertas.`} />
         <button onClick={onExit} className="mt-6 w-full py-3 az-ouro">Voltar aos desafios</button>
       </div>
     );
@@ -2745,6 +3177,40 @@ const AZ_GRUPOS_PORTAIS = [
 ];
 const azNomeMateria = (id) => (AZ_MAT_NOVAS[id] ? AZ_MAT_NOVAS[id].nome : id === "tarot" ? "Tarot" : (AZ_MATERIAS[id] || {}).nome || id);
 
+/* matérias abertas ao público; todas as outras mostram o cartão "Em breve" (vale também no modo prévia) */
+const AZ_LIBERADAS = new Set(["tarot", "cabala", "astrologia"]);
+let azAbrirEmBreve = () => {};   // o App troca por uma função que mostra o cartão
+const azLiberada = (id) => AZ_LIBERADAS.has(id === "angeologia" ? "angelologia" : id);
+function AzEmBreve({ id, onClose }) {
+  const n = HOME_PORTAIS_24.find((x) => x.id === id || (id === "angeologia" && x.id === "angelologia"));
+  const nome = azNomeMateria(id === "angeologia" ? "angelologia" : id);
+  useEffect(() => { const f = (e) => { if (e.key === "Escape") onClose(); }; window.addEventListener("keydown", f); return () => window.removeEventListener("keydown", f); }, [onClose]);
+  /* recorta o próprio medalhão do portal na arte da árvore (a imagem tem 760×1088 para um espaço de 824×1180, deslocado 200 em x) */
+  let arte = null;
+  if (n) {
+    const k = 760 / 824, x0 = n.cx - 56, y0 = n.cy - 50, w = 112, h = n.pl[1] + n.pl[3] + 3 - y0, E = 2.3;
+    arte = (
+      <div style={{ position: "relative", width: w * E, height: h * E, margin: "0 auto", borderRadius: 10, overflow: "hidden",
+        backgroundImage: `url(${HOME_MAIN})`, backgroundSize: `${824 * E}px ${1180 * E}px`, backgroundPosition: `${-(x0 - 200) * E}px ${-y0 * E}px`, filter: "saturate(.85)" }}>
+        <div aria-hidden style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse at 50% 42%, transparent 55%, #0B0702cc 100%)" }} />
+        <span style={{ position: "absolute", left: 0, right: 0, top: (n.pl[1] - y0) * E, height: n.pl[3] * E, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: FONT_TITLE, fontWeight: 700, fontSize: Math.min(24, (w * E - 40) / (nome.length * 0.68)), letterSpacing: 1.5, textTransform: "uppercase", color: "#2B1808" }}>{nome}</span>
+      </div>
+    );
+  } else arte = <div style={{ width: 170, height: 170, margin: "0 auto", borderRadius: "50%", border: "2px solid #A87A4A", padding: 26 }}><AzSimboloMateria m={id} /></div>;
+  return (
+    <div role="dialog" aria-modal="true" aria-label={`${nome}: em breve`} onClick={onClose} style={{ position: "fixed", inset: 0, zIndex: 95, background: "#0B0702e0", display: "flex", alignItems: "center", justifyContent: "center", padding: 16 }}>
+      <div onClick={(e) => e.stopPropagation()} style={{ position: "relative", width: "100%", maxWidth: 360, background: "linear-gradient(170deg, #190F05, #0B0702)", border: "1.5px solid #795028", boxShadow: "inset 0 0 0 3px #0B0702, inset 0 0 0 4px #CA9A6344, 0 10px 30px #0B0702", borderRadius: 8, padding: "26px 20px 20px", textAlign: "center", animation: "azToast .25s ease-out" }}>
+        <AzCantos s={18} cor="#A87A4A" />
+        <button type="button" onClick={onClose} aria-label="Fechar" style={{ position: "absolute", top: 8, right: 8, background: "none", border: "none", color: "#A87A4A", cursor: "pointer", padding: 6 }}><X size={18} /></button>
+        {arte}
+        <p style={{ fontFamily: FONT_TITLE, fontWeight: 700, fontSize: 30, letterSpacing: 6, color: "#E8B86A", marginTop: 16, textShadow: "0 0 18px #CA8F3D55" }}>✦ EM BREVE ✦</p>
+        <p style={{ fontSize: 14, color: "#A87A4A", lineHeight: 1.5, marginTop: 8 }}>O portal de <b style={{ color: "#CA9A63" }}>{nome}</b> está sendo preparado. Enquanto isso, continue seus estudos em Tarot, Cabala e Astrologia.</p>
+        <button className="az-btn" onClick={onClose} style={{ marginTop: 16, padding: "11px 22px", borderRadius: 4, border: "1.5px solid #CA9A63", background: "linear-gradient(180deg,#412D18,#190F05)", color: "#CA9A63", fontFamily: FONT_TITLE, fontWeight: 700, fontSize: 13, letterSpacing: 1.2, textTransform: "uppercase", cursor: "pointer" }}>Voltar aos portais</button>
+      </div>
+    </div>
+  );
+}
+
 /* símbolos das matérias (traço dourado, 100×100) */
 function AzSimboloMateria({ m, cor = "#CA9A63", esp = 3.4 }) {
   if (["astrologia", "alquimia", "hermetismo", "magia", "angelologia", "demonologia", "mitologia", "rituais", "herbologia"].includes(m)) return <AzSimboloLivro m={m} cor={cor} esp={esp} brilho={false} />;
@@ -2872,9 +3338,8 @@ function HomeAzotoConteudo({ vw, stats, go }) {
   const abrirPortal = (p) => {
     if (entrando) return;
     const alvo = p.materia || p.id;
-    const comLayout = (AZ_MATERIAS[alvo] || AZ_MAT_NOVAS[alvo]) && azProg.preview;   // por enquanto, as outras matérias só abrem no modo prévia
-    if (p.open || comLayout) { setEntrando(p.id); setTimeout(() => go(p.open ? "tarot" : alvo), 650); }
-    else dizer(`${p.nome}: em breve! Este portal ainda está sendo preparado.`);
+    if (azLiberada(alvo) && (p.open || AZ_MATERIAS[alvo] || AZ_MAT_NOVAS[alvo])) { setEntrando(p.id); setTimeout(() => go(p.open ? "tarot" : alvo), 650); }
+    else azAbrirEmBreve(alvo);
   };
   const ir = (tela, rot) => { setDlg(null); if (tela === "arvore") { dizer("Você já está nos Portais."); return; } go(tela); };
   const achados = [...AZ_MENU.filter((m) => m.id !== "portais").map((m) => ({ k: m.id, rot: AZ_ROT[m.id], tela: m.tela })), ...HOME_PORTAIS.map((p) => ({ k: "p-" + p.id, rot: p.nome, portal: p })), ...Object.entries(AZ_MAT_NOVAS).map(([id, M]) => ({ k: "n-" + id, rot: M.nome, tela: id }))].filter((x) => !q.trim() || stNorm(x.rot).includes(stNorm(q.trim())));
@@ -2886,7 +3351,7 @@ function HomeAzotoConteudo({ vw, stats, go }) {
         <img src={HOME_MAIN} alt="Azoth: estudo, prática e transformação. A árvore com os vinte e dois portais ao redor" draggable={false} style={{ position: "absolute", left: px(200 - win.x, win.w), top: px(-win.y, win.h), width: px(824, win.w), height: px(HOME_ALT, win.h), maxWidth: "none", pointerEvents: "none", userSelect: "none" }} />
 
         {HOME_PORTAIS_24.map((n) => { const antigo = HOME_PORTAIS.find((x) => (x.materia || x.id) === n.id), M = AZ_MAT_NOVAS[n.id];
-          const p = antigo || { id: n.id, nome: M.nome }, aberto = p.open || ((AZ_MATERIAS[p.materia || p.id] || M) && azProg.preview), cq = (v) => `${(v / win.w) * 100}cqw`;
+          const p = antigo || { id: n.id, nome: M.nome }, aberto = azLiberada(p.materia || p.id), cq = (v) => `${(v / win.w) * 100}cqw`;
           const duas = n.rot.length > 12, partes = duas ? (n.rot.includes(" DA ") ? n.rot.split(" DA ").map((t, i) => (i ? "DA " + t : t)) : n.rot.split(" ")) : [n.rot];
           const fs = duas ? 10.6 : Math.min(12.4, (n.pl[2] - 22) / (n.rot.length * 0.72));
           return (
@@ -2899,7 +3364,6 @@ function HomeAzotoConteudo({ vw, stats, go }) {
         })}
         <button className="az-topo" onClick={() => { setQ(""); setDlg("busca"); }} aria-label="Buscar" style={topo(901, 41, 27)} />
         <button className="az-topo" onClick={() => setDlg("sino")} aria-label="Notificações" style={topo(976, 41, 27)} />
-        <div style={{ position: "absolute", left: 6, bottom: 5, zIndex: 3, pointerEvents: "none" }}><AzResumoSutil stats={stats} /></div>
 
       </div>
       {toast && <p role="status" style={{ position: "fixed", left: "50%", bottom: 78, transform: "translateX(-50%)", zIndex: 70, maxWidth: "88vw", padding: "10px 16px", borderRadius: 12, background: "#0B0702ee", border: `1px solid ${C.gold}99`, color: "#CA9A63", fontSize: 13, textAlign: "center", animation: "azToast .25s ease-out both" }}>{toast}</p>}
@@ -2910,12 +3374,12 @@ function HomeAzotoConteudo({ vw, stats, go }) {
               <p style={{ fontFamily: FONT_TITLE, fontWeight: 700, fontSize: 16, color: C.goldSoft }}>{dlg === "busca" ? "Buscar" : "Notificações"}</p>
               <button onClick={() => setDlg(null)} aria-label="Fechar" style={{ background: "none", border: "none", color: C.goldSoft, cursor: "pointer", padding: 4 }}><X size={20} /></button>
             </div>
-            {dlg === "sino" ? <p style={{ fontSize: 14, color: C.lavender, lineHeight: 1.5 }}>Nenhuma novidade por enquanto. Quando houver avisos da sua jornada, eles aparecem aqui.</p> : (
+            {dlg === "sino" ? <AzAvisosLista /> : (
               <>
                 <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar portal ou seção" aria-label="Buscar portal ou seção" style={{ width: "100%", padding: "11px 12px", borderRadius: 10, border: `1px solid ${C.gold}66`, background: "#0B0702", color: "#CA9A63", fontSize: 14, marginBottom: 8 }} />
                 {achados.length === 0 ? <p style={{ fontSize: 13, color: C.lavender, padding: "8px 2px" }}>Nada encontrado.</p> : achados.map((x) => (
                   <button key={x.k} onClick={() => (x.portal ? (setDlg(null), abrirPortal(x.portal)) : ir(x.tela, x.rot))} className="flex items-center justify-between" style={{ width: "100%", padding: "11px 8px", background: "none", border: "none", borderBottom: `1px solid ${C.gold}22`, color: "#CA9A63", fontSize: 14, cursor: "pointer", textAlign: "left" }}>
-                    <span>{x.rot}</span><span style={{ fontSize: 11, color: C.lavenderMuted }}>{x.portal ? (x.portal.open ? "portal" : "portal · em breve") : "seção"}</span>
+                    <span>{x.rot}</span><span style={{ fontSize: 11, color: C.lavenderMuted }}>{x.portal ? (azLiberada(x.portal.materia || x.portal.id) ? "portal" : "portal · em breve") : AZ_MAT_NOVAS[x.tela] ? "portal · em breve" : "seção"}</span>
                   </button>
                 ))}
               </>
@@ -2951,7 +3415,7 @@ const azAt = (a, x, y, w, h) => ({ position: "absolute", left: `${(x / a.w) * 10
 function AzHit({ a, x, y, w, h, onClick, label, redondo, style }) {
   return <button className={redondo ? "az-hit az-hit-r" : "az-hit"} onClick={onClick} aria-label={label} title={label} style={{ ...azAt(a, x, y, w, h), background: "transparent", border: "none", cursor: "pointer", padding: 0, borderRadius: redondo ? "50%" : 10, zIndex: 2, ...style }} />;
 }
-const AZ_CSS = `@media (pointer:coarse){.az-hit-r::after{content:"";position:absolute;inset:-9px;border-radius:50%}.az-alca::after{content:"";position:absolute;inset:-12px -16px -12px 0}.az-btn{min-height:34px}.mesa-chip{min-height:36px}.az-dia::after{content:"";position:absolute;inset:-7px}}@media (max-width:359px){h1{font-size:22px!important;letter-spacing:2px!important}}.az-g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.az-g2 input{min-width:0}@media (max-width:359px){.az-g2{grid-template-columns:1fr}}.az-stat3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}@media (max-width:420px){.az-stat3>div{flex-direction:column;gap:4px!important;text-align:center}}.az-hit:hover,.az-hit:focus-visible{background:#CA9A631c !important;box-shadow:0 0 0 2px #CA9A6388,0 0 18px 3px #CA9A6344;outline:none}.az-btn:hover:not(:disabled){filter:brightness(1.12)}.az-btn:focus-visible,.az-card:focus-visible,.az-lat:focus-visible{outline:2px solid #CA9A63;outline-offset:2px}.az-card{transition:transform .18s,box-shadow .18s}.az-card:hover{transform:translateY(-3px);box-shadow:0 10px 26px #0B0702cc,0 0 0 1px #CA9A6366}.az-sem-barra::-webkit-scrollbar{display:none}@keyframes azLivroSobe{0%{transform:translateY(0) scale(1);opacity:1;filter:drop-shadow(0 0 0 #CA9A6300)}25%{transform:translateY(-12%) scale(1.06);opacity:1;filter:drop-shadow(0 0 16px #CA9A63cc)}70%{transform:translateY(-95%) scale(1.14);opacity:1;filter:drop-shadow(0 0 26px #CA9A63)}100%{transform:translateY(-150%) scale(1.2);opacity:0;filter:drop-shadow(0 0 34px #CA9A63)}}@keyframes azLivroVolta{0%{transform:translateY(0) scale(1);filter:drop-shadow(0 0 0 #CA9A6300)}42%{transform:translateY(-22%) scale(1.06);filter:drop-shadow(0 0 16px #CA9A63cc)}100%{transform:translateY(0) scale(1);filter:drop-shadow(0 0 0 #CA9A6300)}}@keyframes azVaoEstante{0%{opacity:0}30%{opacity:1}85%{opacity:1}100%{opacity:0}}@keyframes azVaoFica{0%{opacity:0}30%{opacity:1}100%{opacity:1}}@media (prefers-reduced-motion: reduce){.az-livro,.az-vao{animation:none !important}}`;
+const AZ_CSS = `body:has([aria-modal="true"]) .az-alca{visibility:hidden;pointer-events:none}@media (pointer:coarse){.az-hit-r::after{content:"";position:absolute;inset:-9px;border-radius:50%}.az-alca::after{content:"";position:absolute;inset:-12px -16px -12px 0}.az-btn{min-height:34px}.mesa-chip{min-height:36px}.az-dia::after{content:"";position:absolute;inset:-7px}}@media (max-width:359px){h1{font-size:22px!important;letter-spacing:2px!important}}.az-g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.az-g2 input{min-width:0}@media (max-width:359px){.az-g2{grid-template-columns:1fr}}.az-stat3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}@media (max-width:420px){.az-stat3>div{flex-direction:column;gap:4px!important;text-align:center}}.az-hit:hover,.az-hit:focus-visible{background:#CA9A631c !important;box-shadow:0 0 0 2px #CA9A6388,0 0 18px 3px #CA9A6344;outline:none}.az-btn:hover:not(:disabled){filter:brightness(1.12)}.az-btn:focus-visible,.az-card:focus-visible,.az-lat:focus-visible{outline:2px solid #CA9A63;outline-offset:2px}.az-card{transition:transform .18s,box-shadow .18s}.az-card:hover{transform:translateY(-3px);box-shadow:0 10px 26px #0B0702cc,0 0 0 1px #CA9A6366}.az-sem-barra::-webkit-scrollbar{display:none}@keyframes azLivroSobe{0%{transform:translateY(0) scale(1);opacity:1;filter:drop-shadow(0 0 0 #CA9A6300)}25%{transform:translateY(-12%) scale(1.06);opacity:1;filter:drop-shadow(0 0 16px #CA9A63cc)}70%{transform:translateY(-95%) scale(1.14);opacity:1;filter:drop-shadow(0 0 26px #CA9A63)}100%{transform:translateY(-150%) scale(1.2);opacity:0;filter:drop-shadow(0 0 34px #CA9A63)}}@keyframes azLivroVolta{0%{transform:translateY(0) scale(1);filter:drop-shadow(0 0 0 #CA9A6300)}42%{transform:translateY(-22%) scale(1.06);filter:drop-shadow(0 0 16px #CA9A63cc)}100%{transform:translateY(0) scale(1);filter:drop-shadow(0 0 0 #CA9A6300)}}@keyframes azVaoEstante{0%{opacity:0}30%{opacity:1}85%{opacity:1}100%{opacity:0}}@keyframes azVaoFica{0%{opacity:0}30%{opacity:1}100%{opacity:1}}@media (prefers-reduced-motion: reduce){.az-livro,.az-vao{animation:none !important}}`;
 function AzOrna({ cor = "#CA9A63", simb = "✦" }) {
   return <div className="flex items-center justify-center" style={{ gap: 8, color: cor }}><span style={{ flex: 1, height: 1, background: `linear-gradient(90deg, transparent, ${cor})` }} /><span style={{ fontSize: 13, lineHeight: 1 }}>{simb}</span><span style={{ flex: 1, height: 1, background: `linear-gradient(270deg, transparent, ${cor})` }} /></div>;
 }
@@ -4000,11 +4464,11 @@ function AzStolas({ passo, i, total, onProx, onPular }) {
 }
 
 /* ---------- menus por contexto: na tela inicial, opções da Academia; dentro do Tarot, opções do Tarot ---------- */
-const AZ_MENU_INICIO = [{ id: "portais", tela: "arvore" }, { id: "grimorios", tela: "grimorio", rot: "Grimórios", icone: "grimorio_mat" }, { id: "perfil", tela: "perfil" }, { id: "scoreboard", tela: "scoreboard" }, { id: "forum", tela: "forum" }, { id: "certificados", tela: "certificados" }];
+const AZ_MENU_INICIO = [{ id: "portais", tela: "arvore" }, { id: "grimorios", tela: "grimorio", rot: "Grimórios", icone: "grimorio_mat" }, { id: "perfil", tela: "perfil" }, { id: "scoreboard", tela: "scoreboard" }, { id: "forum", tela: "forum" }, { id: "certificados", tela: "certificados" }, { id: "planos", tela: "planos", rot: "Planos" }];
 const AZ_MENU_TAROT = [{ id: "tarot", tela: "tarot", titulo: true }, { id: "tarot_inicio", tela: "tarot" }, { id: "desafios", tela: "desafios" }, { id: "cartas", tela: "cartas" }, { id: "tiragens", tela: "tiragens" }, { id: "grimorio", tela: "grimorio_tarot" }, { id: "conquistas", tela: "insignias" }, { id: "certificados", tela: "certificados" }, { id: "portais", tela: "arvore" }];
 
 const AZ_TELAS_TAROT = ["tarot", "trilha", "desafios", "cartas", "tiragens", "grimorio", "insignias", "quiz", "desafio-run"];
-const AZ_TELAS_INICIO = ["arvore", "perfil", "scoreboard", "forum", "historia_magia", "filosofia", "simbolismo", "psicologia_junguiana", "thelema", "golden_dawn", "wicca", "xamanismo", "runas", "numerologia", "magia_planetaria"];
+const AZ_TELAS_INICIO = ["arvore", "perfil", "scoreboard", "forum", "planos", "historia_magia", "filosofia", "simbolismo", "psicologia_junguiana", "thelema", "golden_dawn", "wicca", "xamanismo", "runas", "numerologia", "magia_planetaria"];
 function AzIconeScore() {
   return <svg aria-hidden viewBox="0 0 60 56" width="100%" height="100%" fill="none" stroke="#CA9A63" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M10 46 H50" /><rect x="14" y="30" width="8" height="16" rx="1" /><rect x="26" y="20" width="8" height="26" rx="1" /><rect x="38" y="12" width="8" height="34" rx="1" /><path d="M14 22 L26 14 L36 9 L46 5" opacity=".7" /><circle cx="46" cy="5" r="1.8" fill="#CA9A63" stroke="none" /></svg>;
 }
@@ -4030,15 +4494,16 @@ function AzCabecalhoAcademia({ vw, go, titulo, sub }) {
   );
 }
 /* Scoreboard: a evolução do usuário em cada conteúdo */
-function AzScoreboard({ vw, go, mats, conquistas, certificados, xp = 0 }) {
+function AzScoreboard({ vw, go, mats, conquistas, certificados, xp = 0, ofensiva }) {
   const peq = vw < 560;
   const soma = (k) => Object.values(mats).reduce((n, x) => n + x[k], 0);
-  const cont = [["Nível", azNivel(xp)], ["XP", xp.toLocaleString("pt-BR")], ["Lições", soma("licoes")], ["Desafios", soma("desafios")], ["Conquistas", conquistas], ["Certificados", certificados]];
+  const cont = [[azTitulo(azNivel(xp)), azNivel(xp)], ["XP", xp.toLocaleString("pt-BR")], ["Lições", soma("licoes")], ["Desafios", soma("desafios")], ["Conquistas", conquistas], ["Certificados", certificados]];
   return (
     <AzPagina vw={vw} ativo="scoreboard" go={go}>
       <div style={{ background: "#0B0702", minHeight: "100%" }}>
         <AzCabecalhoAcademia vw={vw} go={go} titulo="Scoreboard" sub="Sua evolução em cada conteúdo da Academia" />
         <div style={{ maxWidth: 900, margin: "0 auto", padding: "8px 10px 28px" }}>
+          <AzOfensivaPainel ofensiva={ofensiva} peq={peq} />
           <div style={{ display: "grid", gridTemplateColumns: `repeat(${peq ? 3 : 6}, minmax(0, 1fr))`, gap: peq ? 6 : 10, marginBottom: 10 }}>
             {cont.map(([r, n]) => (
               <div key={r} style={{ textAlign: "center", padding: peq ? "9px 2px" : "12px 6px", borderRadius: 6, background: "linear-gradient(160deg, #190F05, #0B0702)", border: "1.5px solid #795028", boxShadow: "inset 0 0 0 3px #0B0702, inset 0 0 0 4px #412D1866" }}>
@@ -4590,7 +5055,7 @@ function AzLateral({ ativo, go, largura = 200, alto = "100vh", contexto = "inici
           return (
             <button key={m.id} className="az-lat" onClick={() => go(m.tela, m.aviso && m.materia ? azAvisoMat(m.materia, m.aviso) : m.aviso)} aria-label={AZ_ROT[m.id] || m.rot} aria-current={on ? "page" : undefined}
               style={{ display: "flex", alignItems: "center", gap: 8, width: "92%", margin: "0 4%", height: "clamp(44px, 5.2vw, 58px)", padding: "0 4px", border: on ? "1px solid #CA9A63" : "1px solid transparent", borderRadius: 4, cursor: "pointer", background: on ? "linear-gradient(90deg, #795028d9, #795028e6)" : "transparent", color: on ? "#CA9A63" : "#CA9A63" }}>
-              <span style={{ width: "clamp(30px, 3.4vw, 38px)", height: "clamp(30px, 3.4vw, 38px)", flexShrink: 0 }}>{m.simbolo ? <span style={{ display: "block", width: "100%", height: "100%", padding: "8%" }}><AzSimboloLivro m={m.simbolo} cor="#CA9A63" esp={3.6} brilho={false} /></span> : m.icone === "grimorio_mat" ? <AzIconeGrimorio /> : m.id === "certificados" ? <AzIconeCert /> : m.icone === "arvore" ? <AzIconeArvore /> : m.icone === "mapa" ? <AzIconeMapa /> : m.id === "tiragens" ? <AzIconeTiragem /> : m.id === "scoreboard" || m.icone === "progresso" ? <AzIconeScore /> : m.id === "forum" ? <AzIconeForum /> : <img src={AZ_SIDE.icons[{ estudar: "grimorio", praticar: "jornada", desafios: "desafios", materiais: "cartas" }[m.icone] || { tarot_inicio: "tarot" }[m.id] || m.id]} alt="" draggable={false} style={{ width: "100%", height: "100%", objectFit: "contain", display: "block" }} />}</span>
+              <span style={{ width: "clamp(30px, 3.4vw, 38px)", height: "clamp(30px, 3.4vw, 38px)", flexShrink: 0 }}>{m.simbolo ? <span style={{ display: "block", width: "100%", height: "100%", padding: "8%" }}><AzSimboloLivro m={m.simbolo} cor="#CA9A63" esp={3.6} brilho={false} /></span> : m.icone === "grimorio_mat" ? <AzIconeGrimorio /> : m.id === "certificados" ? <AzIconeCert /> : m.icone === "arvore" ? <AzIconeArvore /> : m.icone === "mapa" ? <AzIconeMapa /> : m.id === "tiragens" ? <AzIconeTiragem /> : m.id === "scoreboard" || m.icone === "progresso" ? <AzIconeScore /> : m.id === "forum" ? <AzIconeForum /> : m.id === "planos" ? <AzIconePlanos /> : <img src={AZ_SIDE.icons[{ estudar: "grimorio", praticar: "jornada", desafios: "desafios", materiais: "cartas" }[m.icone] || { tarot_inicio: "tarot" }[m.id] || m.id]} alt="" draggable={false} style={{ width: "100%", height: "100%", objectFit: "contain", display: "block" }} />}</span>
               <span style={{ fontFamily: FONT_DISPLAY, fontWeight: 500, fontSize: "clamp(9.5px, 1.1vw, 14px)", letterSpacing: 0.4, textTransform: "uppercase", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{AZ_ROT[m.id] || m.rot}</span>
             </button>
           );
@@ -6841,7 +7306,7 @@ function AzCertificados({ vw, go, stats, perfil, setPerfil }) {
   const botao = (on) => ({ width: "100%", marginTop: 8, padding: peq ? "7px 4px" : "8px 6px", borderRadius: 4, border: "1.5px solid #795028", background: "linear-gradient(180deg, #190F05, #0B0702)", color: on ? "#CA9A63" : "#A87A4A", fontFamily: FONT_TITLE, fontWeight: 700, fontSize: peq ? 9.5 : 10.5, letterSpacing: 0.5, textTransform: "uppercase", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 5, whiteSpace: vw < 380 ? "normal" : "nowrap", lineHeight: 1.15, minWidth: 0 });
   /* o certificado só é emitido com 100% da disciplina concluída */
   const acao = (id, nome, pct) => {
-    if (pct >= 100 && avaliacaoOk(id)) return setCert({ id, nome: TITULO_CERT[id] || nome, pct });
+    if (pct >= 100 && avaliacaoOk(id)) { if (!azLim().certificados) return azPedirPlano("certificados", azPlanoQueLibera((L) => L.certificados)); return setCert({ id, nome: TITULO_CERT[id] || nome, pct }); }
     if (pct >= 100) return dizer(`Falta a avaliação final: vença o Desafio Geral de ${nome} (20 questões) sem erros, em Desafios.`);
     dizer(temCert(id) ? `Conclua 100% de ${nome} para emitir o certificado. Você está em ${pct}%: continue na trilha.` : `Conclua 100% de ${nome} para emitir o certificado. Este portal ainda está sendo preparado.`);
   };
@@ -7165,53 +7630,23 @@ function AzPerfil({ vw, go, conta = {}, contaAviso = "", perfil, setPerfil, prev
         <div role="dialog" aria-modal="true" aria-label={dlg === "not" ? "Notificações" : dlg === "pref" ? "Preferências" : "Privacidade"} style={{ position: "fixed", inset: 0, zIndex: 80, background: "#0B0702cc", display: "flex", alignItems: "center", justifyContent: "center", padding: 18 }} onClick={() => setDlg(null)}>
           <div onClick={(e) => e.stopPropagation()} style={{ width: "100%", maxWidth: 400, background: "#0B0702", border: `1px solid ${C.gold}88`, borderRadius: 18, padding: 18 }}>
             <p style={{ fontFamily: FONT_TITLE, fontWeight: 700, fontSize: 17, color: C.goldSoft, marginBottom: 8 }}>{dlg === "not" ? "Notificações" : dlg === "pref" ? "Preferências" : "Privacidade"}</p>
-            {dlg === "pref" ? (
-              <div className="flex items-center justify-between" style={{ gap: 12 }}>
-                <div><p style={{ fontSize: 14.5, color: C.parchment, fontWeight: 700 }}>Modo prévia</p><p style={{ fontSize: 12.5, color: C.lavender, lineHeight: 1.45, marginTop: 2 }}>Libera todas as lições, desafios e conquistas para você revisar o conteúdo.</p></div>
-                <button role="switch" aria-checked={!!preview} aria-label="Modo prévia" onClick={() => setPreview(!preview)} style={{ width: 52, height: 30, borderRadius: 15, border: `1.5px solid ${C.gold}`, background: preview ? "#795028" : "#190F05", position: "relative", cursor: "pointer", flexShrink: 0 }}><span style={{ position: "absolute", top: 3, left: preview ? 25 : 3, width: 22, height: 22, borderRadius: "50%", background: "#CA9A63", transition: "left .15s" }} /></button>
-              </div>
-            ) : null}
             {dlg === "pref" && onReverGuia && (
-              <div className="flex items-center justify-between" style={{ gap: 12, marginTop: 14, paddingTop: 12, borderTop: "1px solid #412D1888" }}>
+              <div className="flex items-center justify-between" style={{ gap: 12 }}>
                 <div><p style={{ fontSize: 14.5, color: C.parchment, fontWeight: 700 }}>Orientação do Stolas</p><p style={{ fontSize: 12.5, color: C.lavender, lineHeight: 1.45, marginTop: 2 }}>Mostra de novo as explicações de boas-vindas e de cada área do app.</p></div>
                 <button className="az-btn" onClick={() => { setDlg(null); onReverGuia(); }} style={{ ...mesaBotao, padding: "9px 12px", fontSize: 12, flexShrink: 0 }}>Rever</button>
               </div>
             )}
-            {dlg === "pref" && onExportar && (
-              <div style={{ marginTop: 14, paddingTop: 12, borderTop: "1px solid #412D1888" }}>
-                <p style={{ fontSize: 14.5, color: C.parchment, fontWeight: 700 }}>Seu progresso salvo</p>
-                <p style={{ fontSize: 12.5, color: C.lavender, lineHeight: 1.45, marginTop: 2 }}>
-                  O app salva sozinho a cada atividade{saveInfo && saveInfo.hora ? `: último salvamento às ${saveInfo.hora.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}` : ""}.
-                  {" "}{saveInfo && saveInfo.conta ? "Há uma cópia neste aparelho e outra na sua conta." : "A cópia fica neste aparelho; use o código abaixo como reserva."}
-                </p>
-                <div className="flex flex-wrap" style={{ gap: 8, marginTop: 8 }}>
-                  <button className="az-btn" onClick={() => { const c = onExportar(); setBackup(c); setMsgBackup(""); try { navigator.clipboard && navigator.clipboard.writeText(c).then(() => setMsgBackup("Código copiado. Guarde-o num lugar seguro."), () => {}); } catch (e) { /* segue */ } }} style={{ ...mesaBotao, padding: "9px 12px", fontSize: 12 }}>Gerar código de backup</button>
-                </div>
-                {backup && <textarea readOnly value={backup} onFocus={(e) => e.target.select()} aria-label="Código de backup do seu progresso" rows={3} style={{ width: "100%", marginTop: 8, padding: 8, borderRadius: 6, border: "1px solid #795028", background: "#0B0702", color: "#CA9A63", fontSize: 11, fontFamily: "monospace", resize: "none" }} />}
-                <p style={{ fontSize: 12.5, color: C.lavender, marginTop: 10 }}>Restaurar a partir de um código:</p>
-                <textarea value={colar} onChange={(e) => setColar(e.target.value)} placeholder="Cole aqui o código de backup" aria-label="Colar código de backup" rows={2} style={{ width: "100%", marginTop: 4, padding: 8, borderRadius: 6, border: "1px solid #795028", background: "#0B0702", color: "#CA9A63", fontSize: 12, resize: "none" }} />
-                <button className="az-btn" disabled={!colar.trim()} onClick={() => { const ok = onImportar(colar); setMsgBackup(ok ? "Progresso restaurado com sucesso." : "Código inválido. Confira se copiou o código inteiro."); if (ok) setColar(""); }} style={{ ...mesaBotao, padding: "9px 12px", fontSize: 12, marginTop: 6, opacity: colar.trim() ? 1 : 0.5 }}>Restaurar progresso</button>
-                {msgBackup && <p role="status" style={{ fontSize: 12.5, color: "#CA8F3D", marginTop: 6 }}>{msgBackup}</p>}
-              </div>
-            )}
-            {dlg === "pref" && onResetar && (
+            {dlg === "pref" && (
               <div style={{ marginTop: 14, paddingTop: 12, borderTop: "1px solid #412D1888" }}>
                 <div className="flex items-center justify-between" style={{ gap: 12 }}>
-                  <div><p style={{ fontSize: 14.5, color: C.parchment, fontWeight: 700 }}>Recomeçar do zero</p><p style={{ fontSize: 12.5, color: C.lavender, lineHeight: 1.45, marginTop: 2 }}>O seu progresso é salvo sozinho. Aqui você apaga tudo e volta ao nível 0: lições, desafios, conquistas, grimório, cartas estudadas, dados do perfil e orientações do Stolas.</p></div>
-                  {!confirmaReset && <button className="az-btn" onClick={() => setConfirmaReset(true)} style={{ ...mesaBotao, padding: "9px 12px", fontSize: 12, flexShrink: 0 }}>Recomeçar</button>}
+                  <div><p style={{ fontSize: 14.5, color: C.parchment, fontWeight: 700 }}>Mudar senha</p><p style={{ fontSize: 12.5, color: C.lavender, lineHeight: 1.45, marginTop: 2 }}>{conta.logado ? "Troque a senha que você usa para entrar no Azoth." : "Disponível quando você entra com a sua conta Azoth."}</p></div>
+                  <button className="az-btn" disabled={!conta.logado} onClick={() => { setDlg(null); azUI.abrirConta("nova"); }} style={{ ...mesaBotao, padding: "9px 12px", fontSize: 12, flexShrink: 0, opacity: conta.logado ? 1 : 0.5, cursor: conta.logado ? "pointer" : "not-allowed" }}>Mudar</button>
                 </div>
-                {confirmaReset && (
-                  <div role="alert" style={{ marginTop: 10, padding: 10, borderRadius: 6, border: "1.5px solid #CA8F3D", background: "#0B0702" }}>
-                    <p style={{ fontSize: 13, color: "#CA9A63", lineHeight: 1.45 }}>Tem certeza? Isso não pode ser desfeito.</p>
-                    <div className="flex" style={{ gap: 8, marginTop: 8 }}>
-                      <button className="az-btn" onClick={() => setConfirmaReset(false)} style={{ ...mesaBotao, flex: 1, padding: "9px 6px", fontSize: 12 }}>Cancelar</button>
-                      <button className="az-btn" onClick={() => { setConfirmaReset(false); setDlg(null); onResetar(); }} style={{ ...mesaBotao, flex: 1, padding: "9px 6px", fontSize: 12, borderColor: "#CA8F3D", color: "#CA8F3D" }}>Apagar tudo</button>
-                    </div>
-                  </div>
-                )}
+                <p style={{ fontSize: 12.5, color: "#E8B86A", lineHeight: 1.45, marginTop: 8, padding: "8px 10px", border: "1px solid #79502888", borderRadius: 6, background: "#190F05" }}>🔒 Recomendado usar uma senha criada unicamente para o Azoth.</p>
               </div>
             )}
-            {dlg === "pref" ? null : <p style={{ fontSize: 14, color: C.parchment, lineHeight: 1.55 }}>{dlg === "not" ? "Ainda não há avisos para configurar. Quando houver lembretes de estudo e novidades, você escolhe aqui o que receber." : (conta.logado ? "O seu progresso fica salvo neste aparelho e na sua conta Azoth (servidor protegido: só você acessa o seu save). No fórum e no ranking aparece apenas o seu nome de usuário; o nome completo só aparece nos certificados. A foto não é enviada ao servidor." : "O seu progresso e os dados do perfil ficam salvos neste aparelho e na sua conta, só para você. A senha e a foto não são salvas. Em Preferências você pode apagar tudo e recomeçar do zero.")}</p>}
+            {dlg === "not" && <AzNotificacoesPainel conta={conta} />}
+            {dlg === "pref" || dlg === "not" ? null : <p style={{ fontSize: 14, color: C.parchment, lineHeight: 1.55 }}>{(conta.logado ? "O seu progresso fica salvo neste aparelho e na sua conta Azoth (servidor protegido: só você acessa o seu save). No fórum e no ranking aparece apenas o seu nome de usuário; o nome completo só aparece nos certificados. A foto não é enviada ao servidor." : "O seu progresso e os dados do perfil ficam salvos neste aparelho e na sua conta, só para você. A senha e a foto não são salvas.")}</p>}
             {dlg === "priv" && conta.logado && conta.perfil && (
               <div className="flex items-center justify-between" style={{ gap: 12, marginTop: 14, paddingTop: 12, borderTop: "1px solid #412D1888" }}>
                 <div><p style={{ fontSize: 14.5, color: C.parchment, fontWeight: 700 }}>Aparecer no ranking</p><p style={{ fontSize: 12.5, color: C.lavender, lineHeight: 1.45, marginTop: 2 }}>Mostra seu nome de usuário e seu XP no Ranking da Academia.</p></div>
@@ -7273,7 +7708,16 @@ const EST_CSS = `.est{width:100%;max-width:1040px;margin:0 auto}.est-narrow{max-
 /* o Estudo de Cartas se adapta ao tamanho da tela: grades que ganham colunas, página da carta em duas colunas em tablets e computadores */
 function TarotStudy({ s, setS, onHome, onArvore }) { return <div className="est"><style>{EST_CSS}</style><TarotStudyInner s={s} setS={setS} onHome={onHome} onArvore={onArvore} /></div>; }
 function TarotStudyInner({ s, setS, onHome, onArvore }) {
-  const upd = (patch) => setS((p) => ({ ...p, ...patch }));
+  const upd = (patch) => {
+    const dId = patch.deckId !== undefined ? patch.deckId : s.deckId, cId = patch.cardId !== undefined ? patch.cardId : null;
+    if (patch.filter && patch.filter !== "maior" && patch.filter !== "todos" && azLim().cartas === "maiores" && patch.view === "gallery") { azPedirPlano("carta", azPlanoQueLibera((L) => L.cartas !== "maiores")); return; }
+    if (dId && (patch.deckId !== undefined || patch.cardId) && !azCartaLiberada(dId, cId ? stCard(dId, cId) : null)) {
+      if (dId !== "rws") azPedirPlano("baralho", azPlanoQueLibera((L) => L.cartas === "todas"));
+      else azPedirPlano("carta", azPlanoQueLibera((L) => L.cartas !== "maiores"));
+      return;
+    }
+    setS((p) => ({ ...p, ...patch }));
+  };
   const deck = s.deckId ? stDeck(s.deckId) : null;
   const cards = deck ? STUDY_CARDS[deck.id] : [];
   const card = deck && s.cardId ? stCard(deck.id, s.cardId) : null;
@@ -7973,7 +8417,7 @@ function QuizScreen({ lesson, dayNumber, hearts, startCombo, preview, registerAn
   if (outOfHearts) {
     return (
       <div className="mt-8 az-ativ">
-        <LumenBubble text={`Suas 20 chamas de hoje acabaram. Elas voltam à meia-noite (em ${azAteMeiaNoite()}). Até lá, as Combinações e as Tiragens continuam abertas.`} mood="triste" />
+        <LumenBubble text={`Suas ${azLim().chamas} chamas de hoje acabaram. Elas voltam à meia-noite (em ${azAteMeiaNoite()}). Até lá, as Combinações e as Tiragens continuam abertas.`} mood="triste" />
         <button onClick={onExit} className="mt-6 w-full py-3 az-sec">
           Voltar
         </button>

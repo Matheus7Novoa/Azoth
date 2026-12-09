@@ -169,3 +169,110 @@ Abra http://localhost:5173 (que precisa estar nas **Redirect URLs**, passo 4), v
 A cópia do app publicada como artefato no Claude não acessa servidores externos.
 Ela continua com o progresso salvo na conta do Claude. O backend do Supabase vale para
 a versão do GitHub Pages (ou qualquer outro site onde você hospedar o app).
+
+---
+
+# Notificações (chamas, ofensiva e atualizações)
+
+O app avisa, **mesmo fechado**:
+
+| Aviso | Quando |
+|---|---|
+| ✨ **Chamas restauradas** | De manhã (8h–11h no fuso da pessoa), se ela terminou o dia anterior com chamas gastas. |
+| 🔥 **Ofensiva em risco** | Quando passam 18h sem atividade (antes de completar 24h), fora do horário de silêncio (22h às 8h). |
+| 📢 **Atualizações** | Quando você publica um aviso (veja abaixo). O aviso também aparece no sino da tela inicial. |
+
+Cada pessoa liga ou desliga cada tipo em **Perfil → Notificações**, e ativa o aparelho no botão
+**"Ativar notificações neste aparelho"**. No **iPhone/iPad**, só funciona com o app adicionado à
+Tela de Início (Compartilhar → Adicionar à Tela de Início) e aberto pelo ícone.
+
+## Configuração (uma vez)
+
+**1. Banco** — no SQL Editor, rode `supabase/migrations/002_notificacoes.sql`.
+
+**2. Extensões** — em **Database → Extensions**, ative **pg_cron** e **pg_net**.
+
+**3. Função que envia** — em **Edge Functions → Deploy a new function → Via Editor**:
+- nome: `notificar`
+- cole todo o conteúdo de `supabase/functions/notificar/index.ts` e clique em **Deploy**
+- abra a função e **desligue "Verify JWT"** (Enforce JWT Verification). A função se protege
+  sozinha com o segredo `AZOTH_CRON_SECRET`.
+
+**4. Segredos** — em **Edge Functions → Secrets**, crie:
+
+| Nome | Valor |
+|---|---|
+| `VAPID_PUBLIC_KEY` | a chave pública (a mesma que está no final do `002_notificacoes.sql`) |
+| `VAPID_PRIVATE_KEY` | a chave privada (**nunca** coloque no GitHub) |
+| `AZOTH_CRON_SECRET` | uma senha longa qualquer, só para o agendamento |
+| `VAPID_CONTATO` | `mailto:seu-email@exemplo.com` (opcional) |
+
+> Para gerar um par de chaves novo: `npx web-push generate-vapid-keys`. Se trocar as chaves,
+> atualize também o valor `publica_vapid` na tabela `az_config`; os aparelhos precisam ativar de novo.
+
+**5. Agendamento** — no SQL Editor (troque `SEU-PROJETO` e `SEU-SEGREDO`):
+
+```sql
+select cron.schedule('azoth-notificar', '*/10 * * * *', $$
+  select net.http_post(
+    url := 'https://SEU-PROJETO.supabase.co/functions/v1/notificar',
+    headers := jsonb_build_object('Content-Type', 'application/json', 'x-azoth-cron', 'SEU-SEGREDO'),
+    body := '{}'::jsonb
+  );
+$$);
+```
+
+Para conferir se está rodando: `select * from cron.job_run_details order by start_time desc limit 5;`
+e, na função `notificar`, a aba **Logs** (mostra quantas notificações foram enviadas).
+
+## Publicar um aviso de atualização
+
+```sql
+insert into public.avisos (titulo, corpo)
+values ('Novidade no Azoth', 'Chegaram novas lições de Astrologia!');
+```
+
+Em até 10 minutos, quem deixou "Atualizações do Azoth" ligado recebe a notificação.
+
+# Ofensiva
+
+- Conta **1 dia** para cada dia do calendário com pelo menos uma atividade que dê XP.
+- A cada **7 dias seguidos** a pessoa ganha **1 escudo** (no máximo 2). O escudo salva
+  automaticamente um dia perdido; sem escudo, a ofensiva volta a zero.
+- Recompensas (XP bônus + insígnia, uma vez cada): 15 dias (+150 XP, Chama Constante),
+  30 (+300, Lua Completa), 60 (+600, Dois Ciclos), 100 (+1000, Centúria Arcana),
+  180 (+1800, Meio Sol) e 365 (+3650, Roda do Ano). Os valores ficam em `AZ_OF_MARCOS`,
+  no `src/mistica-app.jsx`.
+- O painel da ofensiva fica no topo do **Scoreboard**.
+
+# Planos de assinatura
+
+Rode `supabase/migrations/003_planos.sql` no SQL Editor. Toda conta começa no plano **Viajante**.
+
+| | Viajante | Iniciado | Adepto | Magister |
+|---|---|---|---|---|
+| Lições (Tarot, Cabala, Astrologia) | 1ª unidade | 3 primeiras unidades | tudo | tudo |
+| Chamas por dia | 20 | 50 | sem limite | sem limite |
+| Desafios por matéria | 3 primeiros | 10 primeiros | todos | todos |
+| Avaliação final e certificados | — | — | ✓ | ✓ |
+| Grimórios | — | ✓ | ✓ | ✓ |
+| Tiragens | — | ✓ | ✓ | ✓ |
+| Cartas | 22 Arcanos Maiores (Rider-Waite) | Rider-Waite completo | todos os baralhos | todos os baralhos |
+
+Os limites ficam em `AZ_LIMITES`, no `src/mistica-app.jsx`. O servidor também confere o plano na
+emissão de certificados.
+
+Enquanto o pagamento não estiver ligado, o plano é definido no SQL Editor:
+
+```sql
+-- plano sem data para acabar
+update public.profiles set plano = 'magister'
+ where id = (select id from auth.users where email = 'seu-email@exemplo.com');
+
+-- plano por 30 dias (depois volta sozinho para Viajante)
+update public.profiles set plano = 'adepto', plano_ate = now() + interval '30 days'
+ where username = 'fulano';
+
+-- ver o plano de todos
+select username, plano, plano_ate from public.profiles order by created_at;
+```

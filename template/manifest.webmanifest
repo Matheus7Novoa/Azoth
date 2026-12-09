@@ -1,0 +1,16 @@
+{
+  "name": "Azoth",
+  "short_name": "Azoth",
+  "description": "Estudo, prática e transformação: Tarot, Cabala e Astrologia.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0B0702",
+  "theme_color": "#0B0702",
+  "icons": [
+    { "src": "icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icone-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
