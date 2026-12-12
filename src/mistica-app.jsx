@@ -1017,7 +1017,7 @@ function AzApp() {
       style={{
         fontFamily: FONT_BODY,
         background: blueTheme ? "#0B0702" : C.bgDeep,
-        minHeight: "max(640px, 100vh)",
+        minHeight: vw < 700 ? "100dvh" : "max(640px, 100vh)",   // no celular, exatamente a altura da tela (sem sobra para rolar)
         color: C.parchment,
         maxWidth: shellMax,
         width: "100%",
@@ -1360,39 +1360,46 @@ function AzPlanos({ vw, go, planoAtual = "viajante", onDemo }) {
   const peq = vw < 560, colunas = vw >= 1180 ? 4 : vw >= 700 ? 2 : 1;
   const [anual, setAnual] = useState(false);
   const [msg, dizer] = useAzToast();
-  const chip = (on) => ({ padding: "8px 16px", borderRadius: 20, border: "1.5px solid #CA9A63", background: on ? "linear-gradient(180deg,#CA9A63,#CA8F3D)" : "transparent", color: on ? "#0B0702" : "#CA9A63", fontFamily: FONT_TITLE, fontWeight: 700, fontSize: 12.5, letterSpacing: 1, textTransform: "uppercase", cursor: "pointer" });
+  const [sel, setSel] = useState("adepto");   // no celular, um plano por vez (abas), para caber na tela
+  const lista = peq ? AZ_PLANOS.filter((p) => p.id === sel) : AZ_PLANOS;
+  const chip = (on) => ({ padding: peq ? "6px 12px" : "8px 16px", borderRadius: 20, border: "1.5px solid #CA9A63", background: on ? "linear-gradient(180deg,#CA9A63,#CA8F3D)" : "transparent", color: on ? "#0B0702" : "#CA9A63", fontFamily: FONT_TITLE, fontWeight: 700, fontSize: peq ? 11 : 12.5, letterSpacing: 1, textTransform: "uppercase", cursor: "pointer" });
   return (
     <AzPagina vw={vw} ativo="planos" go={go}>
       <div style={{ background: "#0B0702", minHeight: "100%" }}>
         <AzCabecalhoAcademia vw={vw} go={go} titulo="Planos" sub="Escolha como seguir sua jornada na Academia" />
-        <div style={{ maxWidth: 1180, margin: "0 auto", padding: "6px 10px 28px" }}>
-          <div role="group" aria-label="Forma de pagamento" className="flex items-center justify-center flex-wrap" style={{ gap: 8, marginBottom: 14 }}>
+        <div style={{ maxWidth: 1180, margin: "0 auto", padding: peq ? "8px 8px 14px" : "6px 10px 28px" }}>
+          <div role="group" aria-label="Forma de pagamento" className="flex items-center justify-center flex-wrap" style={{ gap: peq ? 6 : 8, marginBottom: peq ? 8 : 14 }}>
             <button className="az-btn" aria-pressed={!anual} onClick={() => setAnual(false)} style={chip(!anual)}>Mensal</button>
             <button className="az-btn" aria-pressed={anual} onClick={() => setAnual(true)} style={chip(anual)}>Anual · 2 meses grátis</button>
           </div>
+          {peq && (
+            <div role="tablist" aria-label="Planos" style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: 4, marginBottom: 14, padding: 3, borderRadius: 8, border: "1px solid #412D18", background: "#190F05" }}>
+              {AZ_PLANOS.map((p) => <button key={p.id} role="tab" aria-selected={sel === p.id} className="az-btn" onClick={() => setSel(p.id)} style={{ padding: "7px 2px", borderRadius: 6, border: "none", background: sel === p.id ? "linear-gradient(180deg,#CA9A63,#CA8F3D)" : "transparent", color: sel === p.id ? "#0B0702" : p.destaque ? "#E8B86A" : "#CA9A63", fontFamily: FONT_TITLE, fontWeight: 700, fontSize: 10.5, letterSpacing: 0.6, textTransform: "uppercase", cursor: "pointer" }}>{p.nome}{p.id === planoAtual ? " ✓" : ""}</button>)}
+            </div>
+          )}
           <div style={{ display: "grid", gridTemplateColumns: `repeat(${colunas}, minmax(0, 1fr))`, gap: peq ? 12 : 14, alignItems: "stretch" }}>
-            {AZ_PLANOS.map((p) => {
+            {lista.map((p) => {
               const atual = p.id === planoAtual, gratis = !p.mes;
               return (
-                <section key={p.id} aria-label={`Plano ${p.nome}`} style={{ position: "relative", display: "flex", flexDirection: "column", padding: peq ? "18px 14px 14px" : "22px 16px 16px", borderRadius: 8,
+                <section key={p.id} aria-label={`Plano ${p.nome}`} style={{ position: "relative", display: "flex", flexDirection: "column", padding: peq ? "14px 12px 12px" : "22px 16px 16px", borderRadius: 8,
                   border: `1.5px solid ${p.destaque ? "#E8B86A" : "#795028"}`, background: p.destaque ? "linear-gradient(170deg, #2A1A0B, #0B0702)" : "linear-gradient(170deg, #190F05, #0B0702)",
                   boxShadow: p.destaque ? "inset 0 0 0 3px #0B0702, inset 0 0 0 4px #CA9A6366, 0 0 28px #CA8F3D33" : "inset 0 0 0 3px #0B0702, inset 0 0 0 4px #CA9A6322" }}>
                   <AzCantos s={14} cor={p.destaque ? "#E8B86A" : "#795028"} />
                   {p.destaque && <span style={{ position: "absolute", top: -12, left: "50%", transform: "translateX(-50%)", padding: "4px 12px", borderRadius: 12, background: "linear-gradient(180deg,#E8B86A,#CA8F3D)", color: "#0B0702", fontFamily: FONT_TITLE, fontWeight: 700, fontSize: 11, letterSpacing: 1.5, textTransform: "uppercase", whiteSpace: "nowrap" }}>✦ Recomendado</span>}
                   <p style={{ fontFamily: FONT_TITLE, fontSize: 11, letterSpacing: 2, textTransform: "uppercase", color: "#A87A4A", textAlign: "center" }}>Plano {String(AZ_PLANOS.indexOf(p) + 1).padStart(2, "0")}</p>
-                  <h2 style={{ fontFamily: FONT_TITLE, fontWeight: 700, fontSize: 26, letterSpacing: 2, textTransform: "uppercase", color: p.destaque ? "#F7D27A" : "#CA9A63", textAlign: "center", marginTop: 2 }}>{p.nome}</h2>
+                  <h2 style={{ fontFamily: FONT_TITLE, fontWeight: 700, fontSize: peq ? 22 : 26, letterSpacing: 2, textTransform: "uppercase", color: p.destaque ? "#F7D27A" : "#CA9A63", textAlign: "center", marginTop: 2 }}>{p.nome}</h2>
                   <p style={{ fontFamily: FONT_TITLE, fontSize: 11.5, letterSpacing: 1.2, textTransform: "uppercase", color: p.destaque ? "#E8B86A" : "#A87A4A", textAlign: "center", marginTop: 2 }}>{p.destaque ? "Experiência completa" : p.selo}</p>
-                  <div style={{ textAlign: "center", margin: "10px 0 4px", minHeight: 62 }}>
+                  <div style={{ textAlign: "center", margin: peq ? "6px 0 2px" : "10px 0 4px", minHeight: peq ? 0 : 62 }}>
                     {gratis ? <p style={{ fontFamily: FONT_TITLE, fontWeight: 700, fontSize: 30, color: "#E8B86A", lineHeight: 1.1 }}>R$ 0,00<span style={{ display: "block", fontSize: 12.5, fontFamily: FONT_BODY, fontWeight: 400, color: "#A87A4A", marginTop: 4 }}>Gratuito para sempre</span></p>
                       : anual ? <p style={{ fontFamily: FONT_TITLE, fontWeight: 700, fontSize: 30, color: "#E8B86A", lineHeight: 1.1 }}>{azReais(p.ano)}<span style={{ fontSize: 14, color: "#A87A4A" }}> /ano</span><span style={{ display: "block", fontSize: 12.5, fontFamily: FONT_BODY, fontWeight: 400, color: "#A87A4A", marginTop: 4 }}>equivale a {azReais(Math.round((p.ano / 12) * 100) / 100)}/mês</span></p>
                       : <p style={{ fontFamily: FONT_TITLE, fontWeight: 700, fontSize: 30, color: "#E8B86A", lineHeight: 1.1 }}>{azReais(p.mes)}<span style={{ fontSize: 14, color: "#A87A4A" }}> /mês</span><span style={{ display: "block", fontSize: 12.5, fontFamily: FONT_BODY, fontWeight: 400, color: "#A87A4A", marginTop: 4 }}>ou {azReais(p.ano)} por ano</span></p>}
                   </div>
-                  <p style={{ fontSize: 13.5, color: "#CA9A63", textAlign: "center", lineHeight: 1.45, fontStyle: "italic", paddingBottom: 10, borderBottom: "1px solid #412D1888" }}>{p.desc}</p>
-                  <ul style={{ listStyle: "none", margin: "10px 0 14px", padding: 0, flex: 1 }}>
-                    {p.itens.map((t) => <li key={t} className="flex" style={{ gap: 8, fontSize: 13.5, color: "#CA9A63", lineHeight: 1.4, padding: "4px 0" }}><span aria-hidden style={{ color: "#E8B86A", flexShrink: 0 }}>✦</span><span>{t}</span></li>)}
+                  <p style={{ fontSize: peq ? 12.5 : 13.5, color: "#CA9A63", textAlign: "center", lineHeight: 1.4, fontStyle: "italic", paddingBottom: peq ? 6 : 10, borderBottom: "1px solid #412D1888" }}>{p.desc}</p>
+                  <ul style={{ listStyle: "none", margin: peq ? "6px 0 10px" : "10px 0 14px", padding: 0, flex: 1 }}>
+                    {p.itens.map((t) => <li key={t} className="flex" style={{ gap: 8, fontSize: peq ? 12.5 : 13.5, color: "#CA9A63", lineHeight: 1.35, padding: peq ? "2px 0" : "4px 0" }}><span aria-hidden style={{ color: "#E8B86A", flexShrink: 0 }}>✦</span><span>{t}</span></li>)}
                   </ul>
                   <button className="az-btn" disabled={atual} onClick={() => dizer(`As assinaturas do plano ${p.nome} serão liberadas em breve. Avisaremos você quando estiverem disponíveis!`)}
-                    style={{ width: "100%", padding: "12px 8px", borderRadius: 4, border: `1.5px solid ${p.destaque ? "#E8B86A" : "#CA9A63"}`, background: atual ? "transparent" : p.destaque ? "linear-gradient(180deg,#E8B86A,#CA8F3D)" : "linear-gradient(180deg,#412D18,#190F05)", color: atual ? "#A87A4A" : p.destaque ? "#0B0702" : "#CA9A63", fontFamily: FONT_TITLE, fontWeight: 700, fontSize: 13, letterSpacing: 1.2, textTransform: "uppercase", cursor: atual ? "default" : "pointer" }}>
+                    style={{ width: "100%", padding: peq ? "10px 8px" : "12px 8px", borderRadius: 4, border: `1.5px solid ${p.destaque ? "#E8B86A" : "#CA9A63"}`, background: atual ? "transparent" : p.destaque ? "linear-gradient(180deg,#E8B86A,#CA8F3D)" : "linear-gradient(180deg,#412D18,#190F05)", color: atual ? "#A87A4A" : p.destaque ? "#0B0702" : "#CA9A63", fontFamily: FONT_TITLE, fontWeight: 700, fontSize: 13, letterSpacing: 1.2, textTransform: "uppercase", cursor: atual ? "default" : "pointer" }}>
                     {atual ? "✓ Seu plano atual" : `Assinar ${p.nome}`}
                   </button>
                 </section>
@@ -1406,7 +1413,7 @@ function AzPlanos({ vw, go, planoAtual = "viajante", onDemo }) {
               <div className="flex justify-center flex-wrap" style={{ gap: 6 }}>{AZ_PLANOS.map((p) => <button key={p.id} className="az-btn" aria-pressed={planoAtual === p.id} onClick={() => onDemo(p.id)} style={chip(planoAtual === p.id)}>{p.nome}</button>)}</div>
             </div>
           )}
-          <p style={{ textAlign: "center", fontSize: 12, color: "#795028", marginTop: 16, lineHeight: 1.5 }}>Valores em reais. O plano anual é cobrado de uma vez e equivale a cerca de 2 meses grátis em relação ao mensal.</p>
+          <p style={{ textAlign: "center", fontSize: peq ? 11 : 12, color: "#795028", marginTop: peq ? 10 : 16, lineHeight: 1.5 }}>Valores em reais. O plano anual é cobrado de uma vez e equivale a cerca de 2 meses grátis em relação ao mensal.</p>
         </div>
       </div>
       <AzToast msg={msg} />
@@ -1590,37 +1597,37 @@ function AzOfensivaAviso({ ev, onClose }) {
 /* painel da ofensiva (Scoreboard) */
 function AzOfensivaPainel({ ofensiva, peq }) {
   const o = azOfAtual(ofensiva), prox = azProximoMarco(o.dias);
-  const card = { padding: peq ? 12 : 16, borderRadius: 8, border: "1.5px solid #795028", background: "linear-gradient(160deg, #241405, #0B0702)" };
+  const card = { padding: peq ? 10 : 16, borderRadius: 8, border: "1.5px solid #795028", background: "linear-gradient(160deg, #241405, #0B0702)" };
   return (
-    <section style={{ ...card, marginBottom: 12 }} aria-label="Ofensiva">
-      <div className="flex items-center" style={{ gap: 14, flexWrap: "wrap" }}>
-        <AzChama size={peq ? 46 : 56} apagada={!o.dias} />
-        <div style={{ flex: 1, minWidth: 160 }}>
-          <p style={{ fontFamily: FONT_TITLE, fontWeight: 700, fontSize: peq ? 22 : 26, color: "#F7D27A", lineHeight: 1.1 }}>{o.dias} {o.dias === 1 ? "dia" : "dias"} de ofensiva</p>
-          <p style={{ fontSize: 13, color: "#A87A4A", marginTop: 3, lineHeight: 1.4 }}>
+    <section style={{ ...card, marginBottom: peq ? 8 : 12 }} aria-label="Ofensiva">
+      <div className="flex items-center" style={{ gap: peq ? 10 : 14, flexWrap: peq ? "nowrap" : "wrap" }}>
+        <AzChama size={peq ? 38 : 56} apagada={!o.dias} />
+        <div style={{ flex: 1, minWidth: peq ? 0 : 160 }}>
+          <p style={{ fontFamily: FONT_TITLE, fontWeight: 700, fontSize: peq ? 18 : 26, color: "#F7D27A", lineHeight: 1.1 }}>{o.dias} {o.dias === 1 ? "dia" : "dias"} de ofensiva</p>
+          <p style={{ fontSize: peq ? 11.5 : 13, color: "#A87A4A", marginTop: 2, lineHeight: 1.35 }}>
             {!o.dias ? (o.perdida ? `Sua ofensiva de ${o.perdida} dias apagou. Faça uma atividade para acender uma nova.` : "Faça uma atividade hoje para acender sua ofensiva.")
               : o.feitaHoje ? "Hoje já está garantido. Volte amanhã para continuar!"
               : o.protegida ? `Um escudo vai proteger o dia perdido. Estude hoje para continuar!`
               : "Estude hoje para não perder a ofensiva!"}
           </p>
         </div>
-        <div className="flex" style={{ gap: 14, textAlign: "center" }}>
-          <div><p style={{ fontFamily: FONT_TITLE, fontWeight: 700, fontSize: 20, color: "#CA9A63" }}>{"🛡".repeat(o.escudos || 0) || "—"}</p><p style={{ fontSize: 10.5, letterSpacing: 1, textTransform: "uppercase", color: "#A87A4A", fontFamily: FONT_TITLE }}>Escudos</p></div>
-          <div><p style={{ fontFamily: FONT_TITLE, fontWeight: 700, fontSize: 20, color: "#CA9A63" }}>{o.recorde || 0}</p><p style={{ fontSize: 10.5, letterSpacing: 1, textTransform: "uppercase", color: "#A87A4A", fontFamily: FONT_TITLE }}>Recorde</p></div>
+        <div className="flex" style={{ gap: peq ? 8 : 14, textAlign: "center", flexShrink: 0 }}>
+          <div><p style={{ fontFamily: FONT_TITLE, fontWeight: 700, fontSize: peq ? 16 : 20, color: "#CA9A63" }}>{"🛡".repeat(o.escudos || 0) || "—"}</p><p style={{ fontSize: peq ? 9 : 10.5, letterSpacing: peq ? 0.4 : 1, textTransform: "uppercase", color: "#A87A4A", fontFamily: FONT_TITLE }}>Escudos</p></div>
+          <div><p style={{ fontFamily: FONT_TITLE, fontWeight: 700, fontSize: peq ? 16 : 20, color: "#CA9A63" }}>{o.recorde || 0}</p><p style={{ fontSize: peq ? 9 : 10.5, letterSpacing: peq ? 0.4 : 1, textTransform: "uppercase", color: "#A87A4A", fontFamily: FONT_TITLE }}>Recorde</p></div>
         </div>
       </div>
       {prox && (
-        <div style={{ marginTop: 12 }}>
-          <div className="flex justify-between" style={{ fontSize: 12, color: "#A87A4A" }}><span>Próxima recompensa: {prox.nome} (+{prox.xp.toLocaleString("pt-BR")} XP)</span><span>{o.dias}/{prox.dias}</span></div>
+        <div style={{ marginTop: peq ? 8 : 12 }}>
+          <div className="flex justify-between" style={{ fontSize: peq ? 11 : 12, color: "#A87A4A", gap: 6 }}><span>Próxima recompensa: {prox.nome} (+{prox.xp.toLocaleString("pt-BR")} XP)</span><span>{o.dias}/{prox.dias}</span></div>
           <div style={{ height: 7, borderRadius: 4, background: "#412D18", marginTop: 4, overflow: "hidden" }}><div style={{ width: `${Math.min(100, (o.dias / prox.dias) * 100)}%`, height: "100%", background: "linear-gradient(90deg,#CA8F3D,#F7D27A)" }} /></div>
         </div>
       )}
-      <div style={{ display: "grid", gridTemplateColumns: `repeat(${peq ? 3 : 6}, minmax(0,1fr))`, gap: 6, marginTop: 12 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(6, minmax(0,1fr))", gap: peq ? 4 : 6, marginTop: peq ? 8 : 12 }}>
         {AZ_OF_MARCOS.map((m) => { const ok = (o.recorde || 0) >= m.dias; return (
-          <div key={m.dias} title={`${m.nome}: ${m.dias} dias seguidos (+${m.xp} XP)`} style={{ textAlign: "center", padding: "8px 2px", borderRadius: 6, border: `1px solid ${ok ? "#CA9A63" : "#412D18"}`, background: ok ? "#412D1866" : "#0B0702", opacity: ok ? 1 : 0.55 }}>
-            <p style={{ fontSize: 20, lineHeight: 1, color: ok ? "#F7D27A" : "#795028" }}>{ok ? m.sim : "🔒"}</p>
-            <p style={{ fontFamily: FONT_TITLE, fontSize: 10, letterSpacing: 0.5, color: "#CA9A63", marginTop: 4, lineHeight: 1.2 }}>{m.nome}</p>
-            <p style={{ fontSize: 10, color: "#A87A4A" }}>{m.dias} dias</p>
+          <div key={m.dias} title={`${m.nome}: ${m.dias} dias seguidos (+${m.xp} XP)`} aria-label={`${m.nome}: ${m.dias} dias seguidos${ok ? ", conquistada" : ""}`} style={{ textAlign: "center", padding: peq ? "5px 1px" : "8px 2px", borderRadius: 6, border: `1px solid ${ok ? "#CA9A63" : "#412D18"}`, background: ok ? "#412D1866" : "#0B0702", opacity: ok ? 1 : 0.55 }}>
+            <p style={{ fontSize: peq ? 15 : 20, lineHeight: 1, color: ok ? "#F7D27A" : "#795028" }}>{ok ? m.sim : "🔒"}</p>
+            {!peq && <p style={{ fontFamily: FONT_TITLE, fontSize: 10, letterSpacing: 0.5, color: "#CA9A63", marginTop: 4, lineHeight: 1.2 }}>{m.nome}</p>}
+            <p style={{ fontSize: peq ? 9.5 : 10, color: "#A87A4A", marginTop: peq ? 3 : 0 }}>{m.dias}{peq ? "d" : " dias"}</p>
           </div>
         ); })}
       </div>
@@ -3500,10 +3507,20 @@ function HomeAzotoConteudo({ vw, stats, go }) {
 const AZC = { ouro: "#CA9A63", claro: "#CA9A63", marrom: "#190F05", noite: "#0B0702", pergaminhoTxt: "#412D18" };
 const azBorda = { border: "2px solid #795028", boxShadow: "inset 0 0 0 4px #0B070200, inset 0 0 0 5px #CA9A6399, 0 6px 18px #0B0702aa" };
 /* imagem de arte com proporção própria; as áreas de toque ficam por cima, posicionadas em % do recorte */
-function AzImg({ a, children, style, alt = "" }) {
+function AzImg({ a, children, style, alt = "", corte = 0 }) {
   /* artes com versão nítida guardada no artefato (a.hi): a versão leve embutida aparece na hora e a nítida a substitui ao carregar; se a nítida falhar, fica a leve */
   const [nitida, setNitida] = useState(false);
   const [falhou, setFalhou] = useState(false);
+  /* "corte": fração de baixo da arte que fica escondida (cabeçalhos mais baixos no celular); botões e textos continuam no mesmo lugar da arte */
+  if (corte > 0) return (
+    <div style={{ position: "relative", width: "100%", aspectRatio: `${a.w} / ${Math.round(a.h * (1 - corte))}`, overflow: "hidden", ...style }}>
+      <div style={{ position: "absolute", left: 0, top: 0, width: "100%", height: `${100 / (1 - corte)}%` }}>
+        <img src={a.uri} alt={a.hi && nitida && !falhou ? "" : alt} draggable={false} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", display: "block", pointerEvents: "none", userSelect: "none" }} />
+        {a.hi && !falhou && <img src={a.hi} alt={nitida ? alt : ""} draggable={false} onLoad={() => setNitida(true)} onError={() => setFalhou(true)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", display: "block", pointerEvents: "none", userSelect: "none", opacity: nitida ? 1 : 0, transition: "opacity .35s" }} />}
+        {children}
+      </div>
+    </div>
+  );
   return (
     <div style={{ position: "relative", width: "100%", aspectRatio: `${a.w} / ${a.h}`, overflow: "hidden", ...style }}>
       <img src={a.uri} alt={a.hi && nitida && !falhou ? "" : alt} draggable={false} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", display: "block", pointerEvents: "none", userSelect: "none" }} />
@@ -4000,12 +4017,12 @@ function AzUnidade({ vw, go, completed, unlockAll, hearts, openUnit, setOpenUnit
   const eSel = estado(selL), IconeSel = AZ_KIND_ICONE[selL.kind] || Star;
   const cartao = (
     <div style={{ ...caixa, overflow: "hidden", borderColor: "#A87A4A", boxShadow: "0 0 22px #CA8F3D33, inset 0 0 0 3px #0B0702, inset 0 0 0 4px #CA9A6355" }}>
-      <img src={AZ_ART.uni_card.uri} alt="" aria-hidden draggable={false} style={{ display: "block", width: "100%", height: "auto", WebkitMaskImage: "linear-gradient(180deg, #0B0702 60%, transparent)", maskImage: "linear-gradient(180deg, #0B0702 60%, transparent)" }} />
-      <div style={{ padding: "4px 16px 16px", marginTop: -14, position: "relative" }}>
+      <img src={AZ_ART.uni_card.uri} alt="" aria-hidden draggable={false} style={{ display: "block", width: "100%", height: peq ? 62 : "auto", objectFit: "cover", objectPosition: "50% 35%", WebkitMaskImage: "linear-gradient(180deg, #0B0702 60%, transparent)", maskImage: "linear-gradient(180deg, #0B0702 60%, transparent)" }} />
+      <div style={{ padding: peq ? "2px 14px 12px" : "4px 16px 16px", marginTop: peq ? -10 : -14, position: "relative" }}>
         <p style={{ fontFamily: FONT_TITLE, fontSize: 11, letterSpacing: 1.6, color: "#A87A4A", textTransform: "uppercase" }}>Dia {dia.day} · Atividade {dia.lessons.indexOf(selL) + 1} de {dia.lessons.length} · {KIND_LABEL[selL.kind] || "Lição"}</p>
-        <p style={{ fontFamily: FONT_TITLE, fontWeight: 600, fontSize: peq ? 21 : 24, color: "#CA9A63", lineHeight: 1.15, marginTop: 4 }}>{selL.title}</p>
-        <p style={{ fontSize: 13, color: "#A87A4A", lineHeight: 1.4, marginTop: 6 }}>{(dia.topics || []).join(" · ")}</p>
-        <p style={{ fontSize: 12, color: "#795028", marginTop: 6, fontFamily: FONT_TITLE }}>{qCount(selL)} questões · até {azXpMaxModulo(selL)} XP</p>
+        <p style={{ fontFamily: FONT_TITLE, fontWeight: 600, fontSize: peq ? 18 : 24, color: "#CA9A63", lineHeight: 1.15, marginTop: 4 }}>{selL.title}</p>
+        <p style={{ fontSize: peq ? 12 : 13, color: "#A87A4A", lineHeight: 1.35, marginTop: peq ? 4 : 6, ...(peq ? { display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" } : {}) }}>{(dia.topics || []).join(" · ")}</p>
+        <p style={{ fontSize: 12, color: "#795028", marginTop: peq ? 4 : 6, fontFamily: FONT_TITLE }}>{qCount(selL)} questões · até {azXpMaxModulo(selL)} XP</p>
         <div className="flex items-center" style={{ gap: 8, marginTop: 10 }}><div style={{ flex: 1, height: 6, borderRadius: 3, background: "#0B0702", border: "1px solid #795028", overflow: "hidden" }}><div style={{ width: `${(feitasDia / dia.lessons.length) * 100}%`, height: "100%", background: "linear-gradient(90deg, #A87A4A, #CA9A63)" }} /></div><span style={{ fontFamily: FONT_TITLE, fontSize: 12, color: "#CA9A63" }}>{feitasDia}/{dia.lessons.length}</span></div>
         <button className="az-btn" onClick={() => comecar(selL)} aria-disabled={eSel === "bloqueado"} style={{ width: "100%", marginTop: 12, display: "flex", alignItems: "center", justifyContent: "center", gap: 10, padding: "11px 12px", borderRadius: 999, border: `1.5px solid ${eSel === "bloqueado" ? "#795028" : "#CA9A63"}`, background: eSel === "bloqueado" ? "#0B0702" : "linear-gradient(180deg, #CA9A63, #CA8F3D)", color: eSel === "bloqueado" ? "#A87A4A" : "#0B0702", fontFamily: FONT_TITLE, fontWeight: 700, fontSize: 14, letterSpacing: 1.2, textTransform: "uppercase", cursor: eSel === "bloqueado" ? "not-allowed" : "pointer" }}>
           {eSel === "bloqueado" ? <Lock size={15} /> : eSel === "feito" ? <RotateCcw size={15} /> : <span aria-hidden>▶</span>}{eSel === "bloqueado" ? "Bloqueada" : eSel === "feito" ? "Refazer" : "Começar"}
@@ -4050,7 +4067,7 @@ function AzUnidade({ vw, go, completed, unlockAll, hearts, openUnit, setOpenUnit
               <span style={{ fontFamily: FONT_TITLE, fontSize: 12.5, color: "#CA9A63" }}>{pctU}%</span>
             </div>
             {/* área das atividades com o fundo do layout (moldura, estandarte, esfera, velas, nuvens e folhas) */}
-            <div style={{ position: "relative", marginTop: 12, borderRadius: 10, overflow: "hidden", backgroundColor: "#0B0702", backgroundImage: `${peq ? "linear-gradient(90deg, rgba(11,7,2,0.55), rgba(11,7,2,0.12) 60%), " : ""}url(${AZ_ART.uni_fundo.uri})`, backgroundSize: peq ? "cover" : "100% 100%", backgroundPosition: peq ? "12% top" : "center", backgroundRepeat: "no-repeat", padding: peq ? "10px 8px 14px" : "16px 22px 26px 19%" }}>
+            <div style={{ position: "relative", marginTop: peq ? 6 : 12, borderRadius: 10, overflow: "hidden", backgroundColor: "#0B0702", backgroundImage: `${peq ? "linear-gradient(90deg, rgba(11,7,2,0.55), rgba(11,7,2,0.12) 60%), " : ""}url(${AZ_ART.uni_fundo.uri})`, backgroundSize: peq ? "cover" : "100% 100%", backgroundPosition: peq ? "12% top" : "center", backgroundRepeat: "no-repeat", padding: peq ? "6px 8px 8px" : "16px 22px 26px 19%" }}>
             {/* troca de dia: setas, pontos e arrastar para os lados */}
             <div className="flex items-center" style={{ gap: 8, margin: "4px 0 6px" }}>
               <button className="az-btn" onClick={() => irDia(di - 1)} disabled={di <= 0} aria-label="Dia anterior" style={{ width: 36, height: 36, borderRadius: "50%", border: "1.5px solid #795028", background: "#0B0702", color: "#CA9A63", opacity: di <= 0 ? 0.35 : 1, cursor: di <= 0 ? "default" : "pointer", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}><ChevronLeft size={18} /></button>
@@ -4060,7 +4077,30 @@ function AzUnidade({ vw, go, completed, unlockAll, hearts, openUnit, setOpenUnit
               </div>
               <button className="az-btn" onClick={() => irDia(di + 1)} disabled={di >= diasU.length - 1} aria-label="Próximo dia" style={{ width: 36, height: 36, borderRadius: "50%", border: "1.5px solid #795028", background: "#0B0702", color: "#CA9A63", opacity: di >= diasU.length - 1 ? 0.35 : 1, cursor: di >= diasU.length - 1 ? "default" : "pointer", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}><ChevronRight size={18} /></button>
             </div>
-            <p style={{ textAlign: "center", fontSize: 11, color: "#795028", marginBottom: 8 }}>Deslize para os lados para ver os outros dias.</p>
+            {!peq && <p style={{ textAlign: "center", fontSize: 11, color: "#795028", marginBottom: 8 }}>Deslize para os lados para ver os outros dias.</p>}
+            {peq ? (() => {
+              /* no celular o caminho do dia fica deitado, numa faixa só, para a tela caber sem rolar */
+              const n = dia.lessons.length, NOh = Math.min(44, Math.floor(340 / n) - 6), OF = [4, 22, 8, 24, 6, 20, 10, 24], H = NOh + 30;
+              const px = (i) => ((i + 0.5) / n) * 1000, py = (i) => OF[i % OF.length] + NOh / 2;
+              return (
+                <div onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} role="list" aria-label={`Atividades do dia ${dia.day}`} style={{ position: "relative", height: H, margin: "2px 0 0", touchAction: "pan-y" }}>
+                  <svg aria-hidden viewBox={`0 0 1000 ${H}`} preserveAspectRatio="none" width="100%" height={H} style={{ position: "absolute", inset: 0, overflow: "visible", pointerEvents: "none" }}>
+                    {dia.lessons.slice(1).map((_, i) => { const ok = completed.has(dia.lessons[i].id), x1 = px(i), y1 = py(i), x2 = px(i + 1), y2 = py(i + 1), mx = (x1 + x2) / 2; return <path key={i} d={`M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`} fill="none" stroke={ok ? "#CA9A63" : "#795028"} strokeWidth={ok ? 3 : 2.4} strokeDasharray={ok ? "none" : "2 8"} strokeLinecap="round" vectorEffect="non-scaling-stroke" />; })}
+                  </svg>
+                  {dia.lessons.map((l, i) => {
+                    const e = estado(l), Ic = AZ_KIND_ICONE[l.kind] || Star, on = selL.id === l.id, cor = e === "bloqueado" ? "#795028" : "#CA9A63";
+                    return (
+                      <button key={l.id} role="listitem" onClick={() => setSel(l.id)} aria-label={`${l.title}. ${e === "feito" ? "Concluída" : e === "atual" ? "Disponível" : "Bloqueada"}`} aria-pressed={on} className="az-btn"
+                        style={{ position: "absolute", left: `${(px(i) / 10).toFixed(2)}%`, top: py(i) - NOh / 2, transform: "translateX(-50%)", width: NOh, height: NOh, padding: 0, borderRadius: "50%", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center",
+                          background: "radial-gradient(circle at 40% 35%, #190F05, #0B0702)", border: `2px solid ${on ? "#F7D27A" : cor}`, boxShadow: e === "atual" ? "0 0 0 2px #0B0702, 0 0 14px 3px #CA8F3D99" : on ? "0 0 0 2px #0B0702, 0 0 10px #CA9A6388" : "none", animation: e === "atual" ? "azPulso 2.4s ease-in-out infinite" : "none" }}>
+                        <Ic size={Math.round(NOh * 0.42)} color={cor} strokeWidth={1.7} />
+                        {e !== "atual" && <span aria-hidden className="flex items-center justify-center" style={{ position: "absolute", right: -4, bottom: -4, width: 16, height: 16, borderRadius: "50%", background: "#0B0702", border: `1px solid ${e === "feito" ? "#CA9A63" : "#795028"}` }}>{e === "feito" ? <Check size={9} color="#CA9A63" strokeWidth={3} /> : <Lock size={8} color="#795028" />}</span>}
+                      </button>
+                    );
+                  })}
+                </div>
+              );
+            })() : (
             <div style={{ display: "flex", gap: 16, alignItems: "flex-start" }}>
                             {/* o caminho do dia */}
               <div onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} role="list" aria-label={`Atividades do dia ${dia.day}`} style={{ position: "relative", flex: "1 1 auto", minWidth: 0, width: peq ? "100%" : "auto", height: altCaminho, touchAction: "pan-y" }}>
@@ -4081,10 +4121,11 @@ function AzUnidade({ vw, go, completed, unlockAll, hearts, openUnit, setOpenUnit
               </div>
               {!peq && <div style={{ flex: "0 0 clamp(250px, 34%, 330px)", position: "sticky", top: 12 }}>{cartao}</div>}
             </div>
-            {peq && <div style={{ marginTop: 10 }}>{cartao}</div>}
+            )}
+            {peq && <div style={{ marginTop: 6 }}>{cartao}</div>}
             </div>
             {/* troca de unidade */}
-            <div className="flex items-center" style={{ ...caixa, gap: 8, marginTop: 14, padding: 8 }}>
+            <div className="flex items-center" style={{ ...caixa, gap: 8, marginTop: peq ? 8 : 14, padding: peq ? 6 : 8 }}>
               <button className="az-btn" onClick={() => irUnidade(ui - 1)} disabled={ui <= 0} style={{ display: "flex", alignItems: "center", gap: 6, padding: "9px 12px", borderRadius: 999, border: "1.5px solid #795028", background: "#0B0702", color: "#CA9A63", fontSize: peq ? 12 : 13.5, opacity: ui <= 0 ? 0.35 : 1, cursor: ui <= 0 ? "default" : "pointer", whiteSpace: "nowrap" }}><ChevronLeft size={16} />{peq ? "Anterior" : "Unidade anterior"}</button>
               <div className="flex justify-center" style={{ flex: 1, minWidth: 0, gap: 7, rowGap: 9, flexWrap: "wrap", padding: "2px 0" }}>{units.map((x, k) => <button key={x.id} onClick={() => irUnidade(k)} aria-label={`Unidade ${k + 1}: ${x.name}`} style={{ width: 10, height: 10, transform: "rotate(45deg)", border: "1.5px solid #CA9A63", background: k === ui ? "#CA9A63" : "transparent", padding: 0, cursor: "pointer" }} />)}</div>
               <button className="az-btn" onClick={() => irUnidade(ui + 1)} disabled={ui >= units.length - 1} style={{ display: "flex", alignItems: "center", gap: 6, padding: "9px 12px", borderRadius: 999, border: "1.5px solid #795028", background: "#0B0702", color: "#CA9A63", fontSize: peq ? 12 : 13.5, opacity: ui >= units.length - 1 ? 0.35 : 1, cursor: ui >= units.length - 1 ? "default" : "pointer", whiteSpace: "nowrap" }}>{peq ? "Próxima" : "Próxima unidade"}<ChevronRight size={16} /></button>
@@ -4579,6 +4620,17 @@ function AzIconeForum() {
 /* cabeçalho comum às telas gerais da Academia (o estúdio com a logo), com título entre o sol e a lua */
 function AzCabecalhoAcademia({ vw, go, titulo, sub }) {
   const T = AZ_ART.cer_topo, peq = vw < 560;
+  /* no celular: uma faixa fina com a arte ao fundo, o voltar e o título, para a página caber na tela */
+  if (peq) return (
+    <div style={{ position: "relative", minHeight: 62, display: "flex", alignItems: "center", padding: "8px 10px 8px 58px", backgroundImage: `url(${T.uri})`, backgroundSize: "cover", backgroundPosition: "center 40%", borderBottom: "1.5px solid #795028" }}>
+      <div aria-hidden style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, #0B0702c8, #0B0702e8)" }} />
+      <button className="az-btn" onClick={() => go("arvore")} aria-label="Voltar aos portais" style={{ position: "absolute", left: 10, top: "50%", transform: "translateY(-50%)", width: 38, height: 38, borderRadius: "50%", border: "1.5px solid #CA9A63", background: "#0B0702cc", color: "#CA9A63", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", padding: 0 }}><ChevronLeft size={20} /></button>
+      <div style={{ position: "relative", minWidth: 0, flex: 1, paddingRight: 48, textAlign: "center" }}>
+        <h1 style={{ fontFamily: FONT_TITLE, fontWeight: 600, fontSize: 19, letterSpacing: 2, color: "#CA9A63", textTransform: "uppercase", lineHeight: 1.1 }}>{titulo}</h1>
+        {sub && <p style={{ fontSize: 11, fontStyle: "italic", color: "#A87A4A", lineHeight: 1.3, marginTop: 2 }}>{sub}</p>}
+      </div>
+    </div>
+  );
   return (
     <>
       <AzImg a={T} alt="Azoth. Estudo, prática, transformação."><AzHit a={T} x={35} y={23} w={68} h={68} redondo onClick={() => go("arvore")} label="Voltar aos portais" /></AzImg>
@@ -4594,6 +4646,35 @@ function AzCabecalhoAcademia({ vw, go, titulo, sub }) {
     </>
   );
 }
+/* miniaturas das matérias ainda fechadas: no celular, ocupam pouco espaço em vez de um cartão grande cada */
+function AzMiniBreve({ itens, onTap, rotulo = "Em breve", texto = false }) {
+  if (!itens.length) return null;
+  const titulo = <div className="flex items-center" style={{ gap: 8, marginBottom: 6 }}><span style={{ flex: 1, height: 1, background: "linear-gradient(90deg, transparent, #795028)" }} /><span style={{ fontFamily: FONT_TITLE, fontSize: 10.5, letterSpacing: 1.6, textTransform: "uppercase", color: "#A87A4A" }}>{rotulo}</span><span style={{ flex: 1, height: 1, background: "linear-gradient(270deg, transparent, #795028)" }} /></div>;
+  if (texto) return (   /* versão só com os nomes, em etiquetas */
+    <section aria-label={rotulo} style={{ marginTop: 10 }}>
+      {titulo}
+      <div className="flex flex-wrap justify-center" style={{ gap: 5 }}>
+        {itens.map(([id, nome]) => <button key={id} className="az-btn" onClick={() => onTap && onTap(id, nome)} aria-label={`${nome}: em breve`} style={{ padding: "4px 9px", borderRadius: 12, border: "1px solid #412D18", background: "#190F05", color: "#A87A4A", fontFamily: FONT_TITLE, fontSize: 10, letterSpacing: 0.5, textTransform: "uppercase", cursor: "pointer" }}>{nome}</button>)}
+      </div>
+    </section>
+  );
+  return (
+    <section aria-label={rotulo} style={{ marginTop: 12 }}>
+      {titulo}
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: 6 }}>
+        {itens.map(([id, nome, i]) => (
+          <button key={id} className="az-card" onClick={() => onTap && onTap(id, nome)} aria-label={`${nome}: em breve`} style={{ padding: 0, border: "1px solid #412D18", borderRadius: 6, background: "#0B0702", overflow: "hidden", cursor: "pointer", textAlign: "center" }}>
+            <div style={{ position: "relative", aspectRatio: "1 / 1", overflow: "hidden" }}>
+              {AZ_ART[`por_p${i}`] && <img src={AZ_ART[`por_p${i}`].uri} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 22%", filter: "saturate(.55) brightness(.62)", display: "block" }} />}
+              <Lock size={14} color="#CA9A63" style={{ position: "absolute", right: 4, top: 4 }} />
+            </div>
+            <p style={{ fontFamily: FONT_TITLE, fontWeight: 700, fontSize: 8.5, letterSpacing: 0.3, textTransform: "uppercase", color: "#A87A4A", padding: "4px 2px 5px", lineHeight: 1.15, minHeight: 25, display: "flex", alignItems: "center", justifyContent: "center" }}>{nome}</p>
+          </button>
+        ))}
+      </div>
+    </section>
+  );
+}
 /* Scoreboard: a evolução do usuário em cada conteúdo */
 function AzScoreboard({ vw, go, mats, conquistas, certificados, xp = 0, ofensiva }) {
   const peq = vw < 560;
@@ -4605,30 +4686,30 @@ function AzScoreboard({ vw, go, mats, conquistas, certificados, xp = 0, ofensiva
         <AzCabecalhoAcademia vw={vw} go={go} titulo="Scoreboard" sub="Sua evolução em cada conteúdo da Academia" />
         <div style={{ maxWidth: 900, margin: "0 auto", padding: "8px 10px 28px" }}>
           <AzOfensivaPainel ofensiva={ofensiva} peq={peq} />
-          <div style={{ display: "grid", gridTemplateColumns: `repeat(${peq ? 3 : 6}, minmax(0, 1fr))`, gap: peq ? 6 : 10, marginBottom: 10 }}>
+          <div style={{ display: "grid", gridTemplateColumns: `repeat(${peq ? 3 : 6}, minmax(0, 1fr))`, gap: peq ? 5 : 10, marginBottom: peq ? 8 : 10 }}>
             {cont.map(([r, n]) => (
-              <div key={r} style={{ textAlign: "center", padding: peq ? "9px 2px" : "12px 6px", borderRadius: 6, background: "linear-gradient(160deg, #190F05, #0B0702)", border: "1.5px solid #795028", boxShadow: "inset 0 0 0 3px #0B0702, inset 0 0 0 4px #412D1866" }}>
-                <p style={{ fontFamily: FONT_TITLE, fontWeight: 700, fontSize: peq ? 20 : 26, color: "#CA9A63", lineHeight: 1 }}>{n}</p>
-                <p style={{ fontFamily: FONT_TITLE, fontSize: peq ? 9.5 : 10.5, letterSpacing: peq ? 0.3 : 1, textTransform: "uppercase", color: "#A87A4A", marginTop: 5, overflowWrap: "anywhere" }}>{r}</p>
+              <div key={r} style={{ textAlign: "center", padding: peq ? "6px 2px" : "12px 6px", borderRadius: 6, background: "linear-gradient(160deg, #190F05, #0B0702)", border: "1.5px solid #795028", boxShadow: "inset 0 0 0 3px #0B0702, inset 0 0 0 4px #412D1866" }}>
+                <p style={{ fontFamily: FONT_TITLE, fontWeight: 700, fontSize: peq ? 17 : 26, color: "#CA9A63", lineHeight: 1 }}>{n}</p>
+                <p style={{ fontFamily: FONT_TITLE, fontSize: peq ? 9 : 10.5, letterSpacing: peq ? 0.3 : 1, textTransform: "uppercase", color: "#A87A4A", marginTop: peq ? 3 : 5, overflowWrap: "anywhere" }}>{r}</p>
               </div>
             ))}
           </div>
-          <div className="az-painel" style={{ borderRadius: 8, padding: "10px 14px", marginBottom: 14 }}><AzNivel xp={xp} /></div>
-          <ol style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gridTemplateColumns: peq ? "1fr" : "repeat(auto-fill, minmax(380px, 1fr))", gap: 8 }}>
-            {AZ_PORTAIS.map(([id, nome, desc], i) => {
+          <div className="az-painel" style={{ borderRadius: 8, padding: peq ? "8px 12px" : "10px 14px", marginBottom: peq ? 8 : 14 }}><AzNivel xp={xp} /></div>
+          <ol style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gridTemplateColumns: peq ? "1fr" : "repeat(auto-fill, minmax(380px, 1fr))", gap: peq ? 6 : 8 }}>
+            {AZ_PORTAIS.map(([id, nome, desc], i) => [id, nome, desc, i]).filter(([id]) => !peq || mats[id]).map(([id, nome, desc, i]) => {
               const M = mats[id], ativo = !!M, pct = ativo ? Math.round((M.licoes / Math.max(1, M.licoesTot)) * 100) : 0;
               return (
                 <li key={id}>
                   <button className="az-card" onClick={() => (ativo ? go(M.inicio) : null)} disabled={!ativo} aria-label={ativo ? `${nome}: ${pct}% concluído. Abrir a jornada` : `${nome}: em breve`}
                     style={{ width: "100%", display: "flex", alignItems: "center", gap: 10, padding: 8, borderRadius: 6, textAlign: "left", cursor: ativo ? "pointer" : "default", background: "linear-gradient(160deg, #190F05, #0B0702)", border: `1.5px solid ${ativo ? "#CA8F3D" : "#412D18"}`, filter: ativo ? "none" : "saturate(.6) brightness(.72)" }}>
-                    <div style={{ width: peq ? 58 : 66, flexShrink: 0, borderRadius: 4, overflow: "hidden", border: "1px solid #795028" }}><AzImg a={AZ_ART[`por_p${i}`]} /></div>
+                    <div style={{ width: peq ? 46 : 66, flexShrink: 0, borderRadius: 4, overflow: "hidden", border: "1px solid #795028" }}><AzImg a={AZ_ART[`por_p${i}`]} /></div>
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div className="flex items-baseline" style={{ gap: 6 }}>
                         <p style={{ flex: 1, fontFamily: FONT_TITLE, fontWeight: 700, fontSize: peq ? 13 : 14, letterSpacing: 0.8, textTransform: "uppercase", color: "#CA9A63", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{nome}</p>
                         <span style={{ fontFamily: FONT_TITLE, fontWeight: 700, fontSize: 13, color: ativo ? "#CA9A63" : "#795028" }}>{pct}%</span>
                       </div>
-                      <p style={{ fontSize: 11, color: "#A87A4A", marginTop: 1 }}>{desc}</p>
-                      <div style={{ height: 7, borderRadius: 4, background: "#0B0702", border: "1px solid #795028", overflow: "hidden", marginTop: 6 }}><div style={{ width: `${pct}%`, height: "100%", background: "linear-gradient(90deg, #A87A4A, #CA9A63)" }} /></div>
+                      {!peq && <p style={{ fontSize: 11, color: "#A87A4A", marginTop: 1 }}>{desc}</p>}
+                      <div style={{ height: 7, borderRadius: 4, background: "#0B0702", border: "1px solid #795028", overflow: "hidden", marginTop: peq ? 4 : 6 }}><div style={{ width: `${pct}%`, height: "100%", background: "linear-gradient(90deg, #A87A4A, #CA9A63)" }} /></div>
                       <p style={{ fontSize: 10.5, color: ativo ? "#A87A4A" : "#795028", marginTop: 5, fontFamily: FONT_TITLE, letterSpacing: 0.5 }}>{ativo ? `${M.licoes}/${M.licoesTot} lições · ${M.desafios}/${M.desafiosTot} desafios · ${M.conquistas}/${M.conquistasTot} conquistas` : "Em breve"}</p>
                     </div>
                   </button>
@@ -4636,6 +4717,7 @@ function AzScoreboard({ vw, go, mats, conquistas, certificados, xp = 0, ofensiva
               );
             })}
           </ol>
+          {peq && <AzMiniBreve texto itens={AZ_PORTAIS.map(([id, nome], i) => [id, nome, i]).filter(([id]) => !mats[id])} onTap={(id) => go(id)} />}
           <AzRankingGeral peq={peq} />
         </div>
       </div>
@@ -5187,7 +5269,7 @@ function AzBaralhos({ s, upd, onHome, ver }) {
         <AzHit a={A} x={929} y={21} w={68} h={68} redondo onClick={() => setAjuda(true)} label="Ajuda" />
       </AzImg>
       <div style={{ maxWidth: 760, margin: "0 auto", padding: "12px 14px 20px" }}>
-        <div style={{ display: "grid", gridTemplateColumns: `repeat(auto-fit, minmax(${peq ? 100 : 148}px, 1fr))`, gap: peq ? 8 : 12 }}>
+        <div style={{ display: "grid", gridTemplateColumns: peq ? "repeat(3, minmax(0, 1fr))" : "repeat(auto-fit, minmax(148px, 1fr))", gap: peq ? (vw < 360 ? 5 : 8) : 12 }}>
           {AZ_DECK_ORDEM.map((id, i) => {
             const d = STUDY_DECKS.find((x) => x.id === id); if (!d) return null;
             const capa = AZ_ART[`bar_capa${i}`] || AZ_CAPA_SOLA, n = STUDY_CARDS[d.id].length, fechado = !azBaralhoAberto(d.id);
@@ -5328,7 +5410,14 @@ function AzConquistas({ vw, go, earned, all }) {
   const princ = AZ_PRINC[mat].filter((id) => por[id]), principais = new Set(princ);
   const outras = vis.filter((b) => !principais.has(b.id));
   const rotMat = { geral: "Geral", tarot: "Tarot", cabala: "Cabala", astrologia: "Astrologia" };
-  const cartao = (b, rom, tem) => (
+  const cel = vw < 560;   // celular: grade de 4 medalhas pequenas; o texto abre ao tocar
+  const [det, setDet] = useState(null);
+  const cartao = (b, rom, tem) => cel ? (
+    <button key={b.id} className="az-card" onClick={() => setDet({ b, rom, tem })} aria-label={`${b.name}${tem ? ", conquistada" : ", bloqueada"}. Ver detalhes`} style={{ display: "flex", flexDirection: "column", padding: 0, border: `1.5px solid ${tem ? "#CA9A63" : "#795028"}`, borderRadius: 5, overflow: "hidden", background: "#0B0702", cursor: "pointer", filter: tem ? "none" : "brightness(.6) saturate(.7)", boxShadow: tem ? "0 0 10px #CA9A6355" : "none" }}>
+      <div style={{ position: "relative", width: "100%" }}><AzArteConq id={b.id} />{!tem && <span aria-hidden style={{ position: "absolute", right: 2, top: 2, fontSize: 10 }}>🔒</span>}</div>
+      <p style={{ ...azPerg(), fontFamily: FONT_TITLE, fontWeight: 700, fontSize: 8.5, textTransform: "uppercase", lineHeight: 1.1, color: AZC.marrom, padding: "4px 2px", minHeight: 28, display: "flex", alignItems: "center", justifyContent: "center", textAlign: "center", borderTop: "1.5px solid #795028", flex: 1 }}>{b.name}</p>
+    </button>
+  ) : (
     <div key={b.id} style={{ display: "flex", flexDirection: "column", border: "2px solid #795028", borderRadius: 6, overflow: "hidden", background: "#0B0702", filter: tem ? "none" : "brightness(.6) saturate(.7)", boxShadow: tem ? "0 0 14px #CA9A6344" : "none" }}>
       <AzArteConq id={b.id} />
       <div style={{ ...azPerg(), flex: 1, padding: "8px 6px 10px", textAlign: "center", borderTop: "2px solid #795028" }}>
@@ -5343,7 +5432,7 @@ function AzConquistas({ vw, go, earned, all }) {
   const titulo = (t) => <div style={{ margin: "18px 0 10px" }}><div className="flex items-center justify-center" style={{ gap: 10 }}><span style={{ flex: 1, height: 1, background: "linear-gradient(90deg, transparent, #795028)" }} /><h2 style={{ fontFamily: FONT_TITLE, fontWeight: 600, fontSize: 14, letterSpacing: 1.2, textTransform: "uppercase", color: AZC.marrom, whiteSpace: "nowrap" }}>✦ {t} ✦</h2><span style={{ flex: 1, height: 1, background: "linear-gradient(270deg, transparent, #795028)" }} /></div></div>;
   return (
     <AzPagina vw={vw} ativo="conquistas" go={go}>
-      <AzImg a={AZ_ART.con_topo} alt="Conquistas. Disciplina transforma estudo em poder." />
+      <AzImg a={AZ_ART.con_topo} corte={cel ? 0.3 : 0} alt="Conquistas. Disciplina transforma estudo em poder." />
       {lista ? (
         <div style={{ padding: "12px 16px 24px" }}>
           <button className="az-btn" onClick={() => setLista(false)} style={{ ...mesaBotao, marginBottom: 12 }}><ChevronLeft size={16} /> Voltar às conquistas</button>
@@ -5363,7 +5452,7 @@ function AzConquistas({ vw, go, earned, all }) {
           <div style={{ ...azPerg(), ...azBorda, marginTop: 12, padding: "4px 14px 18px", color: AZC.marrom, position: "relative" }}>
             <AzCantos s={22} />
             {titulo(mat === "todas" ? "Conquistas principais" : `Principais · ${AZ_CONQ_MATS.find(([k]) => k === mat)[1]}`)}
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(118px, 1fr))", gap: 10 }}>
+            <div style={{ display: "grid", gridTemplateColumns: cel ? "repeat(4, minmax(0, 1fr))" : "repeat(auto-fit, minmax(118px, 1fr))", gap: cel ? 6 : 10 }}>
               {princ.map((id, i) => cartao(por[id], azRomano(i + 1), ids.has(id)))}
             </div>
             <div className="flex items-center" style={{ gap: 10, margin: "14px 0 0" }}>
@@ -5371,7 +5460,7 @@ function AzConquistas({ vw, go, earned, all }) {
               <span style={{ fontFamily: FONT_MONO, fontSize: 12, color: AZC.marrom, background: "#CA9A63", border: "1px solid #795028", borderRadius: 6, padding: "2px 8px" }}>{visTem.length}/{vis.length}</span>
             </div>
             {titulo(mat === "todas" ? "Todas as outras conquistas" : "Outras conquistas")}
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(118px, 1fr))", gap: 10 }}>
+            <div style={{ display: "grid", gridTemplateColumns: cel ? "repeat(4, minmax(0, 1fr))" : "repeat(auto-fill, minmax(118px, 1fr))", gap: cel ? 6 : 10 }}>
               {outras.map((b, i) => cartao(b, azRomano(princ.length + i + 1), ids.has(b.id)))}
             </div>
             {titulo("Conquistas por matéria")}
@@ -5392,6 +5481,20 @@ function AzConquistas({ vw, go, earned, all }) {
               </div>
             ))}
             <div className="flex justify-center flex-wrap" style={{ marginTop: 6, gap: 10 }}><button className="az-btn" onClick={() => go("certificados")} style={{ ...mesaBotao, padding: "10px 16px" }}>Certificados</button></div>
+          </div>
+        </div>
+      )}
+      {det && (
+        <div role="dialog" aria-modal="true" aria-label={det.b.name} onClick={() => setDet(null)} style={{ position: "fixed", inset: 0, zIndex: 90, background: "#0B0702d9", display: "flex", alignItems: "center", justifyContent: "center", padding: 18 }}>
+          <div onClick={(e) => e.stopPropagation()} style={{ width: "100%", maxWidth: 300, border: "2px solid #795028", borderRadius: 8, overflow: "hidden", background: "#0B0702", boxShadow: "0 10px 30px #0B0702", animation: "azToast .25s ease-out" }}>
+            <div style={{ filter: det.tem ? "none" : "brightness(.65) saturate(.7)" }}><AzArteConq id={det.b.id} /></div>
+            <div style={{ ...azPerg(), padding: "10px 14px 14px", textAlign: "center", borderTop: "2px solid #795028", color: AZC.marrom }}>
+              <p style={{ fontFamily: FONT_TITLE, fontSize: 11, color: "#795028" }}>{det.rom} · {rotMat[det.b.mat] || "Geral"}</p>
+              <p style={{ fontFamily: FONT_TITLE, fontWeight: 700, fontSize: 17, textTransform: "uppercase", lineHeight: 1.15, marginTop: 2 }}>{det.b.name}</p>
+              <p style={{ fontSize: 13.5, lineHeight: 1.45, marginTop: 6, color: "#412D18" }}>{det.b.desc}</p>
+              <p style={{ fontSize: 11, marginTop: 8, color: det.tem ? "#190F05" : "#795028", fontFamily: FONT_TITLE, letterSpacing: .8, textTransform: "uppercase" }}>{det.tem ? "✦ Conquistada" : "🔒 Bloqueada"}</p>
+              <button className="az-btn" onClick={() => setDet(null)} style={{ ...mesaBotao, marginTop: 10, width: "100%", padding: "10px 8px", justifyContent: "center" }}>Fechar</button>
+            </div>
           </div>
         </div>
       )}
@@ -5969,7 +6072,7 @@ function AzCabEstudo({ vw, go, sec }) {
       <style>{"@keyframes azCapAbre{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}"}</style>
       <div style={{ background: Pz.preto, minHeight: "100%" }}>
         <div style={{ width: peq ? "min(100%, 560px)" : "min(100%, 1000px)", margin: "0 auto", paddingBottom: 34 }}>
-          {T && <AzImg a={T} alt={`Cabala: ${D.tit}`}><AzHit a={T} x={29} y={29} w={68} h={68} redondo onClick={() => go("cabala")} label="Voltar para a Cabala" /><AzHit a={T} x={926} y={29} w={68} h={68} redondo onClick={() => go("grimorio_cabala")} label="Grimório" /></AzImg>}
+          {T && <AzImg a={T} corte={peq ? 0.2 : 0} alt={`Cabala: ${D.tit}`}><AzHit a={T} x={29} y={29} w={68} h={68} redondo onClick={() => go("cabala")} label="Voltar para a Cabala" /><AzHit a={T} x={926} y={29} w={68} h={68} redondo onClick={() => go("grimorio_cabala")} label="Grimório" /></AzImg>}
           <div style={{ padding: peq ? "14px 12px 0" : "18px 18px 0" }}>
             {cartao(<div className="flex items-center" style={{ gap: peq ? 14 : 24, flexDirection: peq ? "column" : "row", textAlign: peq ? "center" : "left" }}>
               <AzCartaCab carta={D.carta} largura={peq ? 130 : 160} />
@@ -6103,10 +6206,10 @@ function AzProgressoMat({ vw, go, mid, completed, perfectDone, earned, abrir, co
     <AzPagina vw={vw} ativo={mid} go={go}>
       <div style={{ background: Pz.preto, minHeight: "100%" }}>
         <div style={{ width: peq ? "min(100%, 560px)" : "min(100%, 1000px)", margin: "0 auto", paddingBottom: 30 }}>
-          {T && <AzImg a={T} alt={`${M.nome}: progresso`}><AzHit a={T} x={29} y={29} w={68} h={68} redondo onClick={() => go(mid)} label={`Voltar para ${M.nome}`} /><AzHit a={T} x={926} y={29} w={68} h={68} redondo onClick={() => go(`grimorio_${mid}`)} label="Grimório" /></AzImg>}
-          <div style={{ textAlign: "center", padding: "10px 12px 0" }}>
-            <p style={{ fontFamily: FONT_TITLE, fontSize: peq ? 12.5 : 15, letterSpacing: 3, color: Pz.ocre }}>— {M.nome.toUpperCase()} —</p>
-            <h1 style={{ fontFamily: FONT_TITLE, fontWeight: 600, fontSize: peq ? 26 : 36, letterSpacing: 4, color: Pz.ouroI, textTransform: "uppercase", marginTop: 2 }}>Seu Progresso</h1>
+          {T && <AzImg a={T} corte={peq ? 0.2 : 0} alt={`${M.nome}: progresso`}><AzHit a={T} x={29} y={29} w={68} h={68} redondo onClick={() => go(mid)} label={`Voltar para ${M.nome}`} /><AzHit a={T} x={926} y={29} w={68} h={68} redondo onClick={() => go(`grimorio_${mid}`)} label="Grimório" /></AzImg>}
+          <div style={{ textAlign: "center", padding: peq ? "4px 12px 0" : "10px 12px 0" }}>
+            <p style={{ fontFamily: FONT_TITLE, fontSize: peq ? 10.5 : 15, letterSpacing: 3, color: Pz.ocre }}>— {M.nome.toUpperCase()} —</p>
+            <h1 style={{ fontFamily: FONT_TITLE, fontWeight: 600, fontSize: peq ? 20 : 36, letterSpacing: peq ? 2.5 : 4, color: Pz.ouroI, textTransform: "uppercase", marginTop: 2 }}>Seu Progresso</h1>
             {ornamento(peq ? "70%" : "40%")}
           </div>
           <div style={{ padding: peq ? "4px 10px" : "4px 18px" }}>
@@ -6248,11 +6351,11 @@ function AzCabExercicios({ vw, go }) {
     <AzPagina vw={vw} ativo="cab_exercicios" go={go}>
       <div style={{ background: Pz.preto, minHeight: "100%" }}>
         <div style={{ width: peq ? "min(100%, 560px)" : "min(100%, 900px)", margin: "0 auto", paddingBottom: 30 }}>
-          {T && <AzImg a={T} alt="Cabala: praticar"><AzHit a={T} x={29} y={29} w={68} h={68} redondo onClick={() => go("cabala")} label="Voltar para a Cabala" /><AzHit a={T} x={926} y={29} w={68} h={68} redondo onClick={() => go("grimorio_cabala")} label="Grimório" /></AzImg>}
-          <div style={{ textAlign: "center", padding: "10px 12px 0" }}>
-            <p style={{ fontFamily: FONT_TITLE, fontSize: peq ? 12.5 : 15, letterSpacing: 3, color: Pz.ocre }}>— PRATICAR —</p>
-            <h1 style={{ fontFamily: FONT_TITLE, fontWeight: 600, fontSize: peq ? 26 : 36, letterSpacing: 4, color: Pz.ouroI, textTransform: "uppercase", marginTop: 2 }}>Exercícios da Cabala</h1>
-            <p style={{ fontSize: 13.5, color: Pz.ouroV, fontStyle: "italic", marginTop: 4 }}>Rodadas de {N} perguntas, sempre diferentes, com explicação a cada resposta.</p>
+          {T && <AzImg a={T} corte={peq ? 0.2 : 0} alt="Cabala: praticar"><AzHit a={T} x={29} y={29} w={68} h={68} redondo onClick={() => go("cabala")} label="Voltar para a Cabala" /><AzHit a={T} x={926} y={29} w={68} h={68} redondo onClick={() => go("grimorio_cabala")} label="Grimório" /></AzImg>}
+          <div style={{ textAlign: "center", padding: peq ? "4px 12px 0" : "10px 12px 0" }}>
+            <p style={{ fontFamily: FONT_TITLE, fontSize: peq ? 10.5 : 15, letterSpacing: 3, color: Pz.ocre }}>— PRATICAR —</p>
+            <h1 style={{ fontFamily: FONT_TITLE, fontWeight: 600, fontSize: peq ? 20 : 36, letterSpacing: peq ? 2.5 : 4, color: Pz.ouroI, textTransform: "uppercase", marginTop: 2 }}>Exercícios da Cabala</h1>
+            <p style={{ fontSize: peq ? 12 : 13.5, color: Pz.ouroV, fontStyle: "italic", marginTop: peq ? 2 : 4 }}>Rodadas de {N} perguntas, sempre diferentes, com explicação a cada resposta.</p>
             {ornamento(peq ? "70%" : "40%")}
           </div>
           <div style={{ padding: peq ? "4px 10px" : "4px 18px" }}>{corpo}</div>
@@ -6497,13 +6600,13 @@ function AzArvoreVida({ vw, go, foco = null, onVoltar = null }) {
             <AzHit a={T} x={29} y={29} w={68} h={68} redondo onClick={() => go("cabala")} label="Voltar para a Cabala" />
             <AzHit a={T} x={926} y={29} w={68} h={68} redondo onClick={() => go("grimorio_cabala")} label="Grimório" />
           </AzImg> : <button className="az-btn" onClick={() => go("cabala")} aria-label="Voltar para a Cabala" style={{ margin: 12, color: Pz.ouroI }}>‹ Cabala</button>}
-          <div style={{ textAlign: "center", padding: "10px 12px 0" }}>
+          <div style={{ textAlign: "center", padding: peq ? "4px 12px 0" : "10px 12px 0" }}>
             {foco && onVoltar && <div role="status" style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", justifyContent: "center", margin: "0 auto 12px", padding: "10px 14px", maxWidth: 640, borderRadius: 12, border: `1px solid ${Pz.ouroI}`, background: `linear-gradient(180deg, ${Pz.perg}88, ${Pz.ebano})` }}>
               <span style={{ fontSize: 13, color: "#F3E6CF", textAlign: "left", flex: "1 1 220px" }}>Destacando {foco.tipo === "caminho" ? `o caminho ${foco.id}` : (AZ_SEF.find((x) => x.id === foco.id) || {}).nome} a partir da carta <b style={{ color: Pz.ouroI }}>{foco.carta}</b> ({foco.deck}).</span>
               <button className="az-btn" onClick={onVoltar} style={{ padding: "8px 14px", borderRadius: 999, border: `1px solid ${Pz.ouroI}`, background: `linear-gradient(180deg, ${Pz.ouroI}, ${Pz.ocre})`, color: Pz.preto, fontFamily: FONT_TITLE, fontWeight: 700, fontSize: 12.5, cursor: "pointer", whiteSpace: "nowrap" }}>‹ Voltar à carta</button>
             </div>}
-            <p style={{ fontFamily: FONT_TITLE, fontSize: peq ? 12.5 : 15, letterSpacing: 3, color: Pz.ocre }}>— MATERIAIS —</p>
-            <h1 style={{ fontFamily: FONT_TITLE, fontWeight: 600, fontSize: peq ? 26 : 36, letterSpacing: 4, color: Pz.ouroI, textTransform: "uppercase", marginTop: 2 }}>Árvore da Vida</h1>
+            <p style={{ fontFamily: FONT_TITLE, fontSize: peq ? 10.5 : 15, letterSpacing: 3, color: Pz.ocre }}>— MATERIAIS —</p>
+            <h1 style={{ fontFamily: FONT_TITLE, fontWeight: 600, fontSize: peq ? 20 : 36, letterSpacing: peq ? 2.5 : 4, color: Pz.ouroI, textTransform: "uppercase", marginTop: 2 }}>Árvore da Vida</h1>
             <p lang="he" style={{ fontFamily: "'Times New Roman', serif", fontSize: peq ? 20 : 24, color: Pz.ouroV, marginTop: 2 }}>עֵץ חַיִּים</p>
             {ornamento(peq ? "78%" : "46%")}
             <p style={{ fontSize: peq ? 13 : 14.5, fontStyle: "italic", color: Pz.ouroV, maxWidth: 560, margin: "0 auto" }}>As dez sefirot e os vinte e dois caminhos. Toque numa sefirá ou num caminho para ver as informações.</p>
@@ -7205,10 +7308,10 @@ function AzCeuTela({ vw, go, aba, setAba, meu, cidIdx, setCidIdx, fixo, setFixo,
     <AzPagina vw={vw} ativo={`astro_${aba === "efemerides" ? "efem" : aba}`} go={go}>
       <div style={{ background: Pz.preto, minHeight: "100%" }}>
         <div style={{ width: peq ? "min(100%, 560px)" : "min(100%, 1100px)", margin: "0 auto", paddingBottom: 30 }}>
-          {T && <AzImg a={T} alt="Astrologia: céu em movimento"><AzHit a={T} x={29} y={29} w={68} h={68} redondo onClick={() => go("astrologia")} label="Voltar para a Astrologia" /><AzHit a={T} x={926} y={29} w={68} h={68} redondo onClick={() => go("grimorio_astrologia")} label="Grimório" /></AzImg>}
-          <div style={{ textAlign: "center", padding: "10px 12px 0" }}>
-            <p style={{ fontFamily: FONT_TITLE, fontSize: peq ? 12.5 : 15, letterSpacing: 3, color: Pz.ocre }}>— {rotulos[0]} —</p>
-            <h1 style={{ fontFamily: FONT_TITLE, fontWeight: 600, fontSize: peq ? 26 : 36, letterSpacing: 4, color: Pz.ouroI, textTransform: "uppercase", marginTop: 2 }}>{rotulos[1]}</h1>
+          {T && <AzImg a={T} corte={peq ? 0.2 : 0} alt="Astrologia: céu em movimento"><AzHit a={T} x={29} y={29} w={68} h={68} redondo onClick={() => go("astrologia")} label="Voltar para a Astrologia" /><AzHit a={T} x={926} y={29} w={68} h={68} redondo onClick={() => go("grimorio_astrologia")} label="Grimório" /></AzImg>}
+          <div style={{ textAlign: "center", padding: peq ? "4px 12px 0" : "10px 12px 0" }}>
+            <p style={{ fontFamily: FONT_TITLE, fontSize: peq ? 10.5 : 15, letterSpacing: 3, color: Pz.ocre }}>— {rotulos[0]} —</p>
+            <h1 style={{ fontFamily: FONT_TITLE, fontWeight: 600, fontSize: peq ? 20 : 36, letterSpacing: peq ? 2.5 : 4, color: Pz.ouroI, textTransform: "uppercase", marginTop: 2 }}>{rotulos[1]}</h1>
             {ornamento(peq ? "70%" : "40%")}
           </div>
           <div style={{ padding: peq ? "0 10px" : "0 18px" }}>{abas}{corpo}</div>
@@ -7335,10 +7438,10 @@ function AzAstroMateriais({ vw, go }) {
     <AzPagina vw={vw} ativo="astro_materiais" go={go}>
       <div style={{ background: Pz.preto, minHeight: "100%" }}>
         <div style={{ width: peq ? "min(100%, 560px)" : "min(100%, 960px)", margin: "0 auto", paddingBottom: 30 }}>
-          {T && <AzImg a={T} alt="Astrologia: materiais"><AzHit a={T} x={29} y={29} w={68} h={68} redondo onClick={() => go("astrologia")} label="Voltar para a Astrologia" /><AzHit a={T} x={926} y={29} w={68} h={68} redondo onClick={() => go("grimorio_astrologia")} label="Grimório" /></AzImg>}
-          <div style={{ textAlign: "center", padding: "10px 12px 0" }}>
-            <p style={{ fontFamily: FONT_TITLE, fontSize: peq ? 12.5 : 15, letterSpacing: 3, color: Pz.ocre }}>— MATERIAIS —</p>
-            <h1 style={{ fontFamily: FONT_TITLE, fontWeight: 600, fontSize: peq ? 26 : 36, letterSpacing: 4, color: Pz.ouroI, textTransform: "uppercase", marginTop: 2 }}>Consulta Astrológica</h1>
+          {T && <AzImg a={T} corte={peq ? 0.2 : 0} alt="Astrologia: materiais"><AzHit a={T} x={29} y={29} w={68} h={68} redondo onClick={() => go("astrologia")} label="Voltar para a Astrologia" /><AzHit a={T} x={926} y={29} w={68} h={68} redondo onClick={() => go("grimorio_astrologia")} label="Grimório" /></AzImg>}
+          <div style={{ textAlign: "center", padding: peq ? "4px 12px 0" : "10px 12px 0" }}>
+            <p style={{ fontFamily: FONT_TITLE, fontSize: peq ? 10.5 : 15, letterSpacing: 3, color: Pz.ocre }}>— MATERIAIS —</p>
+            <h1 style={{ fontFamily: FONT_TITLE, fontWeight: 600, fontSize: peq ? 20 : 36, letterSpacing: peq ? 2.5 : 4, color: Pz.ouroI, textTransform: "uppercase", marginTop: 2 }}>Consulta Astrológica</h1>
             {ornamento(peq ? "70%" : "40%")}
           </div>
           <div style={{ padding: peq ? "0 10px" : "0 18px" }}>
@@ -7386,10 +7489,10 @@ function AzMapaAstral({ vw, go, aba: abaInicial = "meu" }) {
     <AzPagina vw={vw} ativo="astro_mapa" go={go}>
       <div style={{ background: Pz.preto, minHeight: "100%" }}>
         <div style={{ width: peq ? "min(100%, 560px)" : "min(100%, 1100px)", margin: "0 auto", paddingBottom: 30 }}>
-          {T && <AzImg a={T} alt="Astrologia: Mapa Astral"><AzHit a={T} x={29} y={29} w={68} h={68} redondo onClick={() => go("astrologia")} label="Voltar para a Astrologia" /><AzHit a={T} x={926} y={29} w={68} h={68} redondo onClick={() => go("grimorio_astrologia")} label="Grimório" /></AzImg>}
-          <div style={{ textAlign: "center", padding: "10px 12px 0" }}>
-            <p style={{ fontFamily: FONT_TITLE, fontSize: peq ? 12.5 : 15, letterSpacing: 3, color: Pz.ocre }}>— PRATICAR —</p>
-            <h1 style={{ fontFamily: FONT_TITLE, fontWeight: 600, fontSize: peq ? 26 : 36, letterSpacing: 4, color: Pz.ouroI, textTransform: "uppercase", marginTop: 2 }}>Mapa Astral</h1>
+          {T && <AzImg a={T} corte={peq ? 0.2 : 0} alt="Astrologia: Mapa Astral"><AzHit a={T} x={29} y={29} w={68} h={68} redondo onClick={() => go("astrologia")} label="Voltar para a Astrologia" /><AzHit a={T} x={926} y={29} w={68} h={68} redondo onClick={() => go("grimorio_astrologia")} label="Grimório" /></AzImg>}
+          <div style={{ textAlign: "center", padding: peq ? "4px 12px 0" : "10px 12px 0" }}>
+            <p style={{ fontFamily: FONT_TITLE, fontSize: peq ? 10.5 : 15, letterSpacing: 3, color: Pz.ocre }}>— PRATICAR —</p>
+            <h1 style={{ fontFamily: FONT_TITLE, fontWeight: 600, fontSize: peq ? 20 : 36, letterSpacing: peq ? 2.5 : 4, color: Pz.ouroI, textTransform: "uppercase", marginTop: 2 }}>Mapa Astral</h1>
             {ornamento(peq ? "70%" : "40%")}
           </div>
           <div style={{ padding: peq ? "0 10px" : "0 18px" }}>{abas}{corpo}</div>
@@ -7416,12 +7519,13 @@ function AzCertificados({ vw, go, stats, perfil, setPerfil }) {
   return (
     <AzPagina vw={vw} ativo="certificados" go={go}>
       <div style={{ background: "#0B0702" }}>
+        {peq ? <AzCabecalhoAcademia vw={vw} go={go} titulo="Certificados" sub="Conclua as disciplinas e receba seu certificado" /> : (
         <AzImg a={T} alt="Azoth. Estudo, prática, transformação.">
           <AzHit a={T} x={35} y={23} w={68} h={68} redondo onClick={() => go("arvore")} label="Voltar" />
-        </AzImg>
-        <div style={{ maxWidth: 1000, margin: "0 auto", padding: "0 10px 26px" }}>
-          <div style={{ position: "relative", marginTop: -6, border: "1px solid #412D18", boxShadow: "inset 0 0 0 3px #0B0702, inset 0 0 0 4px #79502866", borderRadius: 8, padding: peq ? "10px 8px 14px" : "14px 14px 18px", background: "#0B0702" }}>
-            <div className="flex items-center justify-center" style={{ gap: peq ? 6 : 16 }}>
+        </AzImg>)}
+        <div style={{ maxWidth: 1000, margin: "0 auto", padding: peq ? "8px 8px 16px" : "0 10px 26px" }}>
+          <div style={{ position: "relative", marginTop: peq ? 0 : -6, border: peq ? "none" : "1px solid #412D18", boxShadow: peq ? "none" : "inset 0 0 0 3px #0B0702, inset 0 0 0 4px #79502866", borderRadius: 8, padding: peq ? 0 : "14px 14px 18px", background: "#0B0702" }}>
+            {!peq && <div className="flex items-center justify-center" style={{ gap: peq ? 6 : 16 }}>
               <img src={AZ_ART.cer_sol.uri} alt="" aria-hidden style={{ width: peq ? 46 : 92, height: "auto", flexShrink: 0 }} />
               <div style={{ textAlign: "center", minWidth: 0 }}>
                 <h1 style={{ fontFamily: FONT_TITLE, fontWeight: 600, fontSize: peq ? 21 : 30, letterSpacing: peq ? 2 : 3, color: "#CA9A63", textTransform: "uppercase" }}>Certificados</h1>
@@ -7429,9 +7533,9 @@ function AzCertificados({ vw, go, stats, perfil, setPerfil }) {
                 <p style={{ fontSize: peq ? 11.5 : 14, fontStyle: "italic", color: "#A87A4A", lineHeight: 1.35 }}>Conclua as disciplinas e receba seu certificado.{peq ? " " : <br />}Cada jornada é um passo na sua transformação.</p>
               </div>
               <img src={AZ_ART.cer_lua.uri} alt="" aria-hidden style={{ width: peq ? 46 : 92, height: "auto", flexShrink: 0 }} />
-            </div>
-            <div style={{ display: "grid", gridTemplateColumns: peq ? "repeat(2, minmax(0, 1fr))" : "repeat(auto-fill, minmax(170px, 1fr))", gap: peq ? 8 : 12, marginTop: peq ? 12 : 16 }}>
-              {AZ_PORTAIS.map(([id, nome, desc], i) => {
+            </div>}
+            <div style={{ display: "grid", gridTemplateColumns: peq ? "repeat(3, minmax(0, 1fr))" : "repeat(auto-fill, minmax(170px, 1fr))", gap: peq ? 6 : 12, marginTop: peq ? 0 : 16 }}>
+              {AZ_PORTAIS.map(([id, nome, desc], i) => [id, nome, desc, i]).filter(([id]) => !peq || (temCert(id) && azLiberada(id))).map(([id, nome, desc, i]) => {
                 const pct = pctDe(id), pronto = pct >= 100 && avaliacaoOk(id);
                 const rot = pronto ? "Emitir certificado" : pct > 0 ? "Em andamento" : "Emitir certificado";
                 return (
@@ -7439,19 +7543,20 @@ function AzCertificados({ vw, go, stats, perfil, setPerfil }) {
                     <button className="az-card" onClick={() => acao(id, nome, pct)} aria-label={pronto ? `Certificado de ${nome}` : `${nome}: certificado disponível ao concluir 100%`} style={{ display: "block", padding: 0, border: "none", background: "none", cursor: "pointer" }}><AzImg a={AZ_ART[`por_p${i}`]} /></button>
                     <div style={{ ...azPerg(), flex: 1, display: "flex", flexDirection: "column", padding: peq ? "7px 7px 8px" : "8px 9px 10px", textAlign: "center", borderTop: "2px solid #795028", color: AZC.marrom }}>
                       <p style={{ fontFamily: FONT_TITLE, fontWeight: 700, fontSize: peq ? 11.5 : 13, letterSpacing: 0.6, textTransform: "uppercase", lineHeight: 1.1 }}>{nome}</p>
-                      <p style={{ fontSize: peq ? 9.5 : 9.5, letterSpacing: 0.3, textTransform: "uppercase", color: "#412D18", marginTop: 2, lineHeight: 1.2, flex: 1 }}>{desc}</p>
-                      <div className="flex items-center" style={{ gap: 6, marginTop: 7 }}>
+                      {peq ? <span style={{ flex: 1 }} /> : <p style={{ fontSize: 9.5, letterSpacing: 0.3, textTransform: "uppercase", color: "#412D18", marginTop: 2, lineHeight: 1.2, flex: 1 }}>{desc}</p>}
+                      <div className="flex items-center" style={{ gap: peq ? 4 : 6, marginTop: peq ? 5 : 7 }}>
                         <div role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label={`Progresso em ${nome}`} style={{ flex: 1, height: 7, borderRadius: 4, background: "#CA9A6377", border: "1px solid #412D18", overflow: "hidden" }}><div style={{ width: `${pct}%`, height: "100%", background: "#190F05" }} /></div>
-                        <span style={{ fontFamily: FONT_TITLE, fontWeight: 700, fontSize: peq ? 10 : 11, color: "#190F05", minWidth: 30, textAlign: "right" }}>{pct}%</span>
+                        <span style={{ fontFamily: FONT_TITLE, fontWeight: 700, fontSize: peq ? 9.5 : 11, color: "#190F05", minWidth: peq ? 24 : 30, textAlign: "right" }}>{pct}%</span>
                       </div>
                       <button className="az-btn" onClick={() => acao(id, nome, pct)} aria-label={pronto ? `${nome}: ${rot}` : `${nome}: ${rot}. Disponível ao concluir 100%`} aria-disabled={!pronto} style={{ ...botao(pronto), opacity: pronto ? 1 : 0.7 }}>
-                        {pronto ? <Award size={13} /> : <Lock size={12} />} {rot}
+                        {pronto ? <Award size={13} /> : <Lock size={12} />} {peq ? (pronto ? "Emitir" : pct > 0 ? "Em curso" : "Bloqueado") : rot}
                       </button>
                     </div>
                   </div>
                 );
               })}
             </div>
+            {peq && <AzMiniBreve itens={AZ_PORTAIS.map(([id, nome], i) => [id, nome, i]).filter(([id]) => !(temCert(id) && azLiberada(id)))} onTap={(id, nome) => dizer(`O certificado de ${nome} chega junto com a matéria. Este portal ainda está sendo preparado.`)} />}
             <AzVerificarCertificado peq={peq} />
           </div>
         </div>
@@ -7693,12 +7798,13 @@ function AzPerfil({ vw, go, conta = {}, contaAviso = "", perfil, setPerfil, prev
   const set = (k, v) => setPerfil((p) => ({ ...p, [k]: v }));
   const escolherFoto = (e) => { const f = e.target.files && e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => set("foto", r.result); r.readAsDataURL(f); };
   const sig = AZ_SIGNOS.find((x) => x[1] === perfil.signo);
-  const campo = { width: "100%", padding: "11px 40px 11px 12px", borderRadius: 4, border: "1px solid #A87A4A99", background: "#0B0702", color: "#CA9A63", fontSize: 14, fontFamily: FONT_BODY };
+  const cel = vw < 560;   // celular: linhas mais baixas para o perfil caber na tela
+  const campo = { width: "100%", padding: cel ? "8px 40px 8px 12px" : "11px 40px 11px 12px", borderRadius: 4, border: "1px solid #A87A4A99", background: "#0B0702", color: "#CA9A63", fontSize: 14, fontFamily: FONT_BODY };
   const linha = (icone, rot, corpo, ultimo) => (
-    <div style={{ padding: "12px 0", borderBottom: ultimo ? "none" : "1px solid #79502888" }}>
-      <div className="flex items-center" style={{ gap: 14 }}>
-        <div className="flex items-center justify-center" style={{ width: 52, height: 52, borderRadius: "50%", border: "1.5px solid #CA9A63", flexShrink: 0 }}>{icone}</div>
-        <div style={{ flex: 1, minWidth: 0 }}><p style={{ fontFamily: FONT_TITLE, fontSize: 11, letterSpacing: 1.2, textTransform: "uppercase", color: "#CA9A63", marginBottom: 5 }}>{rot}</p>{corpo}</div>
+    <div style={{ padding: cel ? "7px 0" : "12px 0", borderBottom: ultimo ? "none" : "1px solid #79502888" }}>
+      <div className="flex items-center" style={{ gap: cel ? 10 : 14 }}>
+        <div className="flex items-center justify-center" style={{ width: cel ? 40 : 52, height: cel ? 40 : 52, borderRadius: "50%", border: "1.5px solid #CA9A63", flexShrink: 0 }}>{icone}</div>
+        <div style={{ flex: 1, minWidth: 0 }}><p style={{ fontFamily: FONT_TITLE, fontSize: cel ? 10 : 11, letterSpacing: 1.2, textTransform: "uppercase", color: "#CA9A63", marginBottom: cel ? 3 : 5 }}>{rot}</p>{corpo}</div>
       </div>
     </div>
   );
