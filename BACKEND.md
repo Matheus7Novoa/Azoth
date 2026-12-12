@@ -83,15 +83,46 @@ Sem esse passo, o botão “Continuar com Google” mostra um erro; o resto func
 
 ## 7. Você como administrador
 
-Depois de criar sua conta pelo app, rode no **SQL Editor** (troque o e-mail):
+Rode antes o `supabase/migrations/004_admin.sql` no **SQL Editor** (uma vez, depois do 003).
+Depois, com a sua conta já criada pelo app, rode (troque o e-mail):
 
 ```sql
 update public.profiles set role = 'admin'
  where id = (select id from auth.users where email = 'seu-email@exemplo.com');
 ```
 
-Papéis: `membro` (padrão), `moderador` (pode ocultar postagens e suspender contas) e
-`admin` (também promove moderadores).
+**Só o SQL Editor cria ou remove administradores.** Pelo app ninguém se promove a admin,
+nem mesmo outro admin consegue promover alguém, e ninguém suspende ou altera a conta de um admin.
+
+Para tirar o acesso de administrador de alguém:
+
+```sql
+update public.profiles set role = 'membro'
+ where id = (select id from auth.users where email = 'ex-admin@exemplo.com');
+```
+
+Para ver quem é administrador hoje:
+
+```sql
+select p.username, u.email from public.profiles p join auth.users u on u.id = p.id where p.role = 'admin';
+```
+
+O que o administrador tem no app (menu **Administração**, só aparece para admin):
+
+- **Acesso total**: todas as matérias, lições, cartas, grimórios, tiragens e certificados, como Magister,
+  mesmo com áreas desligadas ou em manutenção. O botão "Acesso total" na Visão geral desliga isso
+  para testar o app como um aluno (com o plano que você escolher).
+- **Visão geral**: contas, ativos, novos, denúncias, certificados, contas por plano.
+- **Usuários**: busca por nome, e-mail ou usuário; abre a conta e mostra dados, progresso por matéria,
+  certificados e fórum; muda o plano (com validade), torna moderador e suspende/reativa.
+- **Funcionalidades**: liga e desliga para todos: novos cadastros, modo manutenção, fórum, ranking,
+  certificados, tiragens, grimórios, desafios, estudo de cartas, planos e cada uma das 22 matérias.
+- **Fórum**: denúncias (ocultar conteúdo ou arquivar) e todas as postagens (ocultar/restaurar).
+- **Certificados**: busca e revoga/valida de novo.
+- **Avisos**: publica avisos para o sino e para as notificações.
+- **Registro**: tudo o que cada administrador fez, com data e hora (tabela `az_admin_log`).
+
+Papéis: `membro` (padrão), `moderador` (oculta postagens e suspende contas no fórum) e `admin`.
 
 ## 8. Moderação do fórum
 

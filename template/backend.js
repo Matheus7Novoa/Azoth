@@ -62,6 +62,7 @@ window.azBackend = (function () {
       [/Unable to validate email|invalid.*email/i, "E-mail inválido."],
       [/Failed to fetch|NetworkError|network/i, "Sem conexão com o servidor. Confira sua internet."],
       [/row-level security/i, "Você não tem permissão para isso (ou sua conta está suspensa)."],
+      [/AZ_CADASTRO_PAUSADO|Database error saving new user/i, "Novos cadastros estão pausados no momento. Tente novamente mais tarde."],
     ];
     for (var i = 0; i < mapa.length; i++) if (mapa[i][0].test(m)) return mapa[i][1];
     return m;
@@ -193,6 +194,26 @@ window.azBackend = (function () {
         if (sub) { var ep = sub.endpoint; await sub.unsubscribe(); if (sessao) await exec(function (c) { return c.rpc("az_remover_push", { p_endpoint: ep }); }).catch(function () {}); }
         return true;
       },
+    },
+
+    /* ---------- funcionalidades ligadas/desligadas pelo administrador ---------- */
+    funcoes: function () { return exec(function (c) { return c.from("az_funcoes").select("chave, ligado"); }); },
+
+    /* ---------- painel do administrador (o servidor confere se a conta é admin) ---------- */
+    admin: {
+      resumo: function () { return exec(function (c) { return c.rpc("az_admin_resumo"); }); },
+      usuarios: function (busca, limite, offset) { return exec(function (c) { return c.rpc("az_admin_usuarios", { p_busca: busca || "", p_limite: limite || 50, p_offset: offset || 0 }); }); },
+      usuario: function (id) { return exec(function (c) { return c.rpc("az_admin_usuario", { p_id: id }); }); },
+      definir: function (id, campos) { return exec(function (c) { return c.rpc("az_admin_definir", { p_id: id, p_campos: campos }); }); },
+      funcao: function (chave, ligado) { return exec(function (c) { return c.rpc("az_admin_funcao", { p_chave: chave, p_ligado: !!ligado }); }); },
+      posts: function () { return exec(function (c) { return c.rpc("az_admin_posts", { p_limite: 80 }); }); },
+      denuncias: function (abertas) { return exec(function (c) { return c.rpc("az_admin_denuncias", { p_abertas: abertas !== false }); }); },
+      moderar: function (tipo, id, acao) { return exec(function (c) { return c.rpc("az_admin_moderar", { p_tipo: tipo, p_id: id, p_acao: acao }); }); },
+      certificados: function (busca) { return exec(function (c) { return c.rpc("az_admin_certificados", { p_busca: busca || "" }); }); },
+      revogar: function (codigo, revogado) { return exec(function (c) { return c.rpc("az_admin_revogar", { p_codigo: codigo, p_revogado: !!revogado }); }); },
+      aviso: function (titulo, corpo) { return exec(function (c) { return c.rpc("az_admin_aviso", { p_titulo: titulo, p_corpo: corpo }); }); },
+      avisoApagar: function (id) { return exec(function (c) { return c.rpc("az_admin_aviso_apagar", { p_id: id }); }); },
+      registro: function () { return exec(function (c) { return c.rpc("az_admin_registro", { p_limite: 150 }); }); },
     },
 
     /* ---------- certificados ---------- */
