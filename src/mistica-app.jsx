@@ -4017,12 +4017,12 @@ function AzUnidade({ vw, go, completed, unlockAll, hearts, openUnit, setOpenUnit
   const eSel = estado(selL), IconeSel = AZ_KIND_ICONE[selL.kind] || Star;
   const cartao = (
     <div style={{ ...caixa, overflow: "hidden", borderColor: "#A87A4A", boxShadow: "0 0 22px #CA8F3D33, inset 0 0 0 3px #0B0702, inset 0 0 0 4px #CA9A6355" }}>
-      <img src={AZ_ART.uni_card.uri} alt="" aria-hidden draggable={false} style={{ display: "block", width: "100%", height: peq ? 62 : "auto", objectFit: "cover", objectPosition: "50% 35%", WebkitMaskImage: "linear-gradient(180deg, #0B0702 60%, transparent)", maskImage: "linear-gradient(180deg, #0B0702 60%, transparent)" }} />
-      <div style={{ padding: peq ? "2px 14px 12px" : "4px 16px 16px", marginTop: peq ? -10 : -14, position: "relative" }}>
+      <img src={AZ_ART.uni_card.uri} alt="" aria-hidden draggable={false} style={{ display: "block", width: "100%", height: "auto", WebkitMaskImage: "linear-gradient(180deg, #0B0702 60%, transparent)", maskImage: "linear-gradient(180deg, #0B0702 60%, transparent)" }} />
+      <div style={{ padding: "4px 16px 16px", marginTop: -14, position: "relative" }}>
         <p style={{ fontFamily: FONT_TITLE, fontSize: 11, letterSpacing: 1.6, color: "#A87A4A", textTransform: "uppercase" }}>Dia {dia.day} · Atividade {dia.lessons.indexOf(selL) + 1} de {dia.lessons.length} · {KIND_LABEL[selL.kind] || "Lição"}</p>
-        <p style={{ fontFamily: FONT_TITLE, fontWeight: 600, fontSize: peq ? 18 : 24, color: "#CA9A63", lineHeight: 1.15, marginTop: 4 }}>{selL.title}</p>
-        <p style={{ fontSize: peq ? 12 : 13, color: "#A87A4A", lineHeight: 1.35, marginTop: peq ? 4 : 6, ...(peq ? { display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" } : {}) }}>{(dia.topics || []).join(" · ")}</p>
-        <p style={{ fontSize: 12, color: "#795028", marginTop: peq ? 4 : 6, fontFamily: FONT_TITLE }}>{qCount(selL)} questões · até {azXpMaxModulo(selL)} XP</p>
+        <p style={{ fontFamily: FONT_TITLE, fontWeight: 600, fontSize: peq ? 21 : 24, color: "#CA9A63", lineHeight: 1.15, marginTop: 4 }}>{selL.title}</p>
+        <p style={{ fontSize: 13, color: "#A87A4A", lineHeight: 1.4, marginTop: 6 }}>{(dia.topics || []).join(" · ")}</p>
+        <p style={{ fontSize: 12, color: "#795028", marginTop: 6, fontFamily: FONT_TITLE }}>{qCount(selL)} questões · até {azXpMaxModulo(selL)} XP</p>
         <div className="flex items-center" style={{ gap: 8, marginTop: 10 }}><div style={{ flex: 1, height: 6, borderRadius: 3, background: "#0B0702", border: "1px solid #795028", overflow: "hidden" }}><div style={{ width: `${(feitasDia / dia.lessons.length) * 100}%`, height: "100%", background: "linear-gradient(90deg, #A87A4A, #CA9A63)" }} /></div><span style={{ fontFamily: FONT_TITLE, fontSize: 12, color: "#CA9A63" }}>{feitasDia}/{dia.lessons.length}</span></div>
         <button className="az-btn" onClick={() => comecar(selL)} aria-disabled={eSel === "bloqueado"} style={{ width: "100%", marginTop: 12, display: "flex", alignItems: "center", justifyContent: "center", gap: 10, padding: "11px 12px", borderRadius: 999, border: `1.5px solid ${eSel === "bloqueado" ? "#795028" : "#CA9A63"}`, background: eSel === "bloqueado" ? "#0B0702" : "linear-gradient(180deg, #CA9A63, #CA8F3D)", color: eSel === "bloqueado" ? "#A87A4A" : "#0B0702", fontFamily: FONT_TITLE, fontWeight: 700, fontSize: 14, letterSpacing: 1.2, textTransform: "uppercase", cursor: eSel === "bloqueado" ? "not-allowed" : "pointer" }}>
           {eSel === "bloqueado" ? <Lock size={15} /> : eSel === "feito" ? <RotateCcw size={15} /> : <span aria-hidden>▶</span>}{eSel === "bloqueado" ? "Bloqueada" : eSel === "feito" ? "Refazer" : "Começar"}
@@ -4067,7 +4067,7 @@ function AzUnidade({ vw, go, completed, unlockAll, hearts, openUnit, setOpenUnit
               <span style={{ fontFamily: FONT_TITLE, fontSize: 12.5, color: "#CA9A63" }}>{pctU}%</span>
             </div>
             {/* área das atividades com o fundo do layout (moldura, estandarte, esfera, velas, nuvens e folhas) */}
-            <div style={{ position: "relative", marginTop: peq ? 6 : 12, borderRadius: 10, overflow: "hidden", backgroundColor: "#0B0702", backgroundImage: `${peq ? "linear-gradient(90deg, rgba(11,7,2,0.55), rgba(11,7,2,0.12) 60%), " : ""}url(${AZ_ART.uni_fundo.uri})`, backgroundSize: peq ? "cover" : "100% 100%", backgroundPosition: peq ? "12% top" : "center", backgroundRepeat: "no-repeat", padding: peq ? "6px 8px 8px" : "16px 22px 26px 19%" }}>
+            <div style={{ position: "relative", marginTop: 12, borderRadius: 10, overflow: "hidden", backgroundColor: "#0B0702", backgroundImage: `${peq ? "linear-gradient(90deg, rgba(11,7,2,0.55), rgba(11,7,2,0.12) 60%), " : ""}url(${AZ_ART.uni_fundo.uri})`, backgroundSize: peq ? "cover" : "100% 100%", backgroundPosition: peq ? "12% top" : "center", backgroundRepeat: "no-repeat", padding: peq ? "10px 8px 14px" : "16px 22px 26px 19%" }}>
             {/* troca de dia: setas, pontos e arrastar para os lados */}
             <div className="flex items-center" style={{ gap: 8, margin: "4px 0 6px" }}>
               <button className="az-btn" onClick={() => irDia(di - 1)} disabled={di <= 0} aria-label="Dia anterior" style={{ width: 36, height: 36, borderRadius: "50%", border: "1.5px solid #795028", background: "#0B0702", color: "#CA9A63", opacity: di <= 0 ? 0.35 : 1, cursor: di <= 0 ? "default" : "pointer", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}><ChevronLeft size={18} /></button>
@@ -4077,30 +4077,7 @@ function AzUnidade({ vw, go, completed, unlockAll, hearts, openUnit, setOpenUnit
               </div>
               <button className="az-btn" onClick={() => irDia(di + 1)} disabled={di >= diasU.length - 1} aria-label="Próximo dia" style={{ width: 36, height: 36, borderRadius: "50%", border: "1.5px solid #795028", background: "#0B0702", color: "#CA9A63", opacity: di >= diasU.length - 1 ? 0.35 : 1, cursor: di >= diasU.length - 1 ? "default" : "pointer", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}><ChevronRight size={18} /></button>
             </div>
-            {!peq && <p style={{ textAlign: "center", fontSize: 11, color: "#795028", marginBottom: 8 }}>Deslize para os lados para ver os outros dias.</p>}
-            {peq ? (() => {
-              /* no celular o caminho do dia fica deitado, numa faixa só, para a tela caber sem rolar */
-              const n = dia.lessons.length, NOh = Math.min(44, Math.floor(340 / n) - 6), OF = [4, 22, 8, 24, 6, 20, 10, 24], H = NOh + 30;
-              const px = (i) => ((i + 0.5) / n) * 1000, py = (i) => OF[i % OF.length] + NOh / 2;
-              return (
-                <div onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} role="list" aria-label={`Atividades do dia ${dia.day}`} style={{ position: "relative", height: H, margin: "2px 0 0", touchAction: "pan-y" }}>
-                  <svg aria-hidden viewBox={`0 0 1000 ${H}`} preserveAspectRatio="none" width="100%" height={H} style={{ position: "absolute", inset: 0, overflow: "visible", pointerEvents: "none" }}>
-                    {dia.lessons.slice(1).map((_, i) => { const ok = completed.has(dia.lessons[i].id), x1 = px(i), y1 = py(i), x2 = px(i + 1), y2 = py(i + 1), mx = (x1 + x2) / 2; return <path key={i} d={`M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`} fill="none" stroke={ok ? "#CA9A63" : "#795028"} strokeWidth={ok ? 3 : 2.4} strokeDasharray={ok ? "none" : "2 8"} strokeLinecap="round" vectorEffect="non-scaling-stroke" />; })}
-                  </svg>
-                  {dia.lessons.map((l, i) => {
-                    const e = estado(l), Ic = AZ_KIND_ICONE[l.kind] || Star, on = selL.id === l.id, cor = e === "bloqueado" ? "#795028" : "#CA9A63";
-                    return (
-                      <button key={l.id} role="listitem" onClick={() => setSel(l.id)} aria-label={`${l.title}. ${e === "feito" ? "Concluída" : e === "atual" ? "Disponível" : "Bloqueada"}`} aria-pressed={on} className="az-btn"
-                        style={{ position: "absolute", left: `${(px(i) / 10).toFixed(2)}%`, top: py(i) - NOh / 2, transform: "translateX(-50%)", width: NOh, height: NOh, padding: 0, borderRadius: "50%", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center",
-                          background: "radial-gradient(circle at 40% 35%, #190F05, #0B0702)", border: `2px solid ${on ? "#F7D27A" : cor}`, boxShadow: e === "atual" ? "0 0 0 2px #0B0702, 0 0 14px 3px #CA8F3D99" : on ? "0 0 0 2px #0B0702, 0 0 10px #CA9A6388" : "none", animation: e === "atual" ? "azPulso 2.4s ease-in-out infinite" : "none" }}>
-                        <Ic size={Math.round(NOh * 0.42)} color={cor} strokeWidth={1.7} />
-                        {e !== "atual" && <span aria-hidden className="flex items-center justify-center" style={{ position: "absolute", right: -4, bottom: -4, width: 16, height: 16, borderRadius: "50%", background: "#0B0702", border: `1px solid ${e === "feito" ? "#CA9A63" : "#795028"}` }}>{e === "feito" ? <Check size={9} color="#CA9A63" strokeWidth={3} /> : <Lock size={8} color="#795028" />}</span>}
-                      </button>
-                    );
-                  })}
-                </div>
-              );
-            })() : (
+            <p style={{ textAlign: "center", fontSize: 11, color: "#795028", marginBottom: 8 }}>Deslize para os lados para ver os outros dias.</p>
             <div style={{ display: "flex", gap: 16, alignItems: "flex-start" }}>
                             {/* o caminho do dia */}
               <div onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} role="list" aria-label={`Atividades do dia ${dia.day}`} style={{ position: "relative", flex: "1 1 auto", minWidth: 0, width: peq ? "100%" : "auto", height: altCaminho, touchAction: "pan-y" }}>
@@ -4121,11 +4098,10 @@ function AzUnidade({ vw, go, completed, unlockAll, hearts, openUnit, setOpenUnit
               </div>
               {!peq && <div style={{ flex: "0 0 clamp(250px, 34%, 330px)", position: "sticky", top: 12 }}>{cartao}</div>}
             </div>
-            )}
-            {peq && <div style={{ marginTop: 6 }}>{cartao}</div>}
+            {peq && <div style={{ marginTop: 10 }}>{cartao}</div>}
             </div>
             {/* troca de unidade */}
-            <div className="flex items-center" style={{ ...caixa, gap: 8, marginTop: peq ? 8 : 14, padding: peq ? 6 : 8 }}>
+            <div className="flex items-center" style={{ ...caixa, gap: 8, marginTop: 14, padding: 8 }}>
               <button className="az-btn" onClick={() => irUnidade(ui - 1)} disabled={ui <= 0} style={{ display: "flex", alignItems: "center", gap: 6, padding: "9px 12px", borderRadius: 999, border: "1.5px solid #795028", background: "#0B0702", color: "#CA9A63", fontSize: peq ? 12 : 13.5, opacity: ui <= 0 ? 0.35 : 1, cursor: ui <= 0 ? "default" : "pointer", whiteSpace: "nowrap" }}><ChevronLeft size={16} />{peq ? "Anterior" : "Unidade anterior"}</button>
               <div className="flex justify-center" style={{ flex: 1, minWidth: 0, gap: 7, rowGap: 9, flexWrap: "wrap", padding: "2px 0" }}>{units.map((x, k) => <button key={x.id} onClick={() => irUnidade(k)} aria-label={`Unidade ${k + 1}: ${x.name}`} style={{ width: 10, height: 10, transform: "rotate(45deg)", border: "1.5px solid #CA9A63", background: k === ui ? "#CA9A63" : "transparent", padding: 0, cursor: "pointer" }} />)}</div>
               <button className="az-btn" onClick={() => irUnidade(ui + 1)} disabled={ui >= units.length - 1} style={{ display: "flex", alignItems: "center", gap: 6, padding: "9px 12px", borderRadius: 999, border: "1.5px solid #795028", background: "#0B0702", color: "#CA9A63", fontSize: peq ? 12 : 13.5, opacity: ui >= units.length - 1 ? 0.35 : 1, cursor: ui >= units.length - 1 ? "default" : "pointer", whiteSpace: "nowrap" }}>{peq ? "Próxima" : "Próxima unidade"}<ChevronRight size={16} /></button>
@@ -4221,17 +4197,27 @@ const AZ_ABAS_MAT = ["estudar", "praticar", "desafios", "materiais", "progresso"
 const AZ_ROT_ABA = { estudar: "Estudar", praticar: "Praticar", desafios: "Desafios", materiais: "Materiais", progresso: "Progresso" };
 const azAvisoMat = (mid, aba) => { const n = (AZ_MATERIAS[mid] || {}).nome || ""; return aba === "progresso" ? `O progresso de ${n} aparece quando as primeiras lições abrirem.` : `${AZ_ROT_ABA[aba]} de ${n}: em breve.`; };
 const azMenuMateria = (mid) => [{ id: mid, tela: mid, titulo: true, rot: AZ_MATERIAS[mid].nome }, ...AZ_ABAS_MAT.map((a) => (a === "praticar" && mid === "astrologia" ? { id: "astro_mapa", tela: "astro_mapa", rot: "Mapa Astral", icone: "mapa" } : a === "materiais" && mid === "cabala" ? { id: "cabala_arvore", tela: "cabala_arvore", rot: "Árvore da Vida", icone: "arvore" } : a === "praticar" && mid === "cabala" ? { id: "cab_exercicios", tela: "cab_exercicios", rot: AZ_ROT_ABA[a], icone: a } : a === "materiais" && mid === "astrologia" ? { id: "astro_materiais", tela: "astro_materiais", rot: AZ_ROT_ABA[a], icone: a } : a === "progresso" && (mid === "cabala" || mid === "astrologia") ? { id: `prog_${mid}`, tela: `prog_${mid}`, rot: AZ_ROT_ABA[a], icone: a } : a === "desafios" && AZ_MAT_DESAFIOS.includes(mid) ? { id: `${mid}_${a}`, tela: `desafios_${mid}`, rot: AZ_ROT_ABA[a], icone: a } : { id: `${mid}_${a}`, tela: mid, rot: AZ_ROT_ABA[a], icone: a, aviso: a === "estudar" ? undefined : a, materia: mid })).map((it) => (it.icone === "materiais" ? { ...it, simbolo: mid } : it)), { id: `${mid}_grimorio`, tela: `grimorio_${mid}`, rot: "Grimório", icone: "grimorio_mat" }, { id: "portais", tela: "arvore" }];
+/* um recorte retangular de uma arte (em pixels da arte), ocupando toda a largura; os filhos usam as mesmas coordenadas da arte inteira */
+function AzFatia({ a, x0 = 0, x1, y0, y1, children, alt = "" }) {
+  const X1 = x1 == null ? a.w : x1, w = X1 - x0, h = y1 - y0;
+  return (
+    <div style={{ position: "relative", width: "100%", aspectRatio: `${w} / ${h}`, overflow: "hidden", containerType: "inline-size" }}>
+      <div style={{ position: "absolute", left: `${(-x0 / w) * 100}%`, top: `${(-y0 / h) * 100}%`, width: `${(a.w / w) * 100}%`, height: `${(a.h / h) * 100}%` }}>
+        <AzImg a={a} alt={alt}>{children}</AzImg>
+      </div>
+    </div>
+  );
+}
 function AzMateria({ vw, go, id, aviso, limparAviso, trilha = null }) {
   const M = AZ_MATERIAS[id], A = AZ_ART[M.art]; const [msg, dizer] = useAzToast();
   useEffect(() => { if (aviso) { dizer(aviso); limparAviso && limparAviso(); } }, [aviso]); // eslint-disable-line
   const breve = (t) => () => dizer(t);
   const largura = vw < 700 ? "min(100%, 560px)" : "min(100%, 860px)";
   const h = (r, onClick, label, redondo) => <AzHit a={A} x={r[0]} y={r[1]} w={r[2]} h={r[3]} redondo={redondo} onClick={onClick} label={label} />;
-  return (
-    <AzPagina vw={vw} ativo={`${id}_estudar`} go={go}>
-      <div style={{ background: "#0B0702", minHeight: "100%" }}>
-        <div style={{ width: largura, margin: "0 auto" }}>
-          <AzImg a={A} alt={M.alt}>
+  const celular = vw < 560 && !!trilha && !!M.vivo;   // Cabala e Astrologia no celular: layout em blocos, como o Tarot
+  /* tudo o que fica por cima da arte (botões, textos vivos, faixa); "modo" ajusta as letras quando a arte aparece ampliada */
+  const conteudo = (modo) => (
+    <>
             {(M.trocas || []).map(([x, y, w, h, txt, fs, tipo]) => (
               <div key={txt} aria-hidden style={{ ...azAt(A, x, y, w, h), display: "flex", flexDirection: "column", alignItems: tipo === "a" ? "flex-start" : "center", justifyContent: "center", pointerEvents: "none", borderRadius: 6,
                 background: tipo === "t" ? "radial-gradient(ellipse 62% 75% at 50% 50%, #0B0702 70%, #0B0702d0 86%, #0B070200)" : tipo === "m" ? "#140C06" : "#0E0905",
@@ -4254,16 +4240,61 @@ function AzMateria({ vw, go, id, aviso, limparAviso, trilha = null }) {
                 <>
                   <div aria-hidden style={{ ...azAt(A, ...V.pct), ...capa, fontSize: vw < 700 ? 15 : 22 }}>{pct}%</div>
                   <div aria-hidden style={{ ...azAt(A, ...V.licoes), ...capa, background: "#0B0702", fontFamily: FONT_DISPLAY, fontSize: vw < 700 ? 10 : 15 }}>{trilha.feitas} de {trilha.total} lições</div>
-                  {l && <div aria-hidden style={{ ...azAt(A, ...V.aula), pointerEvents: "none", background: "linear-gradient(90deg, #0B0702 82%, #0B070200)", display: "flex", flexDirection: "column", justifyContent: "center", paddingLeft: "2%" }}>
-                    <span style={{ fontFamily: FONT_TITLE, fontSize: vw < 700 ? 10 : 16, color: "#CA9A63" }}>Dia {l.day}</span>
-                    <span style={{ fontFamily: FONT_TITLE, fontWeight: 600, fontSize: vw < 700 ? 11.5 : 19, color: "#CA9A63", lineHeight: 1.15 }}>{l.title}</span>
+                  {l && <div aria-hidden style={{ ...azAt(A, ...(modo === "cont" ? [V.aula[0], V.aula[1], V.aula[2] + 95, M.continuar[1] - 8 - V.aula[1]] : V.aula)), pointerEvents: "none", background: "linear-gradient(90deg, #0B0702 82%, #0B070200)", display: "flex", flexDirection: "column", justifyContent: "center", paddingLeft: "2%" }}>
+                    <span style={{ fontFamily: FONT_TITLE, fontSize: modo === "cont" ? "2.9cqw" : vw < 700 ? 10 : 16, color: "#CA9A63" }}>Dia {l.day}</span>
+                    <span style={{ fontFamily: FONT_TITLE, fontWeight: 600, fontSize: modo === "cont" ? "4.1cqw" : vw < 700 ? 11.5 : 19, color: "#CA9A63", lineHeight: 1.15 }}>{l.title}</span>
                   </div>}
                 </>
               );
             })()}
             {M.faixa && <img src={AZ_CAB_FAIXA} alt="" aria-hidden draggable={false} style={{ ...azAt(A, 0, 1176, 1024, 250), display: "block", pointerEvents: "none", userSelect: "none" }} />}
             {M.atalhos.map(([n, x, w]) => <React.Fragment key={n}>{(id === "cabala" && n === "Árvore da Vida") ? h([x, M.atalhosY[0], w, M.atalhosY[1]], () => go("cabala_arvore"), "Árvore da Vida: abrir") : (id === "cabala" && AZ_CAB_SEC_ORDEM.some((k) => AZ_CAB_SEC[k].tit === n)) ? h([x, M.atalhosY[0], w, M.atalhosY[1]], () => go(AZ_CAB_SEC[AZ_CAB_SEC_ORDEM.find((k) => AZ_CAB_SEC[k].tit === n)].tela), `${n}: abrir`) : (id === "astrologia" && /mapa astral/i.test(n)) ? h([x, M.atalhosY[0], w, M.atalhosY[1]], () => go("astro_mapa"), "Seu Mapa Astral: abrir") : (id === "astrologia" && { "Trânsitos Atuais": 1, "Ciclos Lunares": 1, "Efemérides": 1 }[n]) ? h([x, M.atalhosY[0], w, M.atalhosY[1]], () => go({ "Trânsitos Atuais": "astro_transitos", "Ciclos Lunares": "astro_lua", "Efemérides": "astro_efem" }[n]), `${n}: abrir`) : h([x, M.atalhosY[0], w, M.atalhosY[1]], breve(`${n}: em breve.`), `${n}. Em breve`)}</React.Fragment>)}
-          </AzImg>
+    </>
+  );
+  return (
+    <AzPagina vw={vw} ativo={`${id}_estudar`} go={go}>
+      <div style={{ background: "#0B0702", minHeight: "100%" }}>
+        <div style={{ width: largura, margin: "0 auto", paddingBottom: celular ? 18 : 0 }}>
+          {!celular ? <AzImg a={A} alt={M.alt}>{conteudo()}</AzImg> : (() => {
+            /* celular: a mesma arte, reorganizada em blocos como a tela inicial do Tarot (sem o vão escuro embaixo) */
+            const V = M.vivo, pct = Math.round((trilha.feitas / Math.max(1, trilha.total)) * 100), arcoRaio = 40, circ = 2 * Math.PI * arcoRaio;
+            const caixa = { border: "1.5px solid #795028", borderRadius: 8, background: "linear-gradient(160deg, #190F05, #0B0702)", boxShadow: "inset 0 0 0 3px #0B0702, inset 0 0 0 4px #412D1888" };
+            return (
+              <>
+                <AzFatia a={A} y0={0} y1={M.abasY[0] + M.abasY[1] + 10} alt={M.alt}>{conteudo()}</AzFatia>
+                <div style={{ padding: "6px 10px 0" }}>
+                  <div className="flex items-center" style={{ gap: 10, margin: "8px 4px 10px" }}><span style={{ flex: 1, height: 1, background: "linear-gradient(90deg, transparent, #795028)" }} /><h2 style={{ fontFamily: FONT_TITLE, fontWeight: 600, fontSize: 13, letterSpacing: 2.4, textTransform: "uppercase", color: "#CA9A63", whiteSpace: "nowrap" }}>✦ Trilha de aprendizado ✦</h2><span style={{ flex: 1, height: 1, background: "linear-gradient(270deg, transparent, #795028)" }} /></div>
+                  <div role="list" aria-label={`Módulos de ${M.nome}`} className="mesa-car" style={{ display: "flex", gap: 8, overflowX: "auto", padding: "4px 2px 10px", scrollbarWidth: "none" }}>
+                    {M.mods.map(([n, x, w], k) => (
+                      <button key={n} role="listitem" className="az-card" onClick={() => trilha.abrir(k === 0 ? 1 : null)} aria-label={`${n}: abrir a trilha`}
+                        style={{ flex: "0 0 auto", width: Math.round(w * 0.8), padding: 0, border: "none", background: "none", cursor: "pointer", borderRadius: 8, overflow: "hidden" }}>
+                        <AzFatia a={A} x0={x} x1={x + w} y0={M.modY[0]} y1={M.modY[0] + M.modY[1]} />
+                      </button>
+                    ))}
+                  </div>
+                  <div style={{ borderRadius: 8, overflow: "hidden", marginTop: 4 }}>
+                    <AzFatia a={A} x0={40} x1={690} y0={V.aula[1] - 72} y1={M.continuar[1] + M.continuar[3] + 26}>{conteudo("cont")}</AzFatia>
+                  </div>
+                  <div style={{ ...caixa, marginTop: 10, padding: "10px 10px 12px", textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center" }}>
+                    <p style={{ fontFamily: FONT_TITLE, fontSize: 11.5, letterSpacing: 2, color: "#CA9A63", textTransform: "uppercase" }}>Seu progresso</p>
+                    <div className="flex items-center justify-center" style={{ gap: 4, margin: "8px 0 6px" }}>
+                      <img src={AZ_ART.tar_louro_e.uri} alt="" aria-hidden style={{ height: 84, width: "auto" }} />
+                      <div role="img" aria-label={`${pct}% de ${M.nome} concluído`} style={{ position: "relative", width: 92, height: 92 }}>
+                        <svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden style={{ display: "block", transform: "rotate(-90deg)" }}><circle cx="50" cy="50" r={arcoRaio} fill="#0B0702" stroke="#412D18" strokeWidth="7" /><circle cx="50" cy="50" r={arcoRaio} fill="none" stroke="#CA9A63" strokeWidth="7" strokeLinecap="round" strokeDasharray={`${(circ * pct) / 100} ${circ}`} /></svg>
+                        <span className="flex items-center justify-center" style={{ position: "absolute", inset: 0, fontFamily: FONT_TITLE, fontSize: 20, color: "#CA9A63" }}>{pct}%</span>
+                      </div>
+                      <img src={AZ_ART.tar_louro_d.uri} alt="" aria-hidden style={{ height: 84, width: "auto" }} />
+                    </div>
+                    <p style={{ fontSize: 13, color: "#A87A4A" }}>{trilha.feitas} de {trilha.total} lições</p>
+                    <button className="az-btn" onClick={() => go(`prog_${id}`)} style={{ marginTop: 8, padding: "7px 18px", borderRadius: 999, border: "1.5px solid #795028", background: "#0B0702", color: "#CA9A63", fontFamily: FONT_TITLE, fontSize: 12.5, cursor: "pointer" }}>Ver detalhes</button>
+                  </div>
+                </div>
+                <div style={{ marginTop: 10, padding: "0 6px" }}>
+                  <AzFatia a={A} y0={M.faixa ? 1176 : M.atalhosY[0] - 12} y1={M.faixa ? 1426 : Math.min(A.h, M.atalhosY[0] + M.atalhosY[1] + 12)}>{conteudo()}</AzFatia>
+                </div>
+              </>
+            );
+          })()}
         </div>
       </div>
       <AzToast msg={msg} />
@@ -7519,13 +7550,12 @@ function AzCertificados({ vw, go, stats, perfil, setPerfil }) {
   return (
     <AzPagina vw={vw} ativo="certificados" go={go}>
       <div style={{ background: "#0B0702" }}>
-        {peq ? <AzCabecalhoAcademia vw={vw} go={go} titulo="Certificados" sub="Conclua as disciplinas e receba seu certificado" /> : (
         <AzImg a={T} alt="Azoth. Estudo, prática, transformação.">
           <AzHit a={T} x={35} y={23} w={68} h={68} redondo onClick={() => go("arvore")} label="Voltar" />
-        </AzImg>)}
-        <div style={{ maxWidth: 1000, margin: "0 auto", padding: peq ? "8px 8px 16px" : "0 10px 26px" }}>
-          <div style={{ position: "relative", marginTop: peq ? 0 : -6, border: peq ? "none" : "1px solid #412D18", boxShadow: peq ? "none" : "inset 0 0 0 3px #0B0702, inset 0 0 0 4px #79502866", borderRadius: 8, padding: peq ? 0 : "14px 14px 18px", background: "#0B0702" }}>
-            {!peq && <div className="flex items-center justify-center" style={{ gap: peq ? 6 : 16 }}>
+        </AzImg>
+        <div style={{ maxWidth: 1000, margin: "0 auto", padding: "0 10px 26px" }}>
+          <div style={{ position: "relative", marginTop: -6, border: "1px solid #412D18", boxShadow: "inset 0 0 0 3px #0B0702, inset 0 0 0 4px #79502866", borderRadius: 8, padding: peq ? "10px 8px 14px" : "14px 14px 18px", background: "#0B0702" }}>
+            <div className="flex items-center justify-center" style={{ gap: peq ? 6 : 16 }}>
               <img src={AZ_ART.cer_sol.uri} alt="" aria-hidden style={{ width: peq ? 46 : 92, height: "auto", flexShrink: 0 }} />
               <div style={{ textAlign: "center", minWidth: 0 }}>
                 <h1 style={{ fontFamily: FONT_TITLE, fontWeight: 600, fontSize: peq ? 21 : 30, letterSpacing: peq ? 2 : 3, color: "#CA9A63", textTransform: "uppercase" }}>Certificados</h1>
@@ -7533,9 +7563,9 @@ function AzCertificados({ vw, go, stats, perfil, setPerfil }) {
                 <p style={{ fontSize: peq ? 11.5 : 14, fontStyle: "italic", color: "#A87A4A", lineHeight: 1.35 }}>Conclua as disciplinas e receba seu certificado.{peq ? " " : <br />}Cada jornada é um passo na sua transformação.</p>
               </div>
               <img src={AZ_ART.cer_lua.uri} alt="" aria-hidden style={{ width: peq ? 46 : 92, height: "auto", flexShrink: 0 }} />
-            </div>}
-            <div style={{ display: "grid", gridTemplateColumns: peq ? "repeat(3, minmax(0, 1fr))" : "repeat(auto-fill, minmax(170px, 1fr))", gap: peq ? 6 : 12, marginTop: peq ? 0 : 16 }}>
-              {AZ_PORTAIS.map(([id, nome, desc], i) => [id, nome, desc, i]).filter(([id]) => !peq || (temCert(id) && azLiberada(id))).map(([id, nome, desc, i]) => {
+            </div>
+            <div style={{ display: "grid", gridTemplateColumns: peq ? "repeat(2, minmax(0, 1fr))" : "repeat(auto-fill, minmax(170px, 1fr))", gap: peq ? 8 : 12, marginTop: peq ? 12 : 16 }}>
+              {AZ_PORTAIS.map(([id, nome, desc], i) => {
                 const pct = pctDe(id), pronto = pct >= 100 && avaliacaoOk(id);
                 const rot = pronto ? "Emitir certificado" : pct > 0 ? "Em andamento" : "Emitir certificado";
                 return (
@@ -7543,20 +7573,19 @@ function AzCertificados({ vw, go, stats, perfil, setPerfil }) {
                     <button className="az-card" onClick={() => acao(id, nome, pct)} aria-label={pronto ? `Certificado de ${nome}` : `${nome}: certificado disponível ao concluir 100%`} style={{ display: "block", padding: 0, border: "none", background: "none", cursor: "pointer" }}><AzImg a={AZ_ART[`por_p${i}`]} /></button>
                     <div style={{ ...azPerg(), flex: 1, display: "flex", flexDirection: "column", padding: peq ? "7px 7px 8px" : "8px 9px 10px", textAlign: "center", borderTop: "2px solid #795028", color: AZC.marrom }}>
                       <p style={{ fontFamily: FONT_TITLE, fontWeight: 700, fontSize: peq ? 11.5 : 13, letterSpacing: 0.6, textTransform: "uppercase", lineHeight: 1.1 }}>{nome}</p>
-                      {peq ? <span style={{ flex: 1 }} /> : <p style={{ fontSize: 9.5, letterSpacing: 0.3, textTransform: "uppercase", color: "#412D18", marginTop: 2, lineHeight: 1.2, flex: 1 }}>{desc}</p>}
-                      <div className="flex items-center" style={{ gap: peq ? 4 : 6, marginTop: peq ? 5 : 7 }}>
+                      <p style={{ fontSize: peq ? 9.5 : 9.5, letterSpacing: 0.3, textTransform: "uppercase", color: "#412D18", marginTop: 2, lineHeight: 1.2, flex: 1 }}>{desc}</p>
+                      <div className="flex items-center" style={{ gap: 6, marginTop: 7 }}>
                         <div role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label={`Progresso em ${nome}`} style={{ flex: 1, height: 7, borderRadius: 4, background: "#CA9A6377", border: "1px solid #412D18", overflow: "hidden" }}><div style={{ width: `${pct}%`, height: "100%", background: "#190F05" }} /></div>
-                        <span style={{ fontFamily: FONT_TITLE, fontWeight: 700, fontSize: peq ? 9.5 : 11, color: "#190F05", minWidth: peq ? 24 : 30, textAlign: "right" }}>{pct}%</span>
+                        <span style={{ fontFamily: FONT_TITLE, fontWeight: 700, fontSize: peq ? 10 : 11, color: "#190F05", minWidth: 30, textAlign: "right" }}>{pct}%</span>
                       </div>
                       <button className="az-btn" onClick={() => acao(id, nome, pct)} aria-label={pronto ? `${nome}: ${rot}` : `${nome}: ${rot}. Disponível ao concluir 100%`} aria-disabled={!pronto} style={{ ...botao(pronto), opacity: pronto ? 1 : 0.7 }}>
-                        {pronto ? <Award size={13} /> : <Lock size={12} />} {peq ? (pronto ? "Emitir" : pct > 0 ? "Em curso" : "Bloqueado") : rot}
+                        {pronto ? <Award size={13} /> : <Lock size={12} />} {rot}
                       </button>
                     </div>
                   </div>
                 );
               })}
             </div>
-            {peq && <AzMiniBreve itens={AZ_PORTAIS.map(([id, nome], i) => [id, nome, i]).filter(([id]) => !(temCert(id) && azLiberada(id)))} onTap={(id, nome) => dizer(`O certificado de ${nome} chega junto com a matéria. Este portal ainda está sendo preparado.`)} />}
             <AzVerificarCertificado peq={peq} />
           </div>
         </div>
@@ -7798,13 +7827,12 @@ function AzPerfil({ vw, go, conta = {}, contaAviso = "", perfil, setPerfil, prev
   const set = (k, v) => setPerfil((p) => ({ ...p, [k]: v }));
   const escolherFoto = (e) => { const f = e.target.files && e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => set("foto", r.result); r.readAsDataURL(f); };
   const sig = AZ_SIGNOS.find((x) => x[1] === perfil.signo);
-  const cel = vw < 560;   // celular: linhas mais baixas para o perfil caber na tela
-  const campo = { width: "100%", padding: cel ? "8px 40px 8px 12px" : "11px 40px 11px 12px", borderRadius: 4, border: "1px solid #A87A4A99", background: "#0B0702", color: "#CA9A63", fontSize: 14, fontFamily: FONT_BODY };
+  const campo = { width: "100%", padding: "11px 40px 11px 12px", borderRadius: 4, border: "1px solid #A87A4A99", background: "#0B0702", color: "#CA9A63", fontSize: 14, fontFamily: FONT_BODY };
   const linha = (icone, rot, corpo, ultimo) => (
-    <div style={{ padding: cel ? "7px 0" : "12px 0", borderBottom: ultimo ? "none" : "1px solid #79502888" }}>
-      <div className="flex items-center" style={{ gap: cel ? 10 : 14 }}>
-        <div className="flex items-center justify-center" style={{ width: cel ? 40 : 52, height: cel ? 40 : 52, borderRadius: "50%", border: "1.5px solid #CA9A63", flexShrink: 0 }}>{icone}</div>
-        <div style={{ flex: 1, minWidth: 0 }}><p style={{ fontFamily: FONT_TITLE, fontSize: cel ? 10 : 11, letterSpacing: 1.2, textTransform: "uppercase", color: "#CA9A63", marginBottom: cel ? 3 : 5 }}>{rot}</p>{corpo}</div>
+    <div style={{ padding: "12px 0", borderBottom: ultimo ? "none" : "1px solid #79502888" }}>
+      <div className="flex items-center" style={{ gap: 14 }}>
+        <div className="flex items-center justify-center" style={{ width: 52, height: 52, borderRadius: "50%", border: "1.5px solid #CA9A63", flexShrink: 0 }}>{icone}</div>
+        <div style={{ flex: 1, minWidth: 0 }}><p style={{ fontFamily: FONT_TITLE, fontSize: 11, letterSpacing: 1.2, textTransform: "uppercase", color: "#CA9A63", marginBottom: 5 }}>{rot}</p>{corpo}</div>
       </div>
     </div>
   );
