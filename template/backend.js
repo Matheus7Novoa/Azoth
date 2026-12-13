@@ -63,6 +63,7 @@ window.azBackend = (function () {
       [/Failed to fetch|NetworkError|network/i, "Sem conexão com o servidor. Confira sua internet."],
       [/row-level security/i, "Você não tem permissão para isso (ou sua conta está suspensa)."],
       [/AZ_CADASTRO_PAUSADO|Database error saving new user/i, "Novos cadastros estão pausados no momento. Tente novamente mais tarde."],
+      [/AZ_ASSINATURA_ATIVA/i, "Você tem uma assinatura ativa pela loja. Cancele a assinatura na loja antes de excluir a conta."],
     ];
     for (var i = 0; i < mapa.length; i++) if (mapa[i][0].test(m)) return mapa[i][1];
     return m;
@@ -97,6 +98,33 @@ window.azBackend = (function () {
     recuperarSenha: function (email) { return exec(function (c) { return c.auth.resetPasswordForEmail(email, { redirectTo: voltaPara() }); }); },
     trocarSenha: function (nova) { precisaConta(); return exec(function (c) { return c.auth.updateUser({ password: nova }); }); },
     sair: function () { return exec(function (c) { return c.auth.signOut(); }); },
+
+    /* ---------- exclusão de conta ---------- */
+    metodosLogin: function () {   // como a pessoa entra: "email", "google", "apple"…
+      var u = sessao && sessao.user; if (!u) return [];
+      var l = (u.identities || []).map(function (i) { return i.provider; });
+      if (!l.length && u.app_metadata && u.app_metadata.providers) l = u.app_metadata.providers.slice();
+      return l;
+    },
+    ultimoLogin: function () { return (sessao && sessao.user && sessao.user.last_sign_in_at) || null; },
+    confirmarSenha: function (senha) {   // confere a senha sem trocar de conta
+      var u = sessao && sessao.user; if (!u || !u.email) return Promise.reject(new Error("Entre na sua conta."));
+      return exec(function (c) { return c.auth.signInWithPassword({ email: u.email, password: senha }); }).then(function () { return true; });
+    },
+    reentrarParaExcluir: function () {   // quem só usa o Google confirma entrando de novo (o Google pede a senha ou a biometria dele)
+      return exec(function (c) { return c.auth.signInWithOAuth({ provider: "google", options: { redirectTo: voltaPara() + "?excluir=1", queryParams: { prompt: "login" } } }); });
+    },
+    statusExclusao: function () { precisaConta(); return exec(function (c) { return c.rpc("az_status_exclusao"); }); },
+    excluirConta: function (palavra) {
+      var id = precisaConta();
+      return exec(function (c) { return c.rpc("az_excluir_conta", { p_confirmacao: palavra }); }).then(function () {
+        try {   // apaga também o que ficou guardado neste aparelho
+          Object.keys(localStorage).forEach(function (k) { if (k.indexOf("u:" + id + ":") >= 0 || k === "azoth:bio:" + id) localStorage.removeItem(k); });
+          sessionStorage.setItem("azoth:contaExcluida", "1");
+        } catch (e) { /* segue */ }
+        return cli.auth.signOut({ scope: "local" }).catch(function () {});
+      });
+    },
     atualizarPerfil: function (campos) {
       var id = precisaConta(), ok = {};
       ["username", "nome_completo", "signo", "avatar_url", "ranking_publico", "fuso", "notif_vidas", "notif_ofensiva", "notif_atualizacoes"].forEach(function (k) { if (campos[k] !== undefined) ok[k] = campos[k]; });

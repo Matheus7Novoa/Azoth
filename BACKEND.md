@@ -307,3 +307,26 @@ update public.profiles set plano = 'adepto', plano_ate = now() + interval '30 da
 -- ver o plano de todos
 select username, plano, plano_ate from public.profiles order by created_at;
 ```
+
+## Exclusão de conta (Google Play e App Store exigem)
+
+Rode `supabase/migrations/005_excluir_conta.sql` no **SQL Editor**, uma vez, **depois do 004**. Ele pode ser rodado de novo sem problema.
+
+O que acontece quando alguém exclui a conta em **Perfil → Preferências → Excluir minha conta**:
+
+1. O app avisa: “Se você assina um plano da loja, cancele a assinatura na loja antes de excluir.” Quem tem assinatura ativa da App Store ou do Google Play é bloqueado até cancelar. Contas **admin** não podem ser excluídas pelo app.
+2. A pessoa confirma a identidade: digital ou rosto do aparelho. Se o aparelho não tiver biometria, confirma com a senha. Quem só entra com o Google entra de novo pelo Google.
+3. A pessoa digita a palavra **excluir** e responde **Sim** à pergunta final.
+4. O servidor apaga o login, o perfil, o progresso, os certificados, os salvos e as notificações. Postagens, comentários, denúncias e votos ficam **anônimos** (“Conta excluída”). O mesmo e-mail pode criar uma conta nova depois.
+
+Para marcar uma assinatura comprada na loja (isso será feito automaticamente quando a cobrança das lojas for ligada):
+
+```sql
+update public.profiles set assinatura_loja = 'appstore', assinatura_ativa = true where username = 'fulano';
+-- quando a pessoa cancelar:
+update public.profiles set assinatura_ativa = false where username = 'fulano';
+```
+
+Contagem de contas excluídas (sem nenhum dado pessoal): `select count(*) from public.az_exclusoes;`
+
+As lojas também pedem um **link na web** para pedir a exclusão sem instalar o app. O próprio site (GitHub Pages) serve: a pessoa entra e usa Preferências → Excluir minha conta.
